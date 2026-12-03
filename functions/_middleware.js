@@ -912,16 +912,36 @@ class ExternalLinkOptimizer {
  */
 class ImageAltA11yEnforcer {
   element(el) {
-    const alt = el.getAttribute("alt");
-    const src = el.getAttribute("src") || "";
-    if (!alt || alt.trim() === "") {
-      let derivedAlt = "Paranjape Forest Trails Township Bhugaon Pune";
-      if (src.includes("misty-greens")) derivedAlt = "Misty Greens NA Plots Forest Trails Bhugaon";
-      else if (src.includes("rivolo")) derivedAlt = "The Rivolo Luxury Villas Forest Trails Bhugaon";
-      else if (src.includes("cove")) derivedAlt = "The Cove Twin Bungalows Forest Trails Bhugaon";
-      else if (src.includes("canopy")) derivedAlt = "The Canopy Nature Apartments Forest Trails Bhugaon";
-      else if (src.includes("athashri")) derivedAlt = "Athashri Senior Living Forest Trails Bhugaon";
-      else if (src.includes("logo")) derivedAlt = "Paranjape Schemes Corporate Logo";
+    const alt = (el.getAttribute("alt") || "").trim();
+    const src = (el.getAttribute("src") || "").toLowerCase();
+    const isGeneric = !alt || alt.length < 25 || /^(paranjape schemes|forest trails emblem|story qr code|image|photo)$/i.test(alt);
+    if (isGeneric) {
+      const ALT_MAP = [
+        ["pscl-logo", "Paranjape Schemes Corporate Brand Logo - Premier Real Estate Developer in Pune with 35+ Year Legacy"],
+        ["emblem", "Paranjape Forest Trails 190-Acre Master-Planned Forest Township Emblem in Bhugaon, Pune West"],
+        ["misty-greens", "Misty Greens Clear-Title Freehold NA Bungalow Plots Surrounded by Sahyadri Hills at Paranjape Forest Trails Bhugaon"],
+        ["rivolo", "The Rivolo 4 & 5 BHK Custom Luxury Forest Villas Architectural Facade at Paranjape Forest Trails Bhugaon"],
+        ["cove", "The Cove 4 BHK Luxury Duet Villas and Twin Bungalows Elevation at Paranjape Forest Trails Bhugaon, Pune"],
+        ["canopy", "The Canopy 2 & 3 BHK High-Rise Nature Apartments with Panoramic Forest Views at Paranjape Forest Trails Bhugaon"],
+        ["highgardens", "The Highgardens 2 & 3 BHK Terrace Garden Residences with Private Sun-Decks at Paranjape Forest Trails Bhugaon"],
+        ["everglades", "Everglades 1 & 2 BHK PRO Smart Nature Homes Tower near Bavdhan at Paranjape Forest Trails Bhugaon"],
+        ["athashri", "Athashri Senior Living 2 & 3 BHK Senior Citizen Assisted Care Community at Paranjape Forest Trails Bhugaon, Pune"],
+        ["swaniketan", "Swaniketan Assisted Living Senior Residences with Specialized Geriatric Healthcare at Forest Trails Bhugaon"],
+        ["verandah", "The Verandah 3 & 4 BHK Luxury Duplex Homes with Private Courtyards at Paranjape Forest Trails Bhugaon"],
+        ["orchard", "Orchard Residences 2 & 3 BHK Elevated Hillside Homes Overlooking Valley at Paranjape Forest Trails Bhugaon"],
+        ["cliff-club", "The Cliff Club 40,000 sq.ft Operational Lifestyle Clubhouse and Sports Hub at Paranjape Forest Trails Bhugaon"],
+        ["equestrian", "Professional Equestrian Horse Riding Academy, Stables, and Training Arena at Paranjape Forest Trails Bhugaon"],
+        ["ssrvm", "Sri Sri Ravishankar Vidya Mandir (SSRVM) ICSE Board Operational School Campus at Paranjape Forest Trails Bhugaon"],
+        ["master-plan", "Paranjape Forest Trails 190-Acre Master Layout Plan and Enclave Infrastructure Map in Bhugaon, Pune West"],
+        ["logo", "Paranjape Schemes Corporate Brand Logo - Premier Real Estate Developer in Pune with 35+ Year Legacy"]
+      ];
+      let derivedAlt = "Paranjape Forest Trails 190-Acre Integrated Forest Township in Bhugaon, Pune West";
+      for (const [key, val] of ALT_MAP) {
+        if (src.includes(key)) {
+          derivedAlt = val;
+          break;
+        }
+      }
       el.setAttribute("alt", derivedAlt);
     }
   }
