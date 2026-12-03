@@ -141,7 +141,7 @@ def build_enrichment(p, is_dark=False):
   </ul>
 
   <div class="eeat-editorial-box" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid {border_c};font-size:0.88rem;opacity:0.92;">
-    <strong>Editorial &amp; MahaRERA Disclosure (Updated December 2026):</strong> Published by the Paranjape Forest Trails Research Desk &amp; Authorized Marketing Partner <strong>PropSmart Realty (MahaRERA Agent Reg: A031262401295)</strong>. *Starting prices exclude stamp duty, registration, GST, floor rise, and PLC. Verify official registrations on <a href="https://maharera.maharashtra.gov.in/" target="_blank" rel="noopener noreferrer" style="color:{link_c};text-decoration:underline;">maharera.maharashtra.gov.in</a>. Direct Sales Desk: <a href="tel:+917744009295" style="color:{link_c};font-weight:700;">+91 7744009295</a>.
+    <strong>Editorial &amp; MahaRERA Disclosure (Updated December 2026):</strong> Published by the Paranjape Forest Trails Research Desk &amp; <strong>Authorized Marketing Partner (MahaRERA Agent Reg: A031262401295)</strong>. *Starting prices exclude stamp duty, registration, GST, floor rise, and PLC. Verify official registrations on <a href="https://maharera.maharashtra.gov.in/" target="_blank" rel="noopener noreferrer" style="color:{link_c};text-decoration:underline;">maharera.maharashtra.gov.in</a>. Direct Sales Desk: <a href="tel:+917744009295" style="color:{link_c};font-weight:700;">+91 7744009295</a>.
   </div>
 </section>
 """
