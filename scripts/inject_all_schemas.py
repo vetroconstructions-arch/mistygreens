@@ -482,7 +482,7 @@ def get_blogposting_schema(blog_dir_name, canonical_url):
         "headline": title,
         "datePublished": f"{date}T09:00:00+05:30",
         "dateModified": f"{date}T09:00:00+05:30",
-        "author": {"@type": "Person", "name": "Paranjape Forest Trails Editorial Team"},
+        "author": {"@type": "Person", "name": "Paranjape Forest Trails Advisory Desk"},
         "publisher": {
             "@type": "Organization",
             "name": "Paranjape Schemes (Construction) Ltd",

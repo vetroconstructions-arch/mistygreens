@@ -128,7 +128,7 @@ for root, dirs, files in os.walk(BASE):
                 )
                 tag_block += '\n  <meta property="article:section" content="Real Estate Investment">'
                 tag_block += '\n  <meta property="article:published_time" content="2026-09-15T09:00:00+05:30">'
-                tag_block += '\n  <meta property="article:author" content="Paranjape Forest Trails Editorial Team">'
+                tag_block += '\n  <meta property="article:author" content="Paranjape Forest Trails Advisory Desk">'
                 content = inject_head(content, tag_block)
                 stats['article_tags'] += 1
                 modified = True

@@ -226,8 +226,8 @@ pages = [
     {
         "path": "about/paranjape-editorial-team/index.html",
         "lang": "en",
-        "title": "About the Editorial Team | Paranjape Forest Trails Real Estate Experts",
-        "keywords": "Paranjape editorial team, real estate experts Pune",
+        "title": "About Our Real Estate Advisory Desk | Paranjape Forest Trails Real Estate Experts",
+        "keywords": "Paranjape Forest Trails Advisory Desk, real estate experts Pune",
         "json_ld": '''<script type="application/ld+json">
         {
           "@context": "https://schema.org",

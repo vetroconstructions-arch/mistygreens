@@ -359,7 +359,7 @@ const KEYWORD_ROUTES = {
   // ─── Authority & Brand E-E-A-T Routes ────────────────────────────────────────
   "/paranjape-schemes-track-record": `Paranjape Schemes track record, Paranjape Schemes history 1974, 50 years of Paranjape Schemes, 20000 homes delivered Pune, Paranjape Schemes awards, builder reliability Pune, ${BRAND_KW}`,
   "/why-choose-paranjape-schemes": `why choose Paranjape Schemes, 10 reasons buy Paranjape, Paranjape Schemes benefits, builder quality Pune, Paranjape Schemes reliability, ${BRAND_KW}`,
-  "/about/paranjape-editorial-team": `Paranjape editorial team, Pune real estate experts, MahaRERA certified advisors, property advisory Pune West, ${BRAND_KW}`,
+  "/about/paranjape-editorial-team": `Paranjape Forest Trails Advisory Desk, Pune real estate experts, MahaRERA certified advisors, property advisory Pune West, ${BRAND_KW}`,
   "/press-and-awards": `Paranjape Forest Trails awards, best township Pune West, Paranjape Schemes press coverage, Economic Times Pune real estate awards, ${BRAND_KW}`,
 
   // ─── Multilingual Regional Dominance (Hindi & Marathi) ───────────────────────

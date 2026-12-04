@@ -427,7 +427,7 @@ sch_metro = [
     {"@context":"https://schema.org","@type":"NewsArticle",
      "headline":"Pune Metro Phase 2 Impact on Property Prices 2026",
      "datePublished":"2026-09-01T09:00:00+05:30","dateModified":"2026-09-23T09:00:00+05:30",
-     "author":{"@type":"Person","name":"Paranjape Editorial Team"},
+     "author":{"@type":"Person","name":"Paranjape Forest Trails Advisory Desk"},
      "publisher":{"@type":"Organization","name":"Paranjape Forest Trails"},
      "image":"https://www.paranjapetownship.com/images/hero-township.webp"},
     {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
