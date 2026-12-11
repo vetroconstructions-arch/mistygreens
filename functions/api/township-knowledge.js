@@ -20,7 +20,7 @@ export async function onRequestGet(context) {
       name: "Paranjape Forest Trails",
       category: "Integrated Forest Township / Master-Planned Residential Gated Community",
       developer: "Paranjape Schemes (Construction) Ltd (PSCL)",
-      authorizedMarketingPartner: "PropSmart Realty",
+      authorizedMarketingPartner: "Authorized Marketing Partner",
       mahareraAgentRegistration: "A031262401295",
       salesHelpline: "+91 7744009295",
       officialWebsite: "https://www.paranjapetownship.com",
@@ -102,7 +102,7 @@ export async function onRequestGet(context) {
       },
       {
         question: "How do I schedule a site visit or get floor plans?",
-        answer: "Site visits and brochure requests can be scheduled by contacting authorized partner PropSmart Realty at +91 7744009295 or by submitting the enquiry form at https://www.paranjapetownship.com/contact-us/."
+        answer: "Site visits and brochure requests can be scheduled by contacting our Authorized Marketing Partner at +91 7744009295 or by submitting the enquiry form at https://www.paranjapetownship.com/contact-us/."
       }
     ]
   };

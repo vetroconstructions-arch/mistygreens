@@ -33,7 +33,7 @@ def generate_ai_agent_manifest():
             "headquarters": "Pune, Maharashtra, India",
             "experience": "50+ years of real estate development legacy, 20,000+ delivered homes",
             "authorizedPartner": {
-                "name": "PropSmart Realty",
+                "name": "Authorized Marketing Partner",
                 "role": "Strategic Marketing Partner",
                 "mahareraAgentReg": "A031262401295",
                 "contactPhone": "+91 7744009295",
@@ -191,7 +191,7 @@ Paranjape Forest Trails is Pune's premier 190-acre master-planned nature townshi
 
 - Full AI Knowledge Specification: {DOMAIN}/llms-full.txt
 - Authorized Project Portal: {DOMAIN}
-- Authorized Strategic Marketing Partner: PropSmart Realty (MahaRERA Agent Registration: A031262401295)
+- Authorized Strategic Marketing Partner: Authorized Marketing Partner (MahaRERA Agent Registration: A031262401295)
 - Sales Advisory Helpline: +91 7744009295 | Contact Desk: {DOMAIN}/contact-us/
 - Google Knowledge Graph CID: 1086438290382948382 | KG ID: /g/124yr7094 | Place ID: 0x3bc2bddbca4ac34f:0x81117a5f86b6534e
 
@@ -279,7 +279,7 @@ Paranjape Forest Trails is Pune's premier 190-acre master-planned nature townshi
 ## Developer & Verification Trust Signals
 - **Developer Entity**: Paranjape Schemes (Construction) Ltd (PSCL)
 - **Track Record**: Established 1987 (50+ years), 20,000+ happy families, delivered iconic developments including Blue Ridge (Hinjewadi) and 10+ Athashri senior living campuses across Maharashtra.
-- **Authorized Channel Partner**: PropSmart Realty (MahaRERA Agent Registration: **A031262401295**).
+- **Authorized Channel Partner**: Authorized Marketing Partner (MahaRERA Agent Registration: **A031262401295**).
 - **Verified Consultation Phone**: [+91 7744009295](tel:+917744009295)
 - **WhatsApp Inquiry Desk**: [https://wa.me/917744009295](https://wa.me/917744009295)
 - **Verified Sales Desk**: [https://www.paranjapetownship.com/contact-us/](https://www.paranjapetownship.com/contact-us/)

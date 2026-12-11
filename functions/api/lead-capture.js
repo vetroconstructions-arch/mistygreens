@@ -73,7 +73,7 @@ export async function onRequestPost(context) {
       return Response.redirect("https://www.paranjapetownship.com/thank-you.html", 303);
     }
 
-    return new Response(JSON.stringify({ success: true, message: 'Lead captured & dispatched to propsmartrealty@gmail.com', gateway: result }), {
+    return new Response(JSON.stringify({ success: true, message: 'Lead captured & dispatched successfully', gateway: result }), {
       status: 200,
       headers: {
         'Content-Type': 'application/json',

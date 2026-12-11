@@ -23,7 +23,7 @@ export async function onRequestGet(context) {
       trackRecord: "35+ years legacy, 200+ landmark delivered projects across 9 cities"
     },
     authorizedPartner: {
-      name: "PropSmart Realty",
+      name: "Authorized Channel Partner",
       role: "Strategic Sales & Marketing Advisory Partner",
       mahareraAgentReg: "A031262401295",
       salesHelpline: "+91 7744009295",

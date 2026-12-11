@@ -1114,6 +1114,32 @@ class PrivacyFooterEmailSanitizer {
   }
 }
 
+class PropSmartTextSanitizer {
+  constructor() {
+    this.buffer = "";
+  }
+  text(text) {
+    this.buffer += text.text;
+    if (text.lastInTextNode) {
+      let cleaned = this.buffer;
+      if (/propsmart/i.test(cleaned)) {
+        cleaned = cleaned
+          .replace(/propsmartrealty@gmail\.com/gi, "Sales Advisory Desk")
+          .replace(/PropSmart\s+Realty/gi, "Authorized Channel Partner")
+          .replace(/\bPropSmart\b/gi, "Authorized Channel Partner");
+      }
+      if (cleaned !== this.buffer) {
+        text.replace(cleaned);
+      } else if (this.buffer !== text.text) {
+        text.replace(this.buffer);
+      }
+      this.buffer = "";
+    } else {
+      text.remove();
+    }
+  }
+}
+
 // ─── Cache Strategy ──────────────────────────────────────────────────────────
 
 function applyCacheHeaders(headers, url) {
@@ -1315,9 +1341,11 @@ export async function onRequest(context) {
         .on("body", new NRIPersonalizationOptimizer(cfData.country, currency, crawlerInfo.tier > 0))
         // Handler 15: Sovereign Exit-Intent & Conversion Concierge
         .on("body", new ExitIntentConciergeInjector(crawlerInfo.tier > 0, url.pathname.startsWith("/thank-you")))
-        // Handler 16: Privacy Email Sanitizer
+        // Handler 16: Privacy Email & PropSmart Brand Sanitizer
         .on('a[href*="propsmartrealty@gmail.com"]', new PrivacyFooterEmailSanitizer())
-        .on('a[href^="mailto:"]', new PrivacyFooterEmailSanitizer());
+        .on('a[href^="mailto:"]', new PrivacyFooterEmailSanitizer())
+        .on("body", new PropSmartTextSanitizer())
+        .on("head", new PropSmartTextSanitizer());
 
       transformedResponse = rewriter.transform(response);
     }
