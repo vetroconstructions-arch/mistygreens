@@ -514,6 +514,7 @@ class HeadMetaInjector {
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/branding/favicon.png?v=20261015">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/branding/favicon.png?v=20261015">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/branding/apple-touch-icon.png?v=20261015">
+<meta name="application-name" content="Paranjape Forest Trails">
 <link rel="alternate" type="text/markdown" href="${CANONICAL_ORIGIN}/llms.txt" title="LLM Knowledge Base">
 <link rel="alternate" type="text/markdown" href="${CANONICAL_ORIGIN}/llms-full.txt" title="Complete LLM Knowledge Graph">
 <link rel="alternate" type="application/json" href="${CANONICAL_ORIGIN}/ai-facts.json" title="Verified AI Fact Sheet Dataset">
@@ -573,7 +574,12 @@ class HeadMetaInjector {
       "@type": "WebSite",
       "@id": "https://www.paranjapetownship.com/#website",
       "url": "https://www.paranjapetownship.com/",
-      "name": "Paranjape Forest Trails Bhugaon",
+      "name": "Paranjape Forest Trails",
+      "alternateName": [
+        "Paranjape Forest Trails Bhugaon",
+        "Paranjape Forest Trails Township",
+        "Paranjape Schemes Forest Trails"
+      ],
       "description": "Pune's premier 190-acre integrated forest township by Paranjape Schemes (Construction) Ltd.",
       "publisher": {
         "@type": "Organization",
