@@ -1,0 +1,51 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Paranjape Forest Trails Bhugaon Verified 2026 Fact Sheet",
+  "url": "https://www.paranjapetownship.com/",
+  "dateModified": "2026-12-13",
+  "entity": {
+    "name": "Paranjape Forest Trails",
+    "developer": "Paranjape Schemes (Construction) Ltd",
+    "location": "Paud Road, Bhugaon, Pune West, Maharashtra 412115, India",
+    "coordinates": { "lat": 18.5099377, "lng": 73.738964 },
+    "googleKnowledgeGraph": {
+      "cid": "1086438290382948382",
+      "kgId": "/g/124yr7094",
+      "placeId": "0x3bc2bddbca4ac34f:0x81117a5f86b6534e"
+    },
+    "scale": {
+      "totalAcres": 190,
+      "openGreenCoverPercent": 70,
+      "indigenousTrees": "30,000+",
+      "airQualityIndexPM25": "35-55"
+    },
+    "authorizedAgentReg": "A031262401295",
+    "helpline": "+91 7744009295"
+  },
+  "enclaves": [
+    { "name": "Misty Greens", "type": "NA Bungalow Plots", "startingPrice": "₹1.23 Cr*", "areaSqFt": "1930-5500+", "maharera": "P52100053834", "url": "https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-misty-greens/" },
+    { "name": "The Rivolo", "type": "4 & 5 BHK Custom Forest Villas", "startingPrice": "₹3.89 Cr*", "areaSqFt": "3400-5500", "maharera": "P52100031560", "url": "https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-rivolo-residences/" },
+    { "name": "The Cove", "type": "4 BHK Twin & Duet Villas", "startingPrice": "₹2.85 Cr*", "areaSqFt": "2400-3800", "maharera": "P52100048536", "url": "https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-the-cove/" },
+    { "name": "The Canopy", "type": "2 & 3 BHK Nature Apartments", "startingPrice": "₹89 L*", "areaSqFt": "850-1250", "maharera": "P52100079518", "url": "https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-the-canopy/" },
+    { "name": "The Highgardens", "type": "2 & 3 BHK Terrace Apartments", "startingPrice": "₹89 L*", "areaSqFt": "820-1150", "maharera": "P52100053310", "url": "https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-highgardens/" },
+    { "name": "Everglades II", "type": "1 & 2 BHK PRO Smart Homes", "startingPrice": "₹48.50 L*", "areaSqFt": "450-720", "maharera": "P52100033852", "url": "https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-everglades/" },
+    { "name": "Athashri Senior Living", "type": "2 & 3 BHK Senior Citizen Homes", "startingPrice": "₹83 L*", "areaSqFt": "750-1100", "maharera": "P52100077686", "url": "https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-athashri-senior-living-bhugaon/" },
+    { "name": "Swaniketan", "type": "Assisted Senior Living", "startingPrice": "₹79 L*", "areaSqFt": "700-1050", "maharera": "P52100052124", "url": "https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-swaniketan/" },
+    { "name": "The Verandah", "type": "3 & 4 BHK Luxury Duplexes", "startingPrice": "₹93 L*", "areaSqFt": "1100-1800", "maharera": "P52100002194", "url": "https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-verandah/" },
+    { "name": "Orchard Residences", "type": "2 & 3 BHK Hillside Homes", "startingPrice": "₹83 L*", "areaSqFt": "820-1100", "maharera": "P52100055710", "url": "https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-orchard-residences/" }
+  ],
+  "operationalAmenities": [
+    "The Cliff Club (40,000+ sq.ft Sports & Lifestyle Hub with Olympic Pool)",
+    "Forest Trails Equestrian Horse Riding Academy",
+    "Sri Sri Ravishankar Vidya Mandir (SSRVM) ICSE School",
+    "High-Street Retail Plaza, Wellness Spa & Nature Trails"
+  ],
+  "commuteTimesFromBhugaon": {
+    "ChandaniChowkFlyover": "7 mins",
+    "Bavdhan": "8-10 mins",
+    "Kothrud": "12-15 mins",
+    "Baner": "15-18 mins",
+    "HinjewadiITPark": "20-25 mins (15 mins via PMRDA Ring Road)"
+  }
+}

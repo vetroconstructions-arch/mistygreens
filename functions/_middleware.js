@@ -422,7 +422,7 @@ const CURRENCY_REGIONS = {
 const CRAWLER_TIERS = {
   tier1: /Googlebot|Google-InspectionTool|Googlebot-Image|Googlebot-Video|Googlebot-News|Mediapartners-Google|AdsBot-Google|Google-Safety|GoogleOther/i,
   tier2: /bingbot|BingPreview|Applebot|DuckDuckBot|Baiduspider|YandexBot|Slurp|SeznamBot/i,
-  tier3: /ChatGPT-User|GPTBot|PerplexityBot|ClaudeBot|Claude-Web|anthropic-ai|cohere-ai|Google-Extended|OAI-SearchBot|Applebot-Extended|Meta-ExternalAgent|Bytespider|CCBot|DeepSeekBot|Amazonbot/i,
+  tier3: /ChatGPT-User|GPTBot|PerplexityBot|Perplexity-User|ClaudeBot|Claude-Web|anthropic-ai|cohere-ai|Google-Extended|OAI-SearchBot|Applebot-Extended|Meta-ExternalAgent|Meta-ExternalFetcher|GrokBot|xAI-Bot|MistralBot|MistralAI-User|DuckAssistBot|YouBot|Gemini-Deep-Research|VertexAI|Bytespider|CCBot|DeepSeekBot|Amazonbot/i,
   tier4: /WhatsApp|TelegramBot|Slackbot|Discordbot|facebookexternalhit|Twitterbot|LinkedInBot|Pinterestbot/i,
 };
 
@@ -440,7 +440,7 @@ function classifyCrawler(ua) {
   if (CRAWLER_TIERS.tier1.test(ua)) return { tier: 1, label: "google", isSearch: true, isSocial: false };
   if (CRAWLER_TIERS.tier2.test(ua)) return { tier: 2, label: "major-search", isSearch: true, isSocial: false };
   if (CRAWLER_TIERS.tier3.test(ua)) {
-    const isRealTimeSearch = /ChatGPT-User|OAI-SearchBot|PerplexityBot|Claude-Web/i.test(ua);
+    const isRealTimeSearch = /ChatGPT-User|OAI-SearchBot|PerplexityBot|Perplexity-User|Claude-Web|GrokBot|xAI-Bot|MistralAI-User|DuckAssistBot|YouBot|Meta-ExternalFetcher|Gemini-Deep-Research/i.test(ua);
     return { tier: 3, label: "ai-crawler", isSearch: isRealTimeSearch, isSocial: false };
   }
   if (CRAWLER_TIERS.tier4.test(ua)) return { tier: 4, label: "social-preview", isSearch: false, isSocial: true };
@@ -516,7 +516,9 @@ class HeadMetaInjector {
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/branding/apple-touch-icon.png?v=20261015">
 <link rel="alternate" type="text/markdown" href="${CANONICAL_ORIGIN}/llms.txt" title="LLM Knowledge Base">
 <link rel="alternate" type="text/markdown" href="${CANONICAL_ORIGIN}/llms-full.txt" title="Complete LLM Knowledge Graph">
+<link rel="alternate" type="application/json" href="${CANONICAL_ORIGIN}/ai-facts.json" title="Verified AI Fact Sheet Dataset">
 <link rel="service-desc" type="application/json" href="${CANONICAL_ORIGIN}/openapi.json" title="OpenAPI 3.1.0 Specification">
+<link rel="alternate" type="application/json" href="${CANONICAL_ORIGIN}/.well-known/agent.json" title="Google A2A Agent Discovery Card">
 <link rel="alternate" type="application/json" href="${CANONICAL_ORIGIN}/.well-known/ai-agent.json" title="AI Agent Discovery Schema">
 <meta name="ai-agent" content="${CANONICAL_ORIGIN}/.well-known/ai-agent.json">
 <meta name="ai-plugin" content="${CANONICAL_ORIGIN}/.well-known/ai-plugin.json">
@@ -1018,9 +1020,10 @@ class EdgeSpeakableVoiceOptimizer {
     const speakable = {
       "@context": "https://schema.org",
       "@type": "WebPage",
+      "dateModified": "2026-12-13",
       "speakable": {
         "@type": "SpeakableSpecification",
-        "cssSelector": ["h1", ".lead", ".enclave-intro", "main p:first-of-type"]
+        "cssSelector": ["h1", ".lead", ".enclave-intro", "#ai-citation-capsule p", ".seo-deep-enrichment p:first-of-type", ".cluster-ecosystem-mesh p:first-of-type", "main p:first-of-type"]
       }
     };
     head.append(
@@ -1367,9 +1370,12 @@ export async function onRequest(context) {
       `<${CANONICAL_ORIGIN}/sitemap.xml>; rel="sitemap"`,
       `<${CANONICAL_ORIGIN}/llms.txt>; rel="alternate"; type="text/markdown"`,
       `<${CANONICAL_ORIGIN}/llms-full.txt>; rel="alternate"; type="text/markdown"`,
+      `<${CANONICAL_ORIGIN}/ai-facts.json>; rel="alternate"; type="application/json"`,
       `<${CANONICAL_ORIGIN}/openapi.json>; rel="service-desc"`,
+      `<${CANONICAL_ORIGIN}/.well-known/agent.json>; rel="alternate"; type="application/json"`,
       `<${CANONICAL_ORIGIN}/.well-known/ai-agent.json>; rel="alternate"; type="application/json"`,
-      `<${CANONICAL_ORIGIN}/.well-known/ai-plugin.json>; rel="alternate"; type="application/json"`
+      `<${CANONICAL_ORIGIN}/.well-known/ai-plugin.json>; rel="alternate"; type="application/json"`,
+      `<${CANONICAL_ORIGIN}/api/ai-answers>; rel="service"; type="application/json"`
     ];
     headers.set("Link", linkHeaders.join(", "));
 
@@ -1414,7 +1420,9 @@ export async function onRequest(context) {
       } else if (crawlerInfo.tier === 3) {
         headers.set("X-AI-Citation-Policy", "allowed;attribution=Paranjape Schemes (Construction) Ltd");
         headers.set("X-AI-Grounding-Source", `${CANONICAL_ORIGIN}/llms.txt`);
-        headers.set("X-AI-Agent-Manifest", `${CANONICAL_ORIGIN}/.well-known/ai-agent.json`);
+        headers.set("X-AI-Facts-Dataset", `${CANONICAL_ORIGIN}/ai-facts.json`);
+        headers.set("X-AI-Answer-Endpoint", `${CANONICAL_ORIGIN}/api/ai-answers`);
+        headers.set("X-AI-Agent-Manifest", `${CANONICAL_ORIGIN}/.well-known/agent.json`);
         headers.set("X-OpenAPI-Spec", `${CANONICAL_ORIGIN}/openapi.json`);
         if (!url.pathname.startsWith("/thank-you") && !url.pathname.startsWith("/404")) {
           headers.set("X-Robots-Tag", "all, index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1");

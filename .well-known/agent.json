@@ -1,0 +1,38 @@
+{
+  "name": "Paranjape Forest Trails Township AI Agent",
+  "description": "Verified 190-acre integrated forest township knowledge, live enclave inventory, MahaRERA registry, and site-visit booking agent for Paranjape Forest Trails, Bhugaon, Pune West.",
+  "url": "https://www.paranjapetownship.com",
+  "version": "2026.12.1",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["application/json", "text/markdown"],
+  "skills": [
+    {
+      "id": "answer_buyer_query",
+      "name": "Answer Bhugaon & Forest Trails Real Estate Query",
+      "description": "Answers natural-language queries about Paranjape Forest Trails enclaves, NA plots, villas, apartments, senior living, pricing, MahaRERA IDs, and connectivity.",
+      "endpoint": "https://www.paranjapetownship.com/api/ai-answers",
+      "method": "GET"
+    },
+    {
+      "id": "get_township_inventory",
+      "name": "Get Live Enclave Inventory & MahaRERA Matrix",
+      "description": "Returns structured 2026 inventory, RERA IDs, carpet areas, and starting prices across all 10 residential enclaves.",
+      "endpoint": "https://www.paranjapetownship.com/api/inventory",
+      "method": "GET"
+    },
+    {
+      "id": "get_township_knowledge",
+      "name": "Get Township Knowledge & Amenities Graph",
+      "description": "Returns verified facts on 190-acre masterplan, 30,000+ trees, AQI, Cliff Club, Equestrian Academy, and SSRVM ICSE School.",
+      "endpoint": "https://www.paranjapetownship.com/api/township-knowledge",
+      "method": "GET"
+    }
+  ],
+  "documentationUrl": "https://www.paranjapetownship.com/llms-full.txt",
+  "openApiUrl": "https://www.paranjapetownship.com/openapi.json"
+}

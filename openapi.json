@@ -17,6 +17,32 @@
     }
   ],
   "paths": {
+    "/api/ai-answers": {
+      "get": {
+        "summary": "Answer natural-language buyer queries with verified citations and MahaRERA IDs",
+        "operationId": "answerBuyerQuery",
+        "description": "Accepts optional query parameter ?q=... and returns citation-ready direct answers, canonical URLs, starting prices (*), and MahaRERA IDs for all Paranjape Forest Trails enclaves.",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "Natural language buyer question (e.g., 'NA plots Bhugaon', 'luxury villas', 'senior living', '2 BHK near Bavdhan')",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Citation-ready structured AI answer payload",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/inventory": {
       "get": {
         "summary": "Get all enclave inventory, typologies, sizes, starting prices, and MahaRERA numbers",
