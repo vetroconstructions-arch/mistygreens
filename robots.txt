@@ -38,8 +38,6 @@ User-agent: Bytespider
 User-agent: Diffbot
 User-agent: CCBot
 Allow: /
-Allow: /rss.xml
-Allow: /feed.json
 Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /openapi.json
@@ -66,5 +64,4 @@ Sitemap: https://www.paranjapetownship.com/sitemap-products.xml
 Sitemap: https://www.paranjapetownship.com/sitemap-news.xml
 Sitemap: https://www.paranjapetownship.com/sitemap-images.xml
 Sitemap: https://www.paranjapetownship.com/rss.xml
-Sitemap: https://www.paranjapetownship.com/feed.json
 Sitemap: https://www.paranjapetownship.com/web-stories/feed.xml
