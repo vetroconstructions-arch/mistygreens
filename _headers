@@ -19,10 +19,11 @@
 
 /
   Cache-Control: public, max-age=0, s-maxage=604800, stale-while-revalidate=86400
-  Link: </images/drone-aerial.webp>; rel=preload; as=image; fetchpriority=high
+  Link: </images/drone-aerial.webp>; rel=preload; as=image; fetchpriority=high, </rss.xml>; rel=alternate; type="application/rss+xml", </feed.json>; rel=alternate; type="application/feed+json", </sitemap.xml>; rel=sitemap, </llms.txt>; rel=alternate; type="text/markdown", </ai-facts.json>; rel=alternate; type="application/json", </openapi.json>; rel=service-desc, </.well-known/agent.json>; rel=alternate; type="application/json"
 
 /*.html
   Cache-Control: public, max-age=0, s-maxage=604800, stale-while-revalidate=86400
+  Link: </rss.xml>; rel=alternate; type="application/rss+xml", </feed.json>; rel=alternate; type="application/feed+json", </sitemap.xml>; rel=sitemap, </llms.txt>; rel=alternate; type="text/markdown", </ai-facts.json>; rel=alternate; type="application/json"
 
 /sw.js
   Cache-Control: public, max-age=0, must-revalidate
@@ -85,26 +86,89 @@
 /google-*.xml
   Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
   Content-Type: application/xml; charset=utf-8
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: index, follow
 
 /rss.xml
   Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
   Content-Type: application/rss+xml; charset=utf-8
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: index, follow
+
+/feed.json
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
+  Content-Type: application/feed+json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: index, follow
 
 /web-stories/feed.xml
   Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
   Content-Type: application/rss+xml; charset=utf-8
-
-
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: index, follow
 
 /robots.txt
   Cache-Control: public, max-age=3600, s-maxage=86400
   Content-Type: text/plain; charset=utf-8
+  Access-Control-Allow-Origin: *
 
 /llms*.txt
   Cache-Control: public, max-age=3600, s-maxage=86400
-  Content-Type: text/plain; charset=utf-8
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: index, follow
 
-/api/*
+/ai-facts.json
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: index, follow
+
+/openapi.json
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: index, follow
+
+/ai-manifest.json
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: index, follow
+
+/.well-known/*
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: index, follow
+
+/api/ai-answers
+  Cache-Control: public, max-age=300, s-maxage=3600
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, OPTIONS
+  X-Robots-Tag: index, follow
+
+/api/inventory
+  Cache-Control: public, max-age=300, s-maxage=3600
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, OPTIONS
+  X-Robots-Tag: index, follow
+
+/api/township-knowledge
+  Cache-Control: public, max-age=300, s-maxage=3600
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, OPTIONS
+  X-Robots-Tag: index, follow
+
+/api/lead-capture
+  Cache-Control: no-store, no-cache
+  Access-Control-Allow-Origin: https://www.paranjapetownship.com
+  Access-Control-Allow-Methods: POST, OPTIONS
+
+/api/enquiry
   Cache-Control: no-store, no-cache
   Access-Control-Allow-Origin: https://www.paranjapetownship.com
   Access-Control-Allow-Methods: POST, OPTIONS

@@ -515,6 +515,9 @@ class HeadMetaInjector {
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/branding/favicon.png?v=20261015">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/branding/apple-touch-icon.png?v=20261015">
 <meta name="application-name" content="Paranjape Forest Trails">
+<link rel="alternate" type="application/rss+xml" href="${CANONICAL_ORIGIN}/rss.xml" title="Paranjape Forest Trails RSS Feed">
+<link rel="alternate" type="application/feed+json" href="${CANONICAL_ORIGIN}/feed.json" title="Paranjape Forest Trails JSON Feed">
+<link rel="sitemap" type="application/xml" href="${CANONICAL_ORIGIN}/sitemap.xml" title="Paranjape Forest Trails Master Sitemap">
 <link rel="alternate" type="text/markdown" href="${CANONICAL_ORIGIN}/llms.txt" title="LLM Knowledge Base">
 <link rel="alternate" type="text/markdown" href="${CANONICAL_ORIGIN}/llms-full.txt" title="Complete LLM Knowledge Graph">
 <link rel="alternate" type="application/json" href="${CANONICAL_ORIGIN}/ai-facts.json" title="Verified AI Fact Sheet Dataset">
@@ -1374,6 +1377,8 @@ export async function onRequest(context) {
     const linkHeaders = [
       ...EARLY_HINTS_LINKS,
       `<${CANONICAL_ORIGIN}/sitemap.xml>; rel="sitemap"`,
+      `<${CANONICAL_ORIGIN}/rss.xml>; rel="alternate"; type="application/rss+xml"`,
+      `<${CANONICAL_ORIGIN}/feed.json>; rel="alternate"; type="application/feed+json"`,
       `<${CANONICAL_ORIGIN}/llms.txt>; rel="alternate"; type="text/markdown"`,
       `<${CANONICAL_ORIGIN}/llms-full.txt>; rel="alternate"; type="text/markdown"`,
       `<${CANONICAL_ORIGIN}/ai-facts.json>; rel="alternate"; type="application/json"`,

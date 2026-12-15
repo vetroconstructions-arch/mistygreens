@@ -1,135 +1,97 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>Paranjape Forest Trails | Verified Updates</title>
+  <title>Paranjape Forest Trails | Bhugaon Township Updates &amp; Enclaves</title>
   <link>https://www.paranjapetownship.com/</link>
-  <description>Latest updates on NA Bungalow Plots, Luxury Villas, and Apartments at Forest Trails Bhugaon, Pune.</description>
-  <language>en-us</language>
-  <lastBuildDate>Sat, 07 Nov 2026 15:40:00 +0530</lastBuildDate>
+  <description>Verified 2026 updates on NA Bungalow Plots, Luxury Forest Villas, Twin Bungalows, Apartments, and Senior Living at Paranjape Forest Trails, Bhugaon, Pune West.</description>
+  <language>en-IN</language>
+  <lastBuildDate>Tue, 15 Dec 2026 13:45:00 +0530</lastBuildDate>
   <atom:link href="https://www.paranjapetownship.com/rss.xml" rel="self" type="application/rss+xml" />
   <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/" />
   <atom:link rel="hub" href="https://pubsubhubbub.superfeedr.com/" />
-  
   <item>
-    <title>Sovereign Anthology: The 190-Acre Integrated Township</title>
+    <title>Paranjape Forest Trails, Bhugaon — 190-Acre Integrated Forest Township (2026 Master Portal)</title>
     <link>https://www.paranjapetownship.com/</link>
-    <guid>https://www.paranjapetownship.com/</guid>
-    <description>Experience the largest forest-themed township in West Pune. Explore luxury living at its finest.</description>
-    <pubDate>Sun, 15 Mar 2026 00:00:00 +0530</pubDate>
+    <guid isPermaLink="true">https://www.paranjapetownship.com/</guid>
+    <description>190-acre master-planned forest township on Paud Road, Bhugaon, Pune West by Paranjape Schemes (Construction) Ltd. 30,000+ trees, 35-55 AQI, SSRVM ICSE School, 40,000+ sq.ft Cliff Club, and Equestrian Academy.</description>
+    <pubDate>Tue, 15 Dec 2026 09:00:00 +0530</pubDate>
   </item>
-  
   <item>
-    <title>Premium NA Bungalow Plots in Bhugaon</title>
-    <link>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-na-bungalow-plots-bhugaon/</link>
-    <guid>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-na-bungalow-plots-bhugaon/</guid>
-    <description>Secure your piece of Pune's premium real estate. Gated community villa plots in Misty Greens.</description>
-    <pubDate>Sun, 15 Mar 2026 00:00:00 +0530</pubDate>
+    <title>Misty Greens NA Bungalow Plots at Paranjape Forest Trails Bhugaon (MahaRERA: P52100053834)</title>
+    <link>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-misty-greens/</link>
+    <guid isPermaLink="true">https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-misty-greens/</guid>
+    <description>Collector &amp; PMRDA-sanctioned freehold NA bungalow plots (1,930 - 5,500+ sq.ft) with individual 7/12 extract starting ₹1.23 Cr*.</description>
+    <pubDate>Tue, 15 Dec 2026 08:45:00 +0530</pubDate>
   </item>
-
   <item>
-    <title>Luxury Forest Villas | The Rivolo</title>
-    <link>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-luxury-forest-villas-bhugaon/</link>
-    <guid>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-luxury-forest-villas-bhugaon/</guid>
-    <description>Elite hillside villas in Pune west, offering privacy and tranquility within a secure township.</description>
-    <pubDate>Sun, 15 Mar 2026 00:00:00 +0530</pubDate>
+    <title>The Rivolo 4 &amp; 5 BHK Custom Luxury Forest Villas, Bhugaon (MahaRERA: P52100031560)</title>
+    <link>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-rivolo-residences/</link>
+    <guid isPermaLink="true">https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-rivolo-residences/</guid>
+    <description>Bespoke 4 &amp; 5 BHK hillside forest villas (3,400 - 5,500 sq.ft) with private landscaped lawns and Sahyadri valley views starting ₹3.89 Cr*.</description>
+    <pubDate>Tue, 15 Dec 2026 08:30:00 +0530</pubDate>
   </item>
-
-  <!-- Paranjape Schemes SEO Landing Pages -->
   <item>
-    <title>Paranjape Schemes Forest Trails Bhugaon | Verified Township Portal</title>
-    <link>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-pune/</link>
-    <guid>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-pune/</guid>
-    <description>Paranjape Schemes Forest Trails Bhugaon – 190-acre luxury township with NA plots, villas, and apartments in West Pune.</description>
-    <pubDate>Sun, 16 Mar 2026 17:00:00 +0530</pubDate>
+    <title>The Cove 4 BHK Luxury Duet Villas &amp; Twin Bungalows, Bhugaon (MahaRERA: P52100048536)</title>
+    <link>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-the-cove/</link>
+    <guid isPermaLink="true">https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-the-cove/</guid>
+    <description>85 exclusive 4 BHK twin duet villas across 9 acres with private gardens and expansive terraces starting ₹2.85 Cr*.</description>
+    <pubDate>Tue, 15 Dec 2026 08:15:00 +0530</pubDate>
   </item>
-
   <item>
-    <title>Paranjape Schemes Forest Trails Plots | NA Bungalow Plots</title>
-    <link>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-plots/</link>
-    <guid>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-plots/</guid>
-    <description>Premium RERA-approved NA bungalow plots from 1,850 to 7,000 sq.ft. in Misty Greens by Paranjape Schemes.</description>
-    <pubDate>Sun, 16 Mar 2026 17:00:00 +0530</pubDate>
+    <title>The Canopy 2 &amp; 3 BHK Forest-Facing Apartments, Bhugaon (MahaRERA: P52100079518)</title>
+    <link>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-the-canopy/</link>
+    <guid isPermaLink="true">https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-the-canopy/</guid>
+    <description>Spacious 2 &amp; 3 BHK nature apartments (850 - 1,250 sq.ft) overlooking reserved Sahyadri greens starting ₹89 L*.</description>
+    <pubDate>Tue, 15 Dec 2026 08:00:00 +0530</pubDate>
   </item>
-
   <item>
-    <title>Paranjape Schemes Forest Trails Villas | Luxury Independent Villas</title>
-    <link>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-villas/</link>
-    <guid>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-villas/</guid>
-    <description>Exclusive 4 &amp; 5 BHK luxury independent villas at The Rivolo by Paranjape Schemes.</description>
-    <pubDate>Sun, 16 Mar 2026 17:00:00 +0530</pubDate>
+    <title>The Highgardens 2 &amp; 3 BHK Terrace Residences, Bhugaon (MahaRERA: P52100053310)</title>
+    <link>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-highgardens/</link>
+    <guid isPermaLink="true">https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-highgardens/</guid>
+    <description>2 &amp; 3 BHK stepped terrace garden apartments with private sun-decks starting ₹89 L*.</description>
+    <pubDate>Mon, 14 Dec 2026 18:00:00 +0530</pubDate>
   </item>
-
   <item>
-    <title>Paranjape Schemes Forest Trails Bungalows | Independent Bungalows</title>
-    <link>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-bungalows/</link>
-    <guid>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-bungalows/</guid>
-    <description>Premium independent bungalows with private gardens and Sahyadri views by Paranjape Schemes Bhugaon.</description>
-    <pubDate>Sun, 16 Mar 2026 17:00:00 +0530</pubDate>
+    <title>Everglades II 1 &amp; 2 BHK PRO Smart Homes near Bavdhan (MahaRERA: P52100033852)</title>
+    <link>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-everglades/</link>
+    <guid isPermaLink="true">https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-everglades/</guid>
+    <description>Smart 1 &amp; 2 BHK residences inside Forest Trails Bhugaon near Bavdhan &amp; Chandani Chowk starting ₹48.50 L*.</description>
+    <pubDate>Mon, 14 Dec 2026 16:00:00 +0530</pubDate>
   </item>
-
   <item>
-    <title>Paranjape Schemes Forest Trails Apartments | 2, 3 &amp; 4 BHK</title>
-    <link>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-apartments/</link>
-    <guid>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-apartments/</guid>
-    <description>Premium 2, 3 &amp; 4 BHK luxury flats in The Canopy and Verandah at Paranjape Forest Trails Bhugaon.</description>
-    <pubDate>Sun, 16 Mar 2026 17:00:00 +0530</pubDate>
+    <title>Athashri Senior Living Bhugaon — 2 &amp; 3 BHK Age-Friendly Homes (MahaRERA: P52100077686)</title>
+    <link>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-athashri-senior-living-bhugaon/</link>
+    <guid isPermaLink="true">https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-athashri-senior-living-bhugaon/</guid>
+    <description>Dedicated senior citizen community with 24/7 medical concierge, anti-skid design, and community dining starting ₹83 L*.</description>
+    <pubDate>Mon, 14 Dec 2026 14:00:00 +0530</pubDate>
   </item>
-
   <item>
-    <title>Paranjape Schemes Forest Trails Price List &amp; Brochure</title>
-    <link>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-price/</link>
-    <guid>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-price/</guid>
-    <description>Verified Paranjape Schemes Forest Trails price list, floor plans, and brochure. Transparent pricing for all configurations.</description>
-    <pubDate>Sun, 16 Mar 2026 17:00:00 +0530</pubDate>
+    <title>Swaniketan Assisted Senior Living Residences, Bhugaon (MahaRERA: P52100052124)</title>
+    <link>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-swaniketan/</link>
+    <guid isPermaLink="true">https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-swaniketan/</guid>
+    <description>Specialized assisted geriatric care residences inside Paranjape Forest Trails starting ₹79 L*.</description>
+    <pubDate>Mon, 14 Dec 2026 12:00:00 +0530</pubDate>
   </item>
-
   <item>
-    <title>2026 Verified Price Sheet | Paranjape Forest Trails Bhugaon</title>
-    <link>https://www.paranjapetownship.com/paranjape-forest-trails-bhugaon-price-2026/</link>
-    <guid>https://www.paranjapetownship.com/paranjape-forest-trails-bhugaon-price-2026/</guid>
-    <description>Verified developer price list 2026 for Everglades 1 &amp; 2 BHK (from ₹48.50 L*), Misty Greens plots (from ₹1.23 Cr*), and Rivolo luxury villas.</description>
-    <pubDate>Tue, 03 Nov 2026 21:00:00 +0530</pubDate>
+    <title>The Verandah 3 &amp; 4 BHK Luxury Duplexes, Bhugaon (MahaRERA: P52100002194)</title>
+    <link>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-verandah/</link>
+    <guid isPermaLink="true">https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-verandah/</guid>
+    <description>Expansive 3 &amp; 4 BHK duplex residences with private courtyards starting ₹93 L*.</description>
+    <pubDate>Sun, 13 Dec 2026 18:00:00 +0530</pubDate>
   </item>
-
   <item>
-    <title>Resale Flats &amp; Villas | Paranjape Forest Trails</title>
-    <link>https://www.paranjapetownship.com/paranjape-forest-trails-resale-flats-villas/</link>
-    <guid>https://www.paranjapetownship.com/paranjape-forest-trails-resale-flats-villas/</guid>
-    <description>Verified resale inventory, pricing trends, and resale process for 1, 2, 3 BHK apartments and independent villas in Forest Trails Bhugaon.</description>
-    <pubDate>Tue, 03 Nov 2026 21:00:00 +0530</pubDate>
+    <title>Orchard Residences 2 &amp; 3 BHK Hillside Homes, Bhugaon (MahaRERA: P52100055710)</title>
+    <link>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-orchard-residences/</link>
+    <guid isPermaLink="true">https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-orchard-residences/</guid>
+    <description>Elevated hillside 2 &amp; 3 BHK apartments overlooking Bhugaon valley starting ₹83 L*.</description>
+    <pubDate>Sun, 13 Dec 2026 16:00:00 +0530</pubDate>
   </item>
-
   <item>
-    <title>Brochure &amp; Master Plan PDF Download | Paranjape Forest Trails</title>
-    <link>https://www.paranjapetownship.com/paranjape-forest-trails-brochure-master-plan-pdf-download/</link>
-    <guid>https://www.paranjapetownship.com/paranjape-forest-trails-brochure-master-plan-pdf-download/</guid>
-    <description>Download verified high-resolution 190-acre master layout blueprints, enclave floor plans, and comprehensive township brochure PDF.</description>
-    <pubDate>Tue, 03 Nov 2026 21:00:00 +0530</pubDate>
+    <title>The Cliff Club, Equestrian Academy &amp; SSRVM ICSE School — Operational Township Ecosystem</title>
+    <link>https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-amenities/the-cliff-club/</link>
+    <guid isPermaLink="true">https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-amenities/the-cliff-club/</guid>
+    <description>40,000+ sq.ft Cliff Club with Olympic pool, professional Equestrian Horse Riding Academy, and operational SSRVM ICSE School inside Forest Trails Bhugaon.</description>
+    <pubDate>Sun, 13 Dec 2026 12:00:00 +0530</pubDate>
   </item>
-
-  <item>
-    <title>Construction Status &amp; Possession Timeline 2026 | Paranjape Forest Trails</title>
-    <link>https://www.paranjapetownship.com/paranjape-forest-trails-construction-status-possession-2026/</link>
-    <guid>https://www.paranjapetownship.com/paranjape-forest-trails-construction-status-possession-2026/</guid>
-    <description>Live engineering updates, slab completion schedules, and registered MahaRERA possession milestones across active enclaves.</description>
-    <pubDate>Tue, 03 Nov 2026 21:00:00 +0530</pubDate>
-  </item>
-
-  <item>
-    <title>Resident Reviews &amp; Township Living Fact-Check | Paranjape Forest Trails</title>
-    <link>https://www.paranjapetownship.com/paranjape-forest-trails-resident-reviews-fact-check/</link>
-    <guid>https://www.paranjapetownship.com/paranjape-forest-trails-resident-reviews-fact-check/</guid>
-    <description>Honest verified resident reviews, fact-checked commute times, water infrastructure, safety, and community culture.</description>
-    <pubDate>Tue, 03 Nov 2026 21:00:00 +0530</pubDate>
-  </item>
-
-  <item>
-    <title>Flats &amp; Villas for Rent | Paranjape Forest Trails Bhugaon</title>
-    <link>https://www.paranjapetownship.com/flats-for-rent-paranjape-forest-trails-bhugaon/</link>
-    <guid>https://www.paranjapetownship.com/flats-for-rent-paranjape-forest-trails-bhugaon/</guid>
-    <description>Rental yield benchmarks, tenant demand, available 1, 2, 3 BHK rental apartments and twin bungalows near Bavdhan and Kothrud.</description>
-    <pubDate>Tue, 03 Nov 2026 21:00:00 +0530</pubDate>
-  </item>
-
 </channel>
 </rss>
