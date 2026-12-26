@@ -80,8 +80,8 @@ const PERMALINK_REDIRECTS = {
   "/whistling-meadows-villas-bhugaon": "/paranjape-forest-trails-township-bhugaon-luxury-forest-villas-bhugaon/",
   "/atmos-smart-homes-bhugaon": "/paranjape-forest-trails-township-bhugaon-apartments/",
   "/hero.jpg": "/images/hero-township.webp",
-  "/master-plan.jpg": "/images/master-layout-plan.webp",
-  "/images/logo.png": "/favicon.png",
+  "/master-plan.jpg": "/images/master-plan.webp",
+  "/assets/branding/paranjape-corporate-logo.webp": "/favicon.png",
 };
 
 // ─── Edge Keyword Routing Table ───────────────────────────────────────────────
