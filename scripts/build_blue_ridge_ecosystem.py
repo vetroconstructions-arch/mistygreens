@@ -232,7 +232,7 @@ CLUSTER_CARDS_SECTION = """
   <h2>Explore All Clusters &amp; Sub-Projects Inside Paranjape Blue Ridge</h2>
   <p>Filter or select any cluster inside the <strong>138-acre Paranjape Blue Ridge Township, Hinjewadi Phase 1</strong> to inspect floor plans, MahaRERA registrations, and 2026 pricing:</p>
   <div class="br-tabs" role="tablist" aria-label="Filter Blue Ridge Clusters">
-    <button class="br-tab-btn active" onclick="filterBR('all', this)">All Clusters (8)</button>
+    <button class="br-tab-btn active" onclick="filterBR('all', this)">All Clusters (10)</button>
     <button class="br-tab-btn" onclick="filterBR('1bhk', this)">1 BHK Lofts</button>
     <button class="br-tab-btn" onclick="filterBR('2bhk', this)">2 &amp; 3 BHK Towers</button>
     <button class="br-tab-btn" onclick="filterBR('luxury', this)">4 &amp; 5 BHK Sky Suites</button>
@@ -240,7 +240,7 @@ CLUSTER_CARDS_SECTION = """
   </div>
   <div class="br-grid" id="br-cluster-grid">
     <a class="br-card" data-cat="1bhk 2bhk luxury" href="/paranjape-blue-ridge-hinjewadi/">
-      <img class="br-card-img" src="/images/drone-aerial.webp" alt="Paranjape Blue Ridge 138-Acre Integrated Township Aerial View Hinjewadi Phase 1 Pune" width="600" height="320" loading="lazy">
+      <img class="br-card-img" src="/images/blue-ridge-township-hero.webp" alt="Paranjape Blue Ridge 138-Acre Integrated Township Aerial View Hinjewadi Phase 1 Pune" width="600" height="320" loading="lazy">
       <div class="br-card-body">
         <div>
           <h3>Blue Ridge Township Hub</h3>
@@ -259,8 +259,28 @@ CLUSTER_CARDS_SECTION = """
         <div class="br-badge-row"><span class="br-rera-badge">P52100000060</span><span class="br-price-badge">₹48 L* – ₹75 L*</span></div>
       </div>
     </a>
+    <a class="br-card" data-cat="2bhk luxury" href="/paranjape-blue-ridge-hinjewadi/the-altius/">
+      <img class="br-card-img" src="/images/blue-ridge-ridges-41.webp" alt="The Altius Tower 26 R7 3 4 and 5 BHK Luxury Residences at Paranjape Blue Ridge Hinjewadi Pune" width="600" height="320" loading="lazy">
+      <div class="br-card-body">
+        <div>
+          <h3>The Altius (Tower 26 / R7)</h3>
+          <p class="br-card-meta">G+36/39 storey 3, 4 &amp; 5 BHK luxury tower &bull; 3-side open</p>
+        </div>
+        <div class="br-badge-row"><span class="br-rera-badge">P52100078116</span><span class="br-price-badge">₹1.61 Cr* – ₹3.95 Cr*+</span></div>
+      </div>
+    </a>
+    <a class="br-card" data-cat="2bhk luxury" href="/paranjape-blue-ridge-hinjewadi/the-promenade/">
+      <img class="br-card-img" src="/images/blue-ridge-township-hero.webp" alt="The Promenade Waterfront 3 and 4 BHK Residences at Paranjape Blue Ridge Hinjewadi Pune" width="600" height="320" loading="lazy">
+      <div class="br-card-body">
+        <div>
+          <h3>The Promenade (Waterfront 3 &amp; 4 BHK)</h3>
+          <p class="br-card-meta">32-storey Mula Riverfront towers &bull; Only 3 homes per floor</p>
+        </div>
+        <div class="br-badge-row"><span class="br-rera-badge">P52100029952</span><span class="br-price-badge">₹1.65 Cr* – ₹2.50 Cr*+</span></div>
+      </div>
+    </a>
     <a class="br-card" data-cat="2bhk luxury" href="/paranjape-blue-ridge-hinjewadi/the-ridges-41/">
-      <img class="br-card-img" src="/images/cliff-club-pool-night.webp" alt="The Ridges 41 Storey Sky Towers at Paranjape Blue Ridge Hinjewadi Pune" width="600" height="320" loading="lazy">
+      <img class="br-card-img" src="/images/blue-ridge-ridges-41.webp" alt="The Ridges 41 Storey Sky Towers at Paranjape Blue Ridge Hinjewadi Pune" width="600" height="320" loading="lazy">
       <div class="br-card-body">
         <div>
           <h3>The Ridges 41 (41-Storey)</h3>
@@ -290,7 +310,7 @@ CLUSTER_CARDS_SECTION = """
       </div>
     </a>
     <a class="br-card" data-cat="1bhk 2bhk luxury lifestyle" href="/paranjape-blue-ridge-hinjewadi/floor-plans-and-pricing/">
-      <img class="br-card-img" src="/images/canopy-master-layout.webp" alt="Paranjape Blue Ridge Floor Plans and 2026 Price Sheet Hinjewadi Pune" width="600" height="320" loading="lazy">
+      <img class="br-card-img" src="/images/blue-ridge-master-layout.webp" alt="Paranjape Blue Ridge Floor Plans and 2026 Price Sheet Hinjewadi Pune" width="600" height="320" loading="lazy">
       <div class="br-card-body">
         <div>
           <h3>Floor Plans &amp; 2026 Price Sheet</h3>
@@ -310,7 +330,7 @@ CLUSTER_CARDS_SECTION = """
       </div>
     </a>
     <a class="br-card" data-cat="lifestyle" href="/paranjape-blue-ridge-hinjewadi/master-layout-and-sez/">
-      <img class="br-card-img" src="/images/drone-aerial.webp" alt="Paranjape Blue Ridge 138-Acre Master Layout Plan and IT SEZ Hinjewadi Phase 1" width="600" height="320" loading="lazy">
+      <img class="br-card-img" src="/images/blue-ridge-master-layout.webp" alt="Paranjape Blue Ridge 138-Acre Master Layout Plan and IT SEZ Hinjewadi Phase 1" width="600" height="320" loading="lazy">
       <div class="br-card-body">
         <div>
           <h3>138-Acre Master Layout &amp; IT SEZ</h3>
@@ -372,6 +392,8 @@ ENQUIRY_FORM_SECTION = """
       <input id="br-phone" name="phone" type="tel" required placeholder="+91 98XXXXXXXX" autocomplete="tel" inputmode="tel"/>
       <label for="br-cluster">Preferred Cluster / Configuration</label>
       <select id="br-cluster" name="interest">
+        <option value="Blue Ridge - The Altius Tower 26 (3, 4, 5 BHK)">The Altius Tower 26 / R7 (3, 4 &amp; 5 BHK)</option>
+        <option value="Blue Ridge - The Promenade (3, 4 BHK Waterfront)">The Promenade (3 &amp; 4 BHK Waterfront Residences)</option>
         <option value="Blue Ridge - The Ridges 41 (2, 3, 4 BHK)">The Ridges 41 (2, 3 &amp; 4 BHK Sky Towers)</option>
         <option value="Blue Ridge - The Lofts (1 BHK / Studio)">The Lofts (1 BHK &amp; Studio Lofts)</option>
         <option value="Blue Ridge - Orion Towers 15-17 (2, 3 BHK)">Orion Towers 15, 16, 17 (2 &amp; 3 BHK)</option>
@@ -388,7 +410,7 @@ ENQUIRY_FORM_SECTION = """
 PAGES = [
     {
         "slug": "paranjape-blue-ridge-hinjewadi",
-        "hero_img": "/images/drone-aerial.webp",
+        "hero_img": "/images/blue-ridge-township-hero.webp",
         "title": "Paranjape Blue Ridge Township Hinjewadi Phase 1 | Clusters, Master Plan & 2026 Price",
         "meta_desc": "Paranjape Blue Ridge Township, Hinjewadi Phase 1 Pune (138 Acres). Explore The Lofts, The Ridges 41, Orion Towers, 9-Hole Golf Course, ICSE School, Floor Plans, MahaRERA & 2026 Prices.",
         "keywords": "Paranjape Blue Ridge, Blue Ridge Hinjewadi Phase 1, Blue Ridge Township Pune, The Ridges 41 Blue Ridge, The Lofts Blue Ridge, Orion Towers Blue Ridge, Blue Ridge 2 BHK 3 BHK 4 BHK price 2026, Blue Ridge MahaRERA, Paranjape Schemes Hinjewadi",
@@ -449,6 +471,22 @@ PAGES = [
           <td>920 – 2,150 sq.ft</td>
           <td>₹1.10 Cr* – ₹2.40 Cr*</td>
           <td>P52100016328</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/paranjape-blue-ridge-hinjewadi/the-altius/">The Altius (Tower 26 / R7)</a></strong></td>
+          <td>G+36/39-Storey Luxury Tower</td>
+          <td>3, 4 &amp; 5 BHK Sky Residences</td>
+          <td>1,222 – 2,740 sq.ft</td>
+          <td>₹1.61 Cr* – ₹3.95 Cr*+</td>
+          <td>P52100078116</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/paranjape-blue-ridge-hinjewadi/the-promenade/">The Promenade Residences</a></strong></td>
+          <td>32-Storey Riverfront Wing</td>
+          <td>3 &amp; 4 BHK Waterfront Homes</td>
+          <td>1,316 – 1,718 sq.ft</td>
+          <td>₹1.65 Cr* – ₹2.50 Cr*+</td>
+          <td>P52100029952</td>
         </tr>
         <tr>
           <td><strong><a href="/paranjape-blue-ridge-hinjewadi/the-ridges-41/">The Ridges 41</a></strong></td>
@@ -531,8 +569,93 @@ PAGES = [
         ]
     },
     {
+        "slug": "paranjape-blue-ridge-hinjewadi/the-altius",
+        "hero_img": "/images/blue-ridge-ridges-41.webp",
+        "title": "The Altius at Blue Ridge Hinjewadi | 3, 4 & 5 BHK | P52100078116",
+        "meta_desc": "The Altius (Tower 26 / R7) at Paranjape Blue Ridge Township, Hinjewadi Phase 1 Pune. G+36/39 storey 3, 4 & 5 BHK luxury residences (1,222–2,740 sq.ft carpet) from ₹1.61 Cr*. MahaRERA P52100078116.",
+        "keywords": "The Altius Blue Ridge, Paranjape The Altius Hinjewadi, Tower 26 R7 Blue Ridge, P52100078116, 3 BHK 4 BHK 5 BHK Blue Ridge Hinjewadi",
+        "h1": "The Altius (Tower 26 / R7) at Paranjape Blue Ridge — 3, 4 &amp; 5 BHK Luxury Tower",
+        "pill": "MahaRERA: P52100078116 • G+36/39 Storeys • Pinewoods Golf &amp; River Views",
+        "hero_lead": "Rising G+36/39 storeys inside Paranjape Blue Ridge Township, Hinjewadi Phase 1, The Altius (Tower 26 / R7) delivers low-density 3-side open 3, 4 & 5 BHK luxury residences built with Mivan technology, double-height entrance lobbies, and panoramic Pinewoods Golf Course views.",
+        "stats": [
+            ("P52100078116", "MahaRERA Registration"),
+            ("G + 36/39 Storeys", "3-Side Open Luxury Tower"),
+            ("1,222 – 2,740 sq.ft", "3, 4 &amp; 5 BHK RERA Carpet"),
+            ("₹1.61 Cr* – ₹3.95 Cr*+", "Indicative 2026 Price")
+        ],
+        "body": """
+<section class="br-section">
+  <h2>The Altius (Tower 26 / R7) Floor Plans, Carpet Areas &amp; Pricing (2026)</h2>
+  <p>Crafted with monolithic Mivan construction technology, <strong>The Altius</strong> elevates vertical living in Hinjewadi Phase 1 with 3-side open residences, floor-to-ceiling glass windows, exclusive guest entry options, two walk-in wardrobes, and dedicated home-office alcoves:</p>
+  <div class="br-table-wrap">
+    <table>
+      <thead><tr><th>Configuration</th><th>RERA Carpet Area</th><th>Luxury Layout Highlights</th><th>Indicative 2026 Price*</th></tr></thead>
+      <tbody>
+        <tr><td><strong>3 BHK Luxury Residence</strong></td><td>1,222 – 1,370 sq.ft</td><td>3-side open cross-ventilation, modular kitchen with chimney, wide deck</td><td>₹1.61 Cr* – ₹1.99 Cr*</td></tr>
+        <tr><td><strong>4 BHK Grand Residence</strong></td><td>1,597 – 1,840 sq.ft</td><td>Exclusive guest entry, two walk-in wardrobes, home office option, golf/river view</td><td>₹2.30 Cr* – ₹2.65 Cr*</td></tr>
+        <tr><td><strong>5 BHK Sky Penthouse</strong></td><td>~2,740 sq.ft</td><td>Expansive entertainment lounge, panoramic Pinewoods Golf &amp; Mula River decks</td><td>₹3.95 Cr*+</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Exclusive Tower &amp; Blue Ridge Township Amenities</h3>
+  <ul>
+    <li><strong>Tower Privileges:</strong> Double-height grand entrance lobby, swimming pool with leisure deck, modern gymnasium, indoor games (pool &amp; billiards), multi-purpose hall, and multi-level car parking.</li>
+    <li><strong>138-Acre Township Infrastructure:</strong> Pinewoods 9-hole golf course, Mula River marina/boat club, butterfly garden, Blue Ridge Public School (ICSE), captive power sub-station, and water treatment plants.</li>
+    <li><strong>Expected Possession:</strong> January 2030 (per MahaRERA schedule).</li>
+  </ul>
+</section>
+""",
+        "faqs": [
+            ("What is the MahaRERA number for The Altius at Paranjape Blue Ridge?", "The Altius (Tower 26 / R7) at Paranjape Blue Ridge Township is registered under MahaRERA ID P52100078116."),
+            ("What configurations and prices are offered at The Altius Hinjewadi?", "The Altius offers 3 BHK (1,222–1,370 sq.ft carpet, ₹1.61 Cr*–₹1.99 Cr*), 4 BHK (1,597–1,840 sq.ft carpet, ₹2.30 Cr*–₹2.65 Cr*), and 5 BHK residences (~2,740 sq.ft carpet, ₹3.95 Cr*+)."),
+            ("What is the expected possession date for The Altius?", "Expected possession for The Altius (P52100078116) is January 2030.")
+        ]
+    },
+    {
+        "slug": "paranjape-blue-ridge-hinjewadi/the-promenade",
+        "hero_img": "/images/blue-ridge-township-hero.webp",
+        "title": "The Promenade at Paranjape Blue Ridge Hinjewadi | 3 & 4 BHK Waterfront | P52100029952",
+        "meta_desc": "The Promenade Residences at Paranjape Blue Ridge Township, Hinjewadi Phase 1 Pune. 32-storey Mula Riverfront 3 & 4 BHK homes (1,316–1,718 sq.ft carpet) from ₹1.65 Cr*. MahaRERA P52100029952.",
+        "keywords": "The Promenade Blue Ridge, Paranjape The Promenade Hinjewadi, The Promenade Residences Pune, 3 BHK 4 BHK waterfront Hinjewadi, P52100029952",
+        "h1": "The Promenade at Paranjape Blue Ridge — 3 &amp; 4 BHK Mula Riverfront Residences",
+        "pill": "MahaRERA: P52100029952 • 11 km Mula Riverfront • 3 Homes Per Floor",
+        "hero_lead": "Perched along an uninterrupted 11-kilometer stretch of the Mula River inside Blue Ridge Township, Hinjewadi Phase 1, The Promenade offers 32-storey ultra-private waterfront residences with only 3 homes per floor and 3-meter floor-to-floor ceiling heights.",
+        "stats": [
+            ("P52100029952", "MahaRERA Registration"),
+            ("32 Storeys • 3/Floor", "High-Privacy Floor Plate"),
+            ("1,316 – 1,718 sq.ft", "3 &amp; 4 BHK RERA Carpet"),
+            ("₹1.65 Cr* – ₹2.50 Cr*+", "Indicative 2026 Price")
+        ],
+        "body": """
+<section class="br-section">
+  <h2>The Promenade Waterfront Floor Plans, Ceiling Height &amp; Pricing (2026)</h2>
+  <p>Designed for senior IT leaders and discerning West Pune families, <strong>The Promenade Residences</strong> pairs sweeping Mula Riverfront and 9-hole golf course vistas with rare architectural privacy — only <strong>3 apartments per floor</strong> and a generous <strong>3-meter floor-to-floor height</strong>.</p>
+  <div class="br-table-wrap">
+    <table>
+      <thead><tr><th>Configuration</th><th>RERA Carpet Area</th><th>Architectural Highlights</th><th>Indicative 2026 Price*</th></tr></thead>
+      <tbody>
+        <tr><td><strong>3 BHK Waterfront Residence</strong></td><td>1,316 – 1,317 sq.ft</td><td>3-side open cross-ventilation, wide river/golf deck, 3m ceiling height, utility kitchen</td><td>₹1.65 Cr* – ₹1.80 Cr*+</td></tr>
+        <tr><td><strong>4 BHK Waterfront Residence</strong></td><td>1,632 – 1,718 sq.ft</td><td>Corner panoramic riverfront living, master suite with deck, grand foyer &amp; staff room option</td><td>₹2.35 Cr* – ₹2.50 Cr*+</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Signature Promenade &amp; Blue Ridge Township Privileges</h3>
+  <ul>
+    <li><strong>Grand Clubhouse &amp; Business Lounge:</strong> Dedicated conference rooms, co-working executive lounge, indoor games room, and multipurpose banquet hall.</li>
+    <li><strong>Zen Gardens &amp; Waterfront Promenade:</strong> Landscaped riverside walking/jogging tracks, Zen meditation gardens, swimming pool, and Mula River boat club access.</li>
+    <li><strong>Walk-to-Work &amp; Walk-to-School:</strong> Minutes on foot from Blue Ridge IT SEZ campuses, the 9-hole golf course, and Blue Ridge Public School (ICSE).</li>
+  </ul>
+</section>
+""",
+        "faqs": [
+            ("What is the MahaRERA registration number for The Promenade at Blue Ridge?", "The Promenade Residences at Paranjape Blue Ridge Township is registered under MahaRERA ID P52100029952."),
+            ("What are the carpet areas and prices for 3 & 4 BHK at The Promenade?", "3 BHK waterfront residences span approx. 1,316–1,317 sq.ft carpet starting ₹1.65 Cr*–₹1.80 Cr*+, while 4 BHK residences span approx. 1,632–1,718 sq.ft carpet starting ₹2.35 Cr*–₹2.50 Cr*+."),
+            ("How many apartments are on each floor at The Promenade?", "Each floor plate at The Promenade features only 3 residences per floor with a 3-meter floor-to-floor height for maximum privacy and natural light.")
+        ]
+    },
+    {
         "slug": "paranjape-blue-ridge-hinjewadi/the-ridges-41",
-        "hero_img": "/images/cliff-club-pool-night.webp",
+        "hero_img": "/images/blue-ridge-ridges-41.webp",
         "title": "The Ridges 41 at Paranjape Blue Ridge Hinjewadi | 41-Storey Towers | P52100055581",
         "meta_desc": "The Ridges 41 at Paranjape Blue Ridge Hinjewadi Phase 1 — Iconic 41-storey towers offering 2, 3 & 4 BHK sky residences from ₹1.15 Cr*+. MahaRERA P52100055581.",
         "keywords": "The Ridges 41 Blue Ridge, Paranjape The Ridges 41 Hinjewadi, P52100055581, 41 storey tower Hinjewadi, 3 BHK 4 BHK Blue Ridge",
@@ -638,7 +761,7 @@ PAGES = [
     },
     {
         "slug": "paranjape-blue-ridge-hinjewadi/floor-plans-and-pricing",
-        "hero_img": "/images/canopy-master-layout.webp",
+        "hero_img": "/images/blue-ridge-master-layout.webp",
         "title": "Paranjape Blue Ridge Floor Plans & 2026 Price List | 1, 2, 3, 4 & 5 BHK",
         "meta_desc": "Complete 2026 floor plans, RERA carpet area matrix (390 to 2,484+ sq.ft), and starting price guide (₹48 L* to ₹2.85 Cr*+) for Paranjape Blue Ridge Township, Hinjewadi.",
         "keywords": "Paranjape Blue Ridge floor plan, Blue Ridge Hinjewadi price list 2026, Blue Ridge 2 BHK carpet area, Blue Ridge 3 BHK 4 BHK price",
@@ -704,7 +827,7 @@ PAGES = [
     },
     {
         "slug": "paranjape-blue-ridge-hinjewadi/master-layout-and-sez",
-        "hero_img": "/images/drone-aerial.webp",
+        "hero_img": "/images/blue-ridge-township-hero.webp",
         "title": "Paranjape Blue Ridge 138-Acre Master Layout Plan & IT SEZ | Hinjewadi Phase 1",
         "meta_desc": "Detailed 138-acre Master Layout Plan of Paranjape Blue Ridge, Hinjewadi Phase 1. Explore residential tower zoning, Blue Ridge IT SEZ, golf course, school, and Pune Metro Line 3 access.",
         "keywords": "Paranjape Blue Ridge master plan, Blue Ridge layout plan Hinjewadi, Blue Ridge SEZ IT Park, Hinjewadi Phase 1 township map",

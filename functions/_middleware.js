@@ -943,6 +943,9 @@ class ImageAltA11yEnforcer {
         ["cliff-club", "The Cliff Club 40,000 sq.ft Operational Lifestyle Clubhouse and Sports Hub at Paranjape Forest Trails Bhugaon"],
         ["equestrian", "Professional Equestrian Horse Riding Academy, Stables, and Training Arena at Paranjape Forest Trails Bhugaon"],
         ["ssrvm", "Sri Sri Ravishankar Vidya Mandir (SSRVM) ICSE Board Operational School Campus at Paranjape Forest Trails Bhugaon"],
+        ["blue-ridge-township-hero", "Paranjape Blue Ridge 138-Acre Integrated Township and 9-Hole Golf Course View in Hinjewadi Phase 1, Pune"],
+        ["blue-ridge-ridges-41", "The Ridges 41 Storey Luxury Sky Towers at Paranjape Blue Ridge Hinjewadi Phase 1, Pune"],
+        ["blue-ridge-master-layout", "Paranjape Blue Ridge 138-Acre Master Layout Plan, IT SEZ, Golf Course and Residential Zoning in Hinjewadi"],
         ["master-plan", "Paranjape Forest Trails 190-Acre Master Layout Plan and Enclave Infrastructure Map in Bhugaon, Pune West"],
         ["logo", "Paranjape Schemes Corporate Brand Logo - Premier Real Estate Developer in Pune with 35+ Year Legacy"]
       ];
