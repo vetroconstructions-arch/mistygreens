@@ -57,6 +57,15 @@ const KNOWLEDGE_BLOCKS = [
     canonicalUrl: "https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-location/"
   },
   {
+    id: "blue-ridge-hinjewadi",
+    keywords: ["blue ridge", "hinjewadi", "lofts", "ridges 41", "orion", "golf", "sez", "phase 1"],
+    question: "What are the clusters, MahaRERA numbers, and prices at Paranjape Blue Ridge Township, Hinjewadi?",
+    directAnswer: "Paranjape Blue Ridge in Hinjewadi Phase 1, Pune is a 138-acre integrated SEZ and residential township by Paranjape Schemes featuring The Lofts (1 BHK/Studio from ₹48 L*, RERA: P52100000060), Orion Towers 15-17 (2 & 3 BHK from ₹90 L*, RERA: P52100021945), Project C T18-19 (P52100000054), Project E T24-25 (P52100016328), and The Ridges 41 41-storey towers (2-4 BHK from ₹1.15 Cr*, RERA: P52100055581), alongside an IT SEZ, 9-hole golf course, boat club, and Blue Ridge Public School (ICSE).",
+    priceRange: "₹48 L* to ₹2.85 Cr*+",
+    maharera: "P52100055581 / P52100021945 / P52100000060 / P52100000054 / P52100016328",
+    canonicalUrl: "https://www.paranjapetownship.com/paranjape-blue-ridge-hinjewadi/"
+  },
+  {
     id: "amenities-school-club",
     keywords: ["amenity", "amenities", "club", "cliff club", "school", "ssrvm", "equestrian", "horse", "pool"],
     question: "What operational amenities exist inside Paranjape Forest Trails?",
