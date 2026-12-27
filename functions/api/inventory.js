@@ -169,6 +169,21 @@ export async function onRequestGet(context) {
         url: "https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-orchard-residences/"
       }
     ],
+    sisterTownship: {
+      name: "Paranjape Blue Ridge Township",
+      location: "Rajiv Gandhi Infotech Park, Hinjewadi Phase 1, Pune 411057",
+      scale: "138 Acres (IT SEZ + 9-Hole Golf Course + Mula Riverfront + ICSE School)",
+      startingPrice: "₹89 L*",
+      url: "https://www.paranjapetownship.com/paranjape-blue-ridge-hinjewadi/",
+      clusters: [
+        { id: "the-lofts", name: "The Lofts", typology: "1 BHK & Studio Lofts", startingPrice: "₹89 L*", maharera: "P52100000060", url: "https://www.paranjapetownship.com/paranjape-blue-ridge-hinjewadi/the-lofts/" },
+        { id: "the-altius", name: "The Altius (Tower 26 / R7)", typology: "3, 4 & 5 BHK Luxury Tower", startingPrice: "₹1.61 Cr*", maharera: "P52100078116", url: "https://www.paranjapetownship.com/paranjape-blue-ridge-hinjewadi/the-altius/" },
+        { id: "the-promenade", name: "The Promenade", typology: "Mula Riverfront 3 & 4 BHK", startingPrice: "₹1.65 Cr*", maharera: "P52100029952", url: "https://www.paranjapetownship.com/paranjape-blue-ridge-hinjewadi/the-promenade/" },
+        { id: "the-ridges-41", name: "The Ridges 41", typology: "41-Storey 2, 3 & 4 BHK", startingPrice: "₹1.15 Cr*", maharera: "P52100055581", url: "https://www.paranjapetownship.com/paranjape-blue-ridge-hinjewadi/the-ridges-41/" },
+        { id: "orion-towers", name: "Orion Towers 15-17", typology: "Ready 2 & 3 BHK", startingPrice: "₹90 L*", maharera: "P52100021945", url: "https://www.paranjapetownship.com/paranjape-blue-ridge-hinjewadi/orion-towers/" },
+        { id: "towers-18-19-24-25", name: "Project C & E (T18-19, T24-25)", typology: "2, 3 & 4 BHK Golf & Waterfront", startingPrice: "₹98 L*", maharera: "P52100000054 / P52100016328", url: "https://www.paranjapetownship.com/paranjape-blue-ridge-hinjewadi/towers-18-19-24-25/" }
+      ]
+    },
     pricingDisclaimer: "*All prices mentioned are indicative starting prices and exclude statutory charges (Stamp Duty, Registration, GST, and Infrastructure Maintenance). Please consult the sales advisory desk for all-inclusive quotations."
   };
 

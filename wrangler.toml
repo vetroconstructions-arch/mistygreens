@@ -24,6 +24,10 @@ enabled = true
 [observability.traces]
 enabled = true
 
+# Optional Workers AI Binding for secondary LLM fallback in /api/ai-answers
+# [ai]
+# binding = "AI"
+
 # Optional R2 Bucket Binding for high-res media CDN
 # [[r2_buckets]]
 # binding = "MEDIA_BUCKET"

@@ -105,8 +105,18 @@ export async function onRequestGet(context) {
       {
         question: "How do I schedule a site visit or get floor plans?",
         answer: "Site visits and brochure requests can be scheduled by contacting our Authorized Marketing Partner at +91 7744009295 or by submitting the enquiry form at https://www.paranjapetownship.com/contact-us/."
+      },
+      {
+        question: "What is Paranjape Blue Ridge Township in Hinjewadi Phase 1?",
+        answer: "Paranjape Blue Ridge is a 138-acre integrated IT SEZ and residential township in Hinjewadi Phase 1, Pune, starting at ₹89 L* (The Lofts, P52100000060) up to ₹3.95 Cr*+ (The Altius 5 BHK, P52100078116), featuring a 9-hole golf course, boat club, and Blue Ridge Public School (ICSE)."
       }
-    ]
+    ],
+    sisterTownshipBlueRidge: {
+      name: "Paranjape Blue Ridge Township, Hinjewadi Phase 1",
+      totalArea: "138 Acres",
+      startingPrice: "₹89 L*",
+      url: "https://www.paranjapetownship.com/paranjape-blue-ridge-hinjewadi/"
+    }
   };
 
   return new Response(JSON.stringify(townshipKnowledge, null, 2), {

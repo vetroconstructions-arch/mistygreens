@@ -1,8 +1,8 @@
 {
-  "name": "Paranjape Forest Trails Township AI Agent",
-  "description": "Verified 190-acre integrated forest township knowledge, live enclave inventory, MahaRERA registry, and site-visit booking agent for Paranjape Forest Trails, Bhugaon, Pune West.",
+  "name": "Paranjape Forest Trails & Blue Ridge AI Agent",
+  "description": "Verified 190-acre Forest Trails (Bhugaon) and 138-acre Blue Ridge (Hinjewadi Phase 1) township knowledge, live enclave inventory, MahaRERA registry, and Gemini-grounded Q&A agent.",
   "url": "https://www.paranjapetownship.com",
-  "version": "2026.12.1",
+  "version": "2026.12.27",
   "capabilities": {
     "streaming": false,
     "pushNotifications": false,
@@ -13,10 +13,10 @@
   "skills": [
     {
       "id": "answer_buyer_query",
-      "name": "Answer Bhugaon & Forest Trails Real Estate Query",
-      "description": "Answers natural-language queries about Paranjape Forest Trails enclaves, NA plots, villas, apartments, senior living, pricing, MahaRERA IDs, and connectivity.",
+      "name": "Answer Forest Trails & Blue Ridge Real Estate Query",
+      "description": "Answers natural-language queries via Gemini 2.5 Flash + Cloudflare AI + RAG cascade about Paranjape Forest Trails (Bhugaon) and Blue Ridge (Hinjewadi Phase 1) pricing, MahaRERA IDs, and connectivity.",
       "endpoint": "https://www.paranjapetownship.com/api/ai-answers",
-      "method": "GET"
+      "method": "GET, POST"
     },
     {
       "id": "get_township_inventory",
