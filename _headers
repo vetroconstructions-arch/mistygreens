@@ -72,6 +72,12 @@
 /*.js
   Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable
 
+/exit-intent-concierge.js
+  Cache-Control: public, max-age=300, s-maxage=3600, must-revalidate
+
+/script.min.js
+  Cache-Control: public, max-age=300, s-maxage=3600, must-revalidate
+
 /*.woff2
   Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable
   Access-Control-Allow-Origin: *
