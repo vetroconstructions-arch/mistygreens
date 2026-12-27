@@ -1,10 +1,9 @@
 // Paranjape Forest Trails — Sovereign Service Worker v3.0
 // Next-Gen Edge PWA & Performance Engine (0ms Cache-First + Stale-While-Revalidate)
 
-const CACHE_VERSION = 'forest-trails-cache-v3.0.1';
+const CACHE_VERSION = 'forest-trails-cache-v4.0.0';
 const CORE_SHELL_ASSETS = [
   '/',
-  '/style-home.min.css',
   '/style.min.css',
   '/script.min.js',
   '/manifest.json',

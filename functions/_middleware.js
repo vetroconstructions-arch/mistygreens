@@ -1200,8 +1200,8 @@ function applyCacheHeaders(headers, url) {
     headers.set("CDN-Cache-Control", "no-store");
     headers.set("X-Robots-Tag", "noindex, follow");
   } else {
-    headers.set("Cache-Control", "public, max-age=0, s-maxage=604800, stale-while-revalidate=86400, stale-if-error=604800");
-    headers.set("CDN-Cache-Control", "max-age=604800");
+    headers.set("Cache-Control", "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=604800");
+    headers.set("CDN-Cache-Control", "max-age=3600");
     headers.set("X-Robots-Tag", "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
   }
 }
@@ -1273,7 +1273,7 @@ export async function onRequest(context) {
     // │ 1d. Cloudflare Edge Cache Lookup (GET requests)         │
     // └─────────────────────────────────────────────────────────┘
     const isGet = request.method === "GET";
-    const CACHE_VERSION = "2026.11.25.v7";
+    const CACHE_VERSION = "2026.12.27.v10";
     const cacheUrl = new URL(url.toString());
     cacheUrl.searchParams.set("_cv", CACHE_VERSION);
     const cacheKey = new Request(cacheUrl.toString(), request);
