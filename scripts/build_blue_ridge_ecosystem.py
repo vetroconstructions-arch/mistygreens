@@ -116,8 +116,11 @@ LUXURY_CSS = """
 
     /* Breadcrumb */
     .br-crumb { font-size: 0.84rem; color: #94a3b8; margin: 0 0 1.25rem; }
+    .br-crumb ol { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .br-crumb li { display: inline-flex; align-items: center; gap: 0.45rem; }
     .br-crumb a { color: #cbd5e1; text-decoration: none; }
     .br-crumb a:hover { color: var(--gold); }
+    .br-crumb [aria-current="page"] { color: var(--gold-light); font-weight: 600; }
 
     /* Hero Banner */
     .br-hero {
@@ -973,6 +976,15 @@ def build_page(page):
     stats_html = "\n".join(f'        <div class="br-stat"><strong>{k}</strong><span>{v}</span></div>' for k, v in page["stats"])
     faq_html = "\n".join(f'    <details><summary>{q}</summary><p>{a}</p></details>' for q, a in page["faqs"])
 
+    def nav_attr(target_slug):
+        return ' class="br-nav-pill-active" aria-current="page"' if slug == target_slug else ''
+
+    crumb_items = '<li><a href="/">Home</a></li><li aria-hidden="true">&rsaquo;</li>'
+    if is_hub:
+        crumb_items += '<li aria-current="page">Paranjape Blue Ridge Hinjewadi</li>'
+    else:
+        crumb_items += f'<li><a href="/paranjape-blue-ridge-hinjewadi/">Paranjape Blue Ridge Hinjewadi</a></li><li aria-hidden="true">&rsaquo;</li><li aria-current="page">{page["h1"]}</li>'
+
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1036,13 +1048,13 @@ def build_page(page):
     </a>
     <nav class="br-nav" aria-label="Blue Ridge Township Navigation">
       <a href="/">FOREST TRAILS</a>
-      <a class="br-nav-pill-active" href="/paranjape-blue-ridge-hinjewadi/">BLUE RIDGE</a>
-      <a href="/paranjape-blue-ridge-hinjewadi/the-altius/">THE ALTIUS</a>
-      <a href="/paranjape-blue-ridge-hinjewadi/the-promenade/">THE PROMENADE</a>
-      <a href="/paranjape-blue-ridge-hinjewadi/the-ridges-41/">THE RIDGES 41</a>
-      <a href="/paranjape-blue-ridge-hinjewadi/the-lofts/">THE LOFTS</a>
-      <a href="/paranjape-blue-ridge-hinjewadi/floor-plans-and-pricing/">PLANS &amp; PRICE</a>
-      <a href="/paranjape-blue-ridge-hinjewadi/amenities-golf-club-school/">AMENITIES</a>
+      <a{nav_attr('paranjape-blue-ridge-hinjewadi')} href="/paranjape-blue-ridge-hinjewadi/">BLUE RIDGE</a>
+      <a{nav_attr('paranjape-blue-ridge-hinjewadi/the-altius')} href="/paranjape-blue-ridge-hinjewadi/the-altius/">THE ALTIUS</a>
+      <a{nav_attr('paranjape-blue-ridge-hinjewadi/the-promenade')} href="/paranjape-blue-ridge-hinjewadi/the-promenade/">THE PROMENADE</a>
+      <a{nav_attr('paranjape-blue-ridge-hinjewadi/the-ridges-41')} href="/paranjape-blue-ridge-hinjewadi/the-ridges-41/">THE RIDGES 41</a>
+      <a{nav_attr('paranjape-blue-ridge-hinjewadi/the-lofts')} href="/paranjape-blue-ridge-hinjewadi/the-lofts/">THE LOFTS</a>
+      <a{nav_attr('paranjape-blue-ridge-hinjewadi/floor-plans-and-pricing')} href="/paranjape-blue-ridge-hinjewadi/floor-plans-and-pricing/">PLANS &amp; PRICE</a>
+      <a{nav_attr('paranjape-blue-ridge-hinjewadi/amenities-golf-club-school')} href="/paranjape-blue-ridge-hinjewadi/amenities-golf-club-school/">AMENITIES</a>
     </nav>
     <div class="br-header-actions">
       <a class="br-wa-pill" href="https://wa.me/917744009295?text=Hi%2C%20I%20am%20interested%20in%20Paranjape%20Blue%20Ridge%20Hinjewadi." target="_blank" rel="noopener">WHATSAPP</a>
@@ -1052,7 +1064,9 @@ def build_page(page):
 </header>
 
 <main id="main-content">
-  <p class="br-crumb"><a href="/">Home</a> &rsaquo; <a href="/paranjape-blue-ridge-hinjewadi/">Paranjape Blue Ridge Hinjewadi</a>{'' if is_hub else ' &rsaquo; ' + page['h1']}</p>
+  <nav class="br-crumb" aria-label="Breadcrumb">
+    <ol>{crumb_items}</ol>
+  </nav>
 
   <section class="br-hero">
     <div class="br-hero-media">

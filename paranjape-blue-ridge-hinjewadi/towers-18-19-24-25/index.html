@@ -298,8 +298,11 @@
 
     /* Breadcrumb */
     .br-crumb { font-size: 0.84rem; color: #94a3b8; margin: 0 0 1.25rem; }
+    .br-crumb ol { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .br-crumb li { display: inline-flex; align-items: center; gap: 0.45rem; }
     .br-crumb a { color: #cbd5e1; text-decoration: none; }
     .br-crumb a:hover { color: var(--gold); }
+    .br-crumb [aria-current="page"] { color: var(--gold-light); font-weight: 600; }
 
     /* Hero Banner */
     .br-hero {
@@ -452,7 +455,7 @@
     </a>
     <nav class="br-nav" aria-label="Blue Ridge Township Navigation">
       <a href="/">FOREST TRAILS</a>
-      <a class="br-nav-pill-active" href="/paranjape-blue-ridge-hinjewadi/">BLUE RIDGE</a>
+      <a href="/paranjape-blue-ridge-hinjewadi/">BLUE RIDGE</a>
       <a href="/paranjape-blue-ridge-hinjewadi/the-altius/">THE ALTIUS</a>
       <a href="/paranjape-blue-ridge-hinjewadi/the-promenade/">THE PROMENADE</a>
       <a href="/paranjape-blue-ridge-hinjewadi/the-ridges-41/">THE RIDGES 41</a>
@@ -468,7 +471,9 @@
 </header>
 
 <main id="main-content">
-  <p class="br-crumb"><a href="/">Home</a> &rsaquo; <a href="/paranjape-blue-ridge-hinjewadi/">Paranjape Blue Ridge Hinjewadi</a> &rsaquo; Blue Ridge Project C &amp; Project E — Towers T18, T19, T24 &amp; T25</p>
+  <nav class="br-crumb" aria-label="Breadcrumb">
+    <ol><li><a href="/">Home</a></li><li aria-hidden="true">&rsaquo;</li><li><a href="/paranjape-blue-ridge-hinjewadi/">Paranjape Blue Ridge Hinjewadi</a></li><li aria-hidden="true">&rsaquo;</li><li aria-current="page">Blue Ridge Project C &amp; Project E — Towers T18, T19, T24 &amp; T25</li></ol>
+  </nav>
 
   <section class="br-hero">
     <div class="br-hero-media">

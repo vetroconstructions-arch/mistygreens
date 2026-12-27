@@ -182,7 +182,7 @@ def generate_seo_matrix(base_dir):
     print(f"Generated master sitemap index sitemap.xml pointing to {len(active_categories)} sub-sitemaps + extra feeds.")
     
     # 6. Generate Sovereign Hardened Robots.txt
-    robots_content = f"""# Sovereign Search & AI Robot Directive Architecture v8.0
+    robots_content = f"""# Sovereign Search & AI Robot Directive Architecture v9.0
 # Domain: {DOMAIN}
 
 # 1. Global Search Engine Crawlers
@@ -199,6 +199,11 @@ Allow: /
 Disallow: /components/
 Disallow: /scratch/
 Disallow: /scripts/
+Disallow: /keys/
+Disallow: /.git/
+Disallow: /thank-you/
+Disallow: /api/lead-capture
+Disallow: /api/enquiry
 
 # 2. Modern AI, LLM & Generative Search Crawlers (ChatGPT, Gemini, Claude, Perplexity, DeepSeek, Apple Intelligence)
 User-agent: Google-Extended
@@ -224,15 +229,23 @@ User-agent: CCBot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /ai-facts.json
 Allow: /openapi.json
+Allow: /.well-known/agent.json
 Allow: /.well-known/ai-agent.json
 Allow: /.well-known/ai-plugin.json
+Allow: /api/ai-answers
 Allow: /api/inventory
 Allow: /api/township-knowledge
 Allow: /ai-manifest.json
 Disallow: /components/
 Disallow: /scratch/
 Disallow: /scripts/
+Disallow: /keys/
+Disallow: /.git/
+Disallow: /thank-you/
+Disallow: /api/lead-capture
+Disallow: /api/enquiry
 
 # 3. Default Rule for All Other Crawlers
 User-agent: *
@@ -240,6 +253,11 @@ Allow: /
 Disallow: /components/
 Disallow: /scratch/
 Disallow: /scripts/
+Disallow: /keys/
+Disallow: /.git/
+Disallow: /thank-you/
+Disallow: /api/lead-capture
+Disallow: /api/enquiry
 
 # 4. Master Sitemap Index & Host Reference
 Host: {DOMAIN}

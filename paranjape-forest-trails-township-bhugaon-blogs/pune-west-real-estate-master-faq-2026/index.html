@@ -133,7 +133,7 @@
 <header>
   <div style="max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
     <a href="/" style="color:#fbf0ca;font-weight:800;text-decoration:none;font-size:1.05rem;">Paranjape Forest Trails &amp; Blue Ridge &bull; Research Desk</a>
-    <nav style="display:flex;gap:1rem;font-size:0.9rem;">
+    <nav aria-label="Primary Research Navigation" style="display:flex;gap:1rem;font-size:0.9rem;">
       <a href="/" style="color:#fff;text-decoration:none;">Forest Trails</a>
       <a href="/paranjape-blue-ridge-hinjewadi/" style="color:#fff;text-decoration:none;">Blue Ridge</a>
       <a href="/paranjape-forest-trails-township-bhugaon-blogs/" style="color:#fff;text-decoration:none;">All Articles</a>
@@ -143,7 +143,13 @@
 </header>
 <main id="main-content">
   <article itemscope itemtype="https://schema.org/BlogPosting">
-    <p style="font-size:0.86rem;color:#666;"><a href="/">Home</a> &rsaquo; <a href="/paranjape-forest-trails-township-bhugaon-blogs/">Research &amp; Blogs</a> &rsaquo; Pune West Real Estate Master FAQ &amp; Legal Reference Artifact (2026)</p>
+    <nav aria-label="Breadcrumb">
+      <ol style="list-style:none;padding:0;margin:0 0 0.75rem;display:flex;flex-wrap:wrap;gap:0.4rem;font-size:0.86rem;color:#666;">
+        <li><a href="/">Home</a></li><li aria-hidden="true">&rsaquo;</li>
+        <li><a href="/paranjape-forest-trails-township-bhugaon-blogs/">Research &amp; Blogs</a></li><li aria-hidden="true">&rsaquo;</li>
+        <li aria-current="page" style="color:#4A0808;font-weight:600;">Pune West Real Estate Master FAQ &amp; Legal Reference Artifact (2026)</li>
+      </ol>
+    </nav>
     <h1 itemprop="headline">Pune West Real Estate Master FAQ &amp; Legal Reference Artifact (2026)</h1>
     <p style="font-size:0.88rem;color:#555;">Published: <time datetime="2026-12-27" itemprop="datePublished">December 27, 2026</time> &bull; By Paranjape Forest Trails Advisory Desk &bull; MahaRERA: <strong>A031262401295</strong> &bull; Primary Hub: <a href="/" style="font-weight:700;">Paranjape Forest Trails & Blue Ridge Hub</a></p>
     <figure style="margin:1rem 0 1.5rem;">
@@ -202,6 +208,7 @@
     <h2 style="margin-top:0;">Request 2026 Verified Floor Plans &amp; Cost Sheet</h2>
     <form action="/api/lead-capture" method="POST" style="display:grid;gap:0.75rem;max-width:520px;">
       <input type="hidden" name="project" value="Paranjape Forest Trails & Blue Ridge Hub">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
       <input type="text" name="name" required placeholder="Full Name *" autocomplete="name" style="padding:0.7rem;border:1px solid #ccc;border-radius:6px;">
       <input type="tel" name="phone" required placeholder="Mobile Number (+91) *" autocomplete="tel" inputmode="tel" style="padding:0.7rem;border:1px solid #ccc;border-radius:6px;">
       <button type="submit" style="background:#4A0808;color:#fff;border:none;padding:0.8rem 1.2rem;border-radius:6px;font-weight:700;cursor:pointer;">Get Verified Brochure &amp; Price Sheet</button>

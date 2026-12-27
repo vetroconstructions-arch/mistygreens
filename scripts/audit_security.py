@@ -100,14 +100,26 @@ def check_anti_spam_compliance():
     return checked
 
 
+def check_robots_and_sitemaps():
+    robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+    for required in ["Disallow: /scripts/", "Disallow: /.git/", "Disallow: /api/lead-capture", "Allow: /api/ai-answers", "Sitemap: https://www.paranjapetownship.com/sitemap.xml"]:
+        if required not in robots:
+            raise AssertionError(f"Missing directive in robots.txt: {required}")
+    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    for sub in ["sitemap-core.xml", "sitemap-blogs.xml"]:
+        if sub not in sitemap:
+            raise AssertionError(f"Missing {sub} in sitemap.xml")
+
+
 def main():
     js_count = check_js_syntax()
     check_routes()
     check_middleware_and_headers()
     check_apis()
     check_wrangler()
+    check_robots_and_sitemaps()
     html_count = check_anti_spam_compliance()
-    print(f"SECURITY & ANTI-SPAM AUDIT PASSED ({js_count} edge JS files, {html_count} HTML files, CSP, firewall, APIs, Wrangler observability)")
+    print(f"SECURITY & ANTI-SPAM AUDIT PASSED ({js_count} edge JS files, {html_count} HTML files, CSP, firewall, APIs, robots, sitemaps, Wrangler observability)")
 
 
 if __name__ == "__main__":
