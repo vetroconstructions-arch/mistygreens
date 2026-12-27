@@ -190,3 +190,10 @@ A: Yes. Under RBI and FEMA guidelines, NRIs, PIOs, and OCIs can freely purchase 
 
 Q: How to contact the verified Paranjape Forest Trails sales desk?
 A: Phone: +91 7744009295 | WhatsApp: https://wa.me/917744009295 | Contact Desk: https://www.paranjapetownship.com/contact-us/ | Site Address: Forest Trails, Paud Road, Bhugaon, Pune West 412115.
+
+## Paranjape Blue Ridge Township (Hinjewadi Phase 1, Pune — 138 Acres)
+- Hub URL: https://www.paranjapetownship.com/paranjape-blue-ridge-hinjewadi/
+- Starting Price: ₹89 L* (The Lofts 1 BHK/Studio, P52100000060) up to ₹3.95 Cr*+ (The Altius 5 BHK, P52100078116)
+- Clusters: The Altius (P52100078116, ₹1.61 Cr*+), The Promenade Waterfront (P52100029952, ₹1.65 Cr*+), The Ridges 41 (P52100055581, ₹1.15 Cr*+), Orion Towers 15-17 (P52100021945, ₹90 L*+), Project C T18-19 (P52100000054), Project E T24-25 (P52100016328)
+- Township Infrastructure: Operational Blue Ridge IT SEZ, Pinewoods 9-Hole Golf Course, Mula River Boat Club, Blue Ridge Public School (ICSE), Metro Line 3 access
+- Live AI Grounding API: https://www.paranjapetownship.com/api/ai-answers?q=blue+ridge

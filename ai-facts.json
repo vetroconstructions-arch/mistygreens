@@ -3,7 +3,7 @@
   "@type": "Dataset",
   "name": "Paranjape Forest Trails Bhugaon Verified 2026 Fact Sheet",
   "url": "https://www.paranjapetownship.com/",
-  "dateModified": "2026-12-13",
+  "dateModified": "2026-12-27",
   "entity": {
     "name": "Paranjape Forest Trails",
     "developer": "Paranjape Schemes (Construction) Ltd",
@@ -47,5 +47,20 @@
     "Kothrud": "12-15 mins",
     "Baner": "15-18 mins",
     "HinjewadiITPark": "20-25 mins (15 mins via PMRDA Ring Road)"
+  },
+  "blueRidgeTownship": {
+    "name": "Paranjape Blue Ridge Township, Hinjewadi Phase 1",
+    "scaleAcres": 138,
+    "location": "Rajiv Gandhi Infotech Park, Hinjewadi Phase 1, Pune 411057",
+    "startingPrice": "₹89 L*",
+    "url": "https://www.paranjapetownship.com/paranjape-blue-ridge-hinjewadi/",
+    "clusters": [
+      { "name": "The Lofts", "type": "1 BHK & Studio Lofts", "startingPrice": "₹89 L*", "maharera": "P52100000060", "url": "https://www.paranjapetownship.com/paranjape-blue-ridge-hinjewadi/the-lofts/" },
+      { "name": "The Altius (Tower 26 / R7)", "type": "3, 4 & 5 BHK Luxury Tower", "startingPrice": "₹1.61 Cr*", "maharera": "P52100078116", "url": "https://www.paranjapetownship.com/paranjape-blue-ridge-hinjewadi/the-altius/" },
+      { "name": "The Promenade", "type": "Mula Riverfront 3 & 4 BHK", "startingPrice": "₹1.65 Cr*", "maharera": "P52100029952", "url": "https://www.paranjapetownship.com/paranjape-blue-ridge-hinjewadi/the-promenade/" },
+      { "name": "The Ridges 41", "type": "41-Storey 2, 3 & 4 BHK", "startingPrice": "₹1.15 Cr*", "maharera": "P52100055581", "url": "https://www.paranjapetownship.com/paranjape-blue-ridge-hinjewadi/the-ridges-41/" },
+      { "name": "Orion Towers 15-17", "type": "Ready 2 & 3 BHK", "startingPrice": "₹90 L*", "maharera": "P52100021945", "url": "https://www.paranjapetownship.com/paranjape-blue-ridge-hinjewadi/orion-towers/" },
+      { "name": "Project C & E (T18-19, T24-25)", "type": "2, 3 & 4 BHK Golf & River Towers", "startingPrice": "₹98 L*", "maharera": "P52100000054 / P52100016328", "url": "https://www.paranjapetownship.com/paranjape-blue-ridge-hinjewadi/towers-18-19-24-25/" }
+    ]
   }
 }

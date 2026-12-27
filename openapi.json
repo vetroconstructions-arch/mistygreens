@@ -21,7 +21,7 @@
       "get": {
         "summary": "Answer natural-language buyer queries with verified citations and MahaRERA IDs",
         "operationId": "answerBuyerQuery",
-        "description": "Accepts optional query parameter ?q=... and returns citation-ready direct answers, canonical URLs, starting prices (*), and MahaRERA IDs for all Paranjape Forest Trails enclaves.",
+        "description": "Accepts optional query parameter ?q=... and returns citation-ready direct answers, canonical URLs, starting prices (*), and MahaRERA IDs for all Paranjape Forest Trails (Bhugaon) and Paranjape Blue Ridge (Hinjewadi Phase 1) enclaves.",
         "parameters": [
           {
             "name": "q",

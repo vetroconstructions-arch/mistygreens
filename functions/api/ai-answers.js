@@ -169,19 +169,75 @@ async function generateGeminiGroundedAnswer(query, matchedBlocks, apiKey) {
   }
 }
 
-function buildAiResponsePayload(q, matched, geminiAnswer) {
+async function generateCloudflareAiAnswer(query, matchedBlocks, aiBinding) {
+  if (!aiBinding || typeof aiBinding.run !== "function" || !query) return null;
+  const contextText = matchedBlocks
+    .slice(0, 4)
+    .map((b) => `- ${b.question} ${b.directAnswer} (Price: ${b.priceRange || "On Request"}, RERA: ${b.maharera || "Verified"})`)
+    .join("\n");
+
+  try {
+    const out = await aiBinding.run("@cf/meta/llama-3.1-8b-instruct", {
+      messages: [
+        {
+          role: "system",
+          content:
+            "Answer concisely in 2-3 sentences using ONLY the verified Paranjape Forest Trails (Bhugaon) and Blue Ridge (Hinjewadi Phase 1) facts provided. Keep '*' on indicative starting prices.",
+        },
+        { role: "user", content: `Facts:\n${contextText}\n\nQuestion: ${query}` },
+      ],
+      max_tokens: 200,
+      temperature: 0.2,
+    });
+    const text = out?.response?.trim();
+    return text || null;
+  } catch {
+    return null;
+  }
+}
+
+function buildAiResponsePayload(q, matched, aiResult) {
+  const mode = aiResult?.mode || "deterministic-rag";
+  const answerText = aiResult?.text || matched[0].directAnswer;
   return {
     entity: "Paranjape Forest Trails (Bhugaon) & Blue Ridge (Hinjewadi Phase 1), Pune",
     developer: "Paranjape Schemes (Construction) Ltd",
     mahareraAgentReg: "A031262401295",
-    mode: geminiAnswer ? "gemini-2.5-flash-grounded" : "deterministic-rag",
+    mode,
+    modelsSupported: [
+      "Google Gemini / AI Overview",
+      "ChatGPT / OAI-SearchBot",
+      "Claude / Anthropic",
+      "Perplexity",
+      "Cloudflare Workers AI",
+      "Apple Intelligence",
+      "Grok",
+    ],
     query: q || "all",
-    geminiAnswer: geminiAnswer || matched[0].directAnswer,
+    geminiAnswer: answerText,
     topAnswer: matched[0],
+    citations: matched.slice(0, 4).map((b) => ({
+      id: b.id,
+      url: b.canonicalUrl,
+      maharera: b.maharera || "Verified",
+      priceRange: b.priceRange || "On Request",
+    })),
     answers: matched,
     disclaimer: "*Starting prices are indicative and exclude stamp duty, registration, GST, floor rise, and PLC.",
     updatedAt: "2026-12-27",
   };
+}
+
+async function resolveAiCascade(q, matched, env) {
+  if (q && env?.GEMINI_API_KEY) {
+    const gemText = await generateGeminiGroundedAnswer(q, matched, env.GEMINI_API_KEY);
+    if (gemText) return { mode: "gemini-2.5-flash-grounded", text: gemText };
+  }
+  if (q && env?.AI) {
+    const cfText = await generateCloudflareAiAnswer(q, matched, env.AI);
+    if (cfText) return { mode: "cloudflare-workers-ai-grounded", text: cfText };
+  }
+  return { mode: "deterministic-rag", text: matched[0].directAnswer };
 }
 
 export async function onRequestGet({ request, env }) {
@@ -190,17 +246,16 @@ export async function onRequestGet({ request, env }) {
   const useAi = url.searchParams.get("ai") === "1" || url.searchParams.get("mode") === "gemini";
   const matched = matchKnowledgeBlocks(q);
 
-  let geminiAnswer = null;
-  if (useAi && q && env?.GEMINI_API_KEY) {
-    geminiAnswer = await generateGeminiGroundedAnswer(q, matched, env.GEMINI_API_KEY);
-  }
+  const aiResult = useAi && q
+    ? await resolveAiCascade(q, matched, env)
+    : { mode: "deterministic-rag", text: matched[0].directAnswer };
 
-  return new Response(JSON.stringify(buildAiResponsePayload(q, matched, geminiAnswer), null, 2), {
+  return new Response(JSON.stringify(buildAiResponsePayload(q, matched, aiResult), null, 2), {
     status: 200,
     headers: apiSecurityHeaders({
       "Content-Type": "application/json; charset=utf-8",
       "Access-Control-Allow-Origin": "*",
-      "Cache-Control": geminiAnswer ? "no-store" : "public, max-age=300, s-maxage=3600",
+      "Cache-Control": aiResult.mode !== "deterministic-rag" ? "no-store" : "public, max-age=300, s-maxage=3600",
       "X-Robots-Tag": "index, follow",
     }),
   });
@@ -236,11 +291,9 @@ export async function onRequestPost(context) {
   }
 
   const matched = matchKnowledgeBlocks(q);
-  const geminiAnswer = env?.GEMINI_API_KEY
-    ? await generateGeminiGroundedAnswer(q, matched, env.GEMINI_API_KEY)
-    : null;
+  const aiResult = await resolveAiCascade(q, matched, env);
 
-  return new Response(JSON.stringify(buildAiResponsePayload(q, matched, geminiAnswer), null, 2), {
+  return new Response(JSON.stringify(buildAiResponsePayload(q, matched, aiResult), null, 2), {
     status: 200,
     headers: corsHeaders,
   });
