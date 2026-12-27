@@ -95,70 +95,170 @@ const KNOWLEDGE_BLOCKS = [
   }
 ];
 
-import { apiSecurityHeaders, handleHeadFromGet } from "../_lib/security.js";
+import {
+  apiSecurityHeaders,
+  checkIpBurstLimit,
+  cleanSingleLine,
+  fetchWithTimeout,
+  handleHeadFromGet,
+  isPayloadTooLarge,
+  isTrustedOrigin,
+  resolveAllowedOrigin,
+} from "../_lib/security.js";
 
-export async function onRequestGet({ request }) {
+function matchKnowledgeBlocks(q) {
+  if (!q) return KNOWLEDGE_BLOCKS;
+  const scored = KNOWLEDGE_BLOCKS.map((item) => {
+    let score = 0;
+    for (const kw of item.keywords) {
+      if (q.includes(kw)) score += 2;
+    }
+    if (q.split(/\s+/).some((w) => w.length > 2 && item.directAnswer.toLowerCase().includes(w))) {
+      score += 1;
+    }
+    return { item, score };
+  })
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score);
+
+  return scored.length ? scored.map((s) => s.item) : [KNOWLEDGE_BLOCKS[0]];
+}
+
+async function generateGeminiGroundedAnswer(query, matchedBlocks, apiKey) {
+  if (!apiKey || !query) return null;
+  const contextText = matchedBlocks
+    .slice(0, 4)
+    .map((b) => `- ${b.question}\n  ${b.directAnswer} (Price: ${b.priceRange || "On Request"}, RERA: ${b.maharera || "Verified"}, URL: ${b.canonicalUrl})`)
+    .join("\n");
+
+  const systemInstruction =
+    "You are the Paranjape Schemes Township Advisory Assistant for Paranjape Forest Trails (Bhugaon, Pune West) and Paranjape Blue Ridge (Hinjewadi Phase 1, Pune). " +
+    "Answer concisely (2-4 sentences) using ONLY the verified facts provided. Keep the '*' suffix on all indicative starting prices. Never invent prices or RERA IDs, and never output email addresses.";
+
+  try {
+    const res = await fetchWithTimeout(
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemInstruction }] },
+          contents: [
+            {
+              role: "user",
+              parts: [{ text: `Verified Facts:\n${contextText}\n\nUser Question: ${query}` }],
+            },
+          ],
+          generationConfig: {
+            temperature: 0.2,
+            maxOutputTokens: 220,
+          },
+        }),
+      },
+      8000
+    );
+    if (!res.ok) return null;
+    const data = await res.json();
+    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+    return text || null;
+  } catch {
+    return null;
+  }
+}
+
+function buildAiResponsePayload(q, matched, geminiAnswer) {
+  return {
+    entity: "Paranjape Forest Trails (Bhugaon) & Blue Ridge (Hinjewadi Phase 1), Pune",
+    developer: "Paranjape Schemes (Construction) Ltd",
+    mahareraAgentReg: "A031262401295",
+    mode: geminiAnswer ? "gemini-2.5-flash-grounded" : "deterministic-rag",
+    query: q || "all",
+    geminiAnswer: geminiAnswer || matched[0].directAnswer,
+    topAnswer: matched[0],
+    answers: matched,
+    disclaimer: "*Starting prices are indicative and exclude stamp duty, registration, GST, floor rise, and PLC.",
+    updatedAt: "2026-12-27",
+  };
+}
+
+export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
-  const q = (url.searchParams.get("q") || "").trim().slice(0, 200).toLowerCase();
+  const q = cleanSingleLine(url.searchParams.get("q") || "", 200).toLowerCase();
+  const useAi = url.searchParams.get("ai") === "1" || url.searchParams.get("mode") === "gemini";
+  const matched = matchKnowledgeBlocks(q);
 
-  let matched = KNOWLEDGE_BLOCKS;
-  if (q) {
-    const scored = KNOWLEDGE_BLOCKS.map((item) => {
-      let score = 0;
-      for (const kw of item.keywords) {
-        if (q.includes(kw)) score += 2;
-      }
-      if (q.split(/\s+/).some((w) => w.length > 2 && item.directAnswer.toLowerCase().includes(w))) {
-        score += 1;
-      }
-      return { item, score };
-    })
-      .filter((x) => x.score > 0)
-      .sort((a, b) => b.score - a.score);
-
-    matched = scored.length ? scored.map((s) => s.item) : [KNOWLEDGE_BLOCKS[0]];
+  let geminiAnswer = null;
+  if (useAi && q && env?.GEMINI_API_KEY) {
+    geminiAnswer = await generateGeminiGroundedAnswer(q, matched, env.GEMINI_API_KEY);
   }
 
-  return new Response(
-    JSON.stringify(
-      {
-        entity: "Paranjape Forest Trails, Bhugaon, Pune West",
-        developer: "Paranjape Schemes (Construction) Ltd",
-        mahareraAgentReg: "A031262401295",
-        helpline: "+91 7744009295",
-        query: q || "all",
-        topAnswer: matched[0],
-        answers: matched,
-        disclaimer: "*Starting prices are indicative and exclude stamp duty, registration, GST, floor rise, and PLC.",
-        updatedAt: "2026-12-13"
-      },
-      null,
-      2
-    ),
-    {
-      status: 200,
-      headers: apiSecurityHeaders({
-        "Content-Type": "application/json; charset=utf-8",
-        "Access-Control-Allow-Origin": "*",
-        "Cache-Control": "public, max-age=300, s-maxage=3600",
-        "X-Robots-Tag": "index, follow"
-      })
-    }
-  );
+  return new Response(JSON.stringify(buildAiResponsePayload(q, matched, geminiAnswer), null, 2), {
+    status: 200,
+    headers: apiSecurityHeaders({
+      "Content-Type": "application/json; charset=utf-8",
+      "Access-Control-Allow-Origin": "*",
+      "Cache-Control": geminiAnswer ? "no-store" : "public, max-age=300, s-maxage=3600",
+      "X-Robots-Tag": "index, follow",
+    }),
+  });
+}
+
+export async function onRequestPost(context) {
+  const { request, env } = context;
+  const allowedOrigin = resolveAllowedOrigin(request);
+  const corsHeaders = apiSecurityHeaders({
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+    "Vary": "Origin",
+    ...(allowedOrigin ? { "Access-Control-Allow-Origin": allowedOrigin } : {}),
+  });
+
+  if (!isTrustedOrigin(request)) {
+    return new Response(JSON.stringify({ error: "Origin not permitted." }), { status: 403, headers: corsHeaders });
+  }
+  if (isPayloadTooLarge(request, 8192)) {
+    return new Response(JSON.stringify({ error: "Payload too large." }), { status: 413, headers: corsHeaders });
+  }
+  if (await checkIpBurstLimit(request, 20)) {
+    return new Response(JSON.stringify({ error: "Rate limit exceeded." }), {
+      status: 429,
+      headers: { ...corsHeaders, "Retry-After": "60" },
+    });
+  }
+
+  const body = await request.json().catch(() => ({}));
+  const q = cleanSingleLine(body.q || body.query || body.question || "", 200).toLowerCase();
+  if (!q) {
+    return new Response(JSON.stringify({ error: "Query is required." }), { status: 400, headers: corsHeaders });
+  }
+
+  const matched = matchKnowledgeBlocks(q);
+  const geminiAnswer = env?.GEMINI_API_KEY
+    ? await generateGeminiGroundedAnswer(q, matched, env.GEMINI_API_KEY)
+    : null;
+
+  return new Response(JSON.stringify(buildAiResponsePayload(q, matched, geminiAnswer), null, 2), {
+    status: 200,
+    headers: corsHeaders,
+  });
 }
 
 export async function onRequestHead(context) {
   return handleHeadFromGet(onRequestGet, context);
 }
 
-export async function onRequestOptions() {
+export async function onRequestOptions(context) {
+  const allowedOrigin = resolveAllowedOrigin(context.request);
   return new Response(null, {
     status: 204,
     headers: apiSecurityHeaders({
-      "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
+      "Access-Control-Allow-Origin": allowedOrigin || "*",
+      "Access-Control-Allow-Methods": "GET, POST, HEAD, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
-      "Access-Control-Max-Age": "86400"
-    })
+      "Access-Control-Max-Age": "86400",
+    }),
   });
 }
