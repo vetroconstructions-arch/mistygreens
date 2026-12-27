@@ -246,7 +246,7 @@ CLUSTER_CARDS_SECTION = """
           <h3>Blue Ridge Township Hub</h3>
           <p class="br-card-meta">138-Acre SEZ + Residential Overview &amp; RERA Registry</p>
         </div>
-        <div class="br-badge-row"><span class="br-rera-badge">138 Acres</span><span class="br-price-badge">₹48 L* – ₹2.85 Cr*+</span></div>
+        <div class="br-badge-row"><span class="br-rera-badge">138 Acres</span><span class="br-price-badge">₹89 L* – ₹2.85 Cr*+</span></div>
       </div>
     </a>
     <a class="br-card" data-cat="1bhk" href="/paranjape-blue-ridge-hinjewadi/the-lofts/">
@@ -256,7 +256,7 @@ CLUSTER_CARDS_SECTION = """
           <h3>The Lofts (1 BHK &amp; Studio)</h3>
           <p class="br-card-meta">390–510 sq.ft high-ceiling urban lofts near IT SEZ</p>
         </div>
-        <div class="br-badge-row"><span class="br-rera-badge">P52100000060</span><span class="br-price-badge">₹48 L* – ₹75 L*</span></div>
+        <div class="br-badge-row"><span class="br-rera-badge">P52100000060</span><span class="br-price-badge">₹89 L* – ₹1.05 Cr*</span></div>
       </div>
     </a>
     <a class="br-card" data-cat="2bhk luxury" href="/paranjape-blue-ridge-hinjewadi/the-altius/">
@@ -419,7 +419,7 @@ PAGES = [
         "hero_lead": "Developed by Paranjape Schemes (Construction) Ltd inside Rajiv Gandhi Infotech Park, Paranjape Blue Ridge combines walk-to-work IT SEZ campuses, high-rise residential clusters (up to 41 storeys), a 9-hole golf course, a Mula River boat club, and Blue Ridge Public School (ICSE).",
         "stats": [
             ("138 Acres", "Integrated Township Scale"),
-            ("₹48 L* – ₹2.85 Cr*+", "1 BHK Lofts to 4/5 BHK Sky Homes"),
+            ("₹89 L* – ₹2.85 Cr*+", "1 BHK Lofts to 4/5 BHK Sky Homes"),
             ("9-Hole Golf &amp; SEZ", "Operational School, Club &amp; Marina"),
             ("Multi-Phase MahaRERA", "P52100055581 • P52100021945 • P52100000060")
         ],
@@ -445,7 +445,7 @@ PAGES = [
           <td>Dedicated Loft Wing</td>
           <td>1 BHK &amp; Studio Lofts</td>
           <td>390 – 510 sq.ft</td>
-          <td>₹48 L* – ₹75 L*</td>
+          <td>₹89 L* – ₹1.05 Cr*</td>
           <td>P52100000060</td>
         </tr>
         <tr>
@@ -523,7 +523,7 @@ PAGES = [
 """,
         "faqs": [
             ("What are the MahaRERA numbers for Paranjape Blue Ridge Hinjewadi?", "Paranjape Blue Ridge is registered across multiple phase-wise MahaRERA IDs including The Ridges 41 (P52100055581), Orion Towers 15-17 (P52100021945), Project E Towers T24-T25 (P52100016328), Project C Towers T18-T19 (P52100000054), The Lofts (P52100000060), and luxury phases P52100029952 / P52100027419."),
-            ("What configurations and prices are available at Blue Ridge Township?", "Configurations span 1 BHK & Studio Lofts (₹48 L*–₹75 L*), 2 BHK apartments (₹90 L*–₹1.25 Cr*), 3 BHK apartments (₹1.30 Cr*–₹2.00 Cr*), and 4 & 5 BHK sky residences (₹1.75 Cr*–₹2.85 Cr*+)."),
+            ("What configurations and prices are available at Blue Ridge Township?", "Configurations span 1 BHK & Studio Lofts (₹89 L*–₹1.05 Cr*), 2 BHK apartments (₹90 L*–₹1.25 Cr*), 3 BHK apartments (₹1.30 Cr*–₹2.00 Cr*), and 4 & 5 BHK sky residences (₹1.75 Cr*–₹2.85 Cr*+)."),
             ("Is there an operational school and golf course inside Blue Ridge?", "Yes. Blue Ridge Public School (ICSE curriculum), the 9-hole golf course, the Mula River boat club, and resident clubhouses are operational inside the 138-acre township.")
         ]
     },
@@ -531,14 +531,14 @@ PAGES = [
         "slug": "paranjape-blue-ridge-hinjewadi/the-lofts",
         "hero_img": "/images/everglades.webp",
         "title": "Blue Ridge The Lofts Hinjewadi | 1 BHK & Studio Lofts | MahaRERA P52100000060",
-        "meta_desc": "Paranjape Blue Ridge The Lofts in Hinjewadi Phase 1, Pune. Smart 1 BHK & Studio Lofts (390–510 sq.ft carpet) from ₹48 Lakhs*. MahaRERA P52100000060. High IT rental yield.",
+        "meta_desc": "Paranjape Blue Ridge The Lofts in Hinjewadi Phase 1, Pune. Smart 1 BHK & Studio Lofts (390–510 sq.ft carpet) from ₹89 Lakhs*. MahaRERA P52100000060. High IT rental yield.",
         "keywords": "Blue Ridge The Lofts, The Lofts Hinjewadi, 1 BHK Blue Ridge Hinjewadi, studio apartment Hinjewadi Phase 1, P52100000060",
         "h1": "Blue Ridge — The Lofts, Hinjewadi Phase 1 (1 BHK &amp; Studio Lofts)",
         "pill": "MahaRERA: P52100000060 • High-Yield IT Rental Cluster",
         "hero_lead": "Designed specifically for young IT professionals, tech executives, and rental investors in Hinjewadi Phase 1, The Lofts at Paranjape Blue Ridge combines high-ceiling loft architecture with full-height windows and complete 138-acre township privileges.",
         "stats": [
             ("P52100000060", "MahaRERA Registration"),
-            ("₹48 L* – ₹75 L*", "Indicative Price Range"),
+            ("₹89 L* – ₹1.05 Cr*", "Indicative Price Range"),
             ("390 – 510 sq.ft", "RERA Carpet Area"),
             ("1 BHK / Studio", "High-Ceiling Loft Layouts")
         ],
@@ -550,8 +550,8 @@ PAGES = [
     <table>
       <thead><tr><th>Unit Type</th><th>Typical Carpet Area</th><th>Key Layout Features</th><th>Indicative 2026 Price*</th></tr></thead>
       <tbody>
-        <tr><td><strong>Studio / Compact Loft</strong></td><td>390 – 440 sq.ft</td><td>Open living-sleeping studio, kitchenette, full-height window, attached bath</td><td>₹48 L* – ₹58 L*</td></tr>
-        <tr><td><strong>1 BHK Signature Loft</strong></td><td>450 – 510+ sq.ft</td><td>Separate bedroom zone, smart living-dining area, utility balcony</td><td>₹58 L* – ₹75 L*</td></tr>
+        <tr><td><strong>Studio / Compact Loft</strong></td><td>390 – 440 sq.ft</td><td>Open living-sleeping studio, kitchenette, full-height window, attached bath</td><td>₹89 L* – ₹95 L*</td></tr>
+        <tr><td><strong>1 BHK Signature Loft</strong></td><td>450 – 510+ sq.ft</td><td>Separate bedroom zone, smart living-dining area, utility balcony</td><td>₹95 L* – ₹1.05 Cr*</td></tr>
       </tbody>
     </table>
   </div>
@@ -565,7 +565,7 @@ PAGES = [
 """,
         "faqs": [
             ("What is the MahaRERA number for Blue Ridge The Lofts?", "Blue Ridge The Lofts is registered under MahaRERA ID P52100000060."),
-            ("What is the carpet area and price of 1 BHK at The Lofts?", "Carpet areas range from 390 to 510 sq.ft (with larger built-up/terrace variants), priced indicatively between ₹48 Lakhs* and ₹75 Lakhs* depending on floor and furnishing.")
+            ("What is the carpet area and price of 1 BHK at The Lofts?", "Carpet areas range from 390 to 510 sq.ft (with larger built-up/terrace variants), priced indicatively between ₹89 Lakhs* and ₹75 Lakhs* depending on floor and furnishing.")
         ]
     },
     {
@@ -763,13 +763,13 @@ PAGES = [
         "slug": "paranjape-blue-ridge-hinjewadi/floor-plans-and-pricing",
         "hero_img": "/images/blue-ridge-master-layout.webp",
         "title": "Paranjape Blue Ridge Floor Plans & 2026 Price List | 1, 2, 3, 4 & 5 BHK",
-        "meta_desc": "Complete 2026 floor plans, RERA carpet area matrix (390 to 2,484+ sq.ft), and starting price guide (₹48 L* to ₹2.85 Cr*+) for Paranjape Blue Ridge Township, Hinjewadi.",
+        "meta_desc": "Complete 2026 floor plans, RERA carpet area matrix (390 to 2,484+ sq.ft), and starting price guide (₹89 L* to ₹2.85 Cr*+) for Paranjape Blue Ridge Township, Hinjewadi.",
         "keywords": "Paranjape Blue Ridge floor plan, Blue Ridge Hinjewadi price list 2026, Blue Ridge 2 BHK carpet area, Blue Ridge 3 BHK 4 BHK price",
         "h1": "Paranjape Blue Ridge — Complete 2026 Floor Plans &amp; Price Sheet",
         "pill": "1 BHK Lofts to 5 BHK Sky Suites • Hinjewadi Phase 1",
         "hero_lead": "Compare RERA carpet areas, room dimensions, balcony configurations, and indicative 2026 pricing across every typology inside the 138-acre Paranjape Blue Ridge Township.",
         "stats": [
-            ("₹48 L* – ₹75 L*", "1 BHK &amp; Studio Lofts (390–510 sq.ft)"),
+            ("₹89 L* – ₹1.05 Cr*", "1 BHK &amp; Studio Lofts (390–510 sq.ft)"),
             ("₹90 L* – ₹1.25 Cr*", "2 BHK Apartments (741–1,027 sq.ft)"),
             ("₹1.30 Cr* – ₹2.00 Cr*", "3 BHK Residences (1,107–1,450 sq.ft)"),
             ("₹1.75 Cr* – ₹2.85 Cr*+", "4 &amp; 5 BHK Sky Homes (1,911–2,484+ sq.ft)")
@@ -781,7 +781,7 @@ PAGES = [
     <table>
       <thead><tr><th>Typology</th><th>RERA Carpet Area</th><th>Indicative 2026 Price*</th><th>Layout &amp; Orientation Highlights</th></tr></thead>
       <tbody>
-        <tr><td><strong>1 BHK / Studio (The Lofts)</strong></td><td>390 – 510 sq.ft</td><td>₹48 L* – ₹75 L*</td><td>High-ceiling loft volume, full-height window, kitchenette &amp; sit-out terrace</td></tr>
+        <tr><td><strong>1 BHK / Studio (The Lofts)</strong></td><td>390 – 510 sq.ft</td><td>₹89 L* – ₹1.05 Cr*</td><td>High-ceiling loft volume, full-height window, kitchenette &amp; sit-out terrace</td></tr>
         <tr><td><strong>2 BHK Residence</strong></td><td>741 – 1,027 sq.ft</td><td>₹90 L* – ₹1.25 Cr*</td><td>2 bedrooms, 2 bathrooms, central living/dining, utility kitchen &amp; 1–2 balconies</td></tr>
         <tr><td><strong>3 BHK Family Residence</strong></td><td>1,107 – 1,450 sq.ft</td><td>₹1.30 Cr* – ₹2.00 Cr*</td><td>3 bedrooms, 2–3 bathrooms, 3-side open ventilation, wide balcony decks</td></tr>
         <tr><td><strong>4 &amp; 5 BHK Sky Suite / Duplex</strong></td><td>1,911 – 2,484+ sq.ft</td><td>₹1.75 Cr* – ₹2.85 Cr*+</td><td>Double-height lobbies in elite towers, walk-in wardrobes, golf &amp; river views</td></tr>
@@ -911,7 +911,7 @@ def build_page(page):
                 "offers": {
                     "@type": "AggregateOffer",
                     "priceCurrency": "INR",
-                    "lowPrice": "4800000",
+                    "lowPrice": "8900000",
                     "highPrice": "28500000",
                     "offerCount": "6",
                     "availability": "https://schema.org/InStock"
