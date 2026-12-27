@@ -3,7 +3,10 @@
 
 import {
   apiSecurityHeaders,
+  checkDuplicateLead,
+  checkIpBurstLimit,
   fetchWithTimeout,
+  isPayloadTooLarge,
   isTrustedOrigin,
   resolveAllowedOrigin,
   validateLeadPayload,
@@ -31,6 +34,20 @@ export async function onRequestPost(context) {
       return new Response(
         JSON.stringify({ success: false, error: "Origin not permitted." }),
         { status: 403, headers: responseHeaders }
+      );
+    }
+
+    if (isPayloadTooLarge(request, 16384)) {
+      return new Response(
+        JSON.stringify({ success: false, error: "Payload too large." }),
+        { status: 413, headers: responseHeaders }
+      );
+    }
+
+    if (await checkIpBurstLimit(request, 12)) {
+      return new Response(
+        JSON.stringify({ success: false, error: "Too many requests. Please wait a minute." }),
+        { status: 429, headers: { ...responseHeaders, "Retry-After": "60" } }
       );
     }
 
@@ -80,6 +97,13 @@ export async function onRequestPost(context) {
 
     const { name, phone, email, project, source } = validation.data;
     const timestamp = new Date().toISOString();
+
+    if (await checkDuplicateLead(phone, project)) {
+      return new Response(
+        JSON.stringify({ success: true, timestamp, message: "Lead processed & dispatched successfully." }),
+        { status: 200, headers: responseHeaders }
+      );
+    }
 
     // Direct Dispatch to propsmartrealty@gmail.com
     const dispatchFormData = new FormData();

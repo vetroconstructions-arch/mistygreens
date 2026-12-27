@@ -1203,12 +1203,16 @@ function applyCacheHeaders(headers, url) {
 
 const HARDENED_CSP = [
   "default-src 'self' data: blob:",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://static.cloudflareinsights.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cdn.ampproject.org",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://static.cloudflareinsights.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cdn.ampproject.org https://challenges.cloudflare.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com",
   "font-src 'self' https://fonts.gstatic.com data:",
   "img-src 'self' data: https: blob:",
+  "media-src 'self' https: data:",
   "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://stats.g.doubleclick.net https://cloudflareinsights.com https://static.cloudflareinsights.com https://formsubmit.co https://*.formsubmit.co https://api.indexnow.org https://pubsubhubbub.appspot.com",
-  "frame-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com https://www.youtube-nocookie.com https://td.doubleclick.net",
+  "frame-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com https://www.youtube-nocookie.com https://td.doubleclick.net https://challenges.cloudflare.com",
+  "worker-src 'self' blob:",
+  "child-src 'self' blob:",
+  "manifest-src 'self'",
   "frame-ancestors 'self'",
   "form-action 'self' https://formsubmit.co",
   "object-src 'none'",
@@ -1346,7 +1350,7 @@ export async function onRequest(context) {
     // └─────────────────────────────────────────────────────────┘
     const isApi = url.pathname.startsWith("/api/");
     const isGet = request.method === "GET";
-    const CACHE_VERSION = "2026.12.27.v14";
+    const CACHE_VERSION = "2026.12.27.v15";
     const cacheUrl = new URL(url.toString());
     cacheUrl.searchParams.set("_cv", CACHE_VERSION);
     const cacheKey = new Request(cacheUrl.toString(), request);

@@ -106,3 +106,51 @@ export async function handleHeadFromGet(getHandler, context) {
   const res = await getHandler(context);
   return new Response(null, { status: res.status, headers: res.headers });
 }
+
+export function isPayloadTooLarge(request, maxBytes = 16384) {
+  const len = Number(request.headers.get("content-length") || "0");
+  return Number.isFinite(len) && len > maxBytes;
+}
+
+export async function checkIpBurstLimit(request, maxPerMinute = 12) {
+  try {
+    if (typeof caches === "undefined" || !caches.default) return false;
+    const ip = request.headers.get("CF-Connecting-IP") || request.headers.get("X-Forwarded-For") || "unknown";
+    const bucket = Math.floor(Date.now() / 60000);
+    const key = new Request(`https://internal-ratelimit.local/ip/${encodeURIComponent(ip)}/${bucket}`);
+    const existing = await caches.default.match(key);
+    let count = 1;
+    if (existing) {
+      const data = await existing.json().catch(() => ({ count: 1 }));
+      count = (Number(data.count) || 1) + 1;
+      if (count > maxPerMinute) return true;
+    }
+    await caches.default.put(
+      key,
+      new Response(JSON.stringify({ count }), {
+        headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=60" },
+      })
+    );
+  } catch {
+    return false;
+  }
+  return false;
+}
+
+export async function checkDuplicateLead(phone, project) {
+  try {
+    if (typeof caches === "undefined" || !caches.default) return false;
+    const digits = String(phone || "").replace(/\D/g, "");
+    const projSlug = String(project || "default").toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 60);
+    const key = new Request(`https://internal-dedup.local/lead/${digits}/${projSlug}`);
+    const existing = await caches.default.match(key);
+    if (existing) return true;
+    await caches.default.put(
+      key,
+      new Response("1", { headers: { "Cache-Control": "public, max-age=15" } })
+    );
+  } catch {
+    return false;
+  }
+  return false;
+}
