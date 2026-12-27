@@ -386,6 +386,11 @@
     .br-footer-inner { max-width: 1200px; margin: 0 auto; }
   </style>
 
+<style id="perf-paint-opt">
+body{background-attachment:scroll!important}
+#loader{display:none!important;pointer-events:none!important}
+section:not(.hero-section):not(.br-hero),footer{content-visibility:auto;contain-intrinsic-size:auto 550px}
+</style>
 </head>
 <body>
 <header class="br-header">
