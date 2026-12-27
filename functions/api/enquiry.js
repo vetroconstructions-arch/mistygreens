@@ -124,7 +124,7 @@ export async function onRequestPost(context) {
 
     if (!upstreamRes.ok) {
       return new Response(
-        JSON.stringify({ success: false, error: "Unable to process enquiry right now. Please call +91 7744009295." }),
+        JSON.stringify({ success: false, error: "Unable to process enquiry right now. Please try again or message us on WhatsApp." }),
         { status: 502, headers: responseHeaders }
       );
     }
