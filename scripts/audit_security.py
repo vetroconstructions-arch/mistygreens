@@ -80,13 +80,29 @@ def check_wrangler():
         raise AssertionError("Missing observability logs/traces in wrangler.toml")
 
 
+def check_anti_spam_compliance():
+    kw_meta_re = re.compile(r'<meta[^>]+name=["\']keywords["\'][^>]+content=["\']([^"\']*)["\']', re.I)
+    checked = 0
+    for html_path in ROOT.rglob("*.html"):
+        if ".git" in html_path.parts or "node_modules" in html_path.parts:
+            continue
+        checked += 1
+        txt = html_path.read_text(encoding="utf-8", errors="ignore")
+        for m in kw_meta_re.finditer(txt):
+            kw_val = m.group(1)
+            if len(kw_val) > 500:
+                raise AssertionError(f"Bloated meta keywords ({len(kw_val)} chars) in {html_path.relative_to(ROOT)}")
+    return checked
+
+
 def main():
     js_count = check_js_syntax()
     check_routes()
     check_middleware_and_headers()
     check_apis()
     check_wrangler()
-    print(f"SECURITY AUDIT PASSED ({js_count} edge JS files, CSP, firewall, APIs, Wrangler observability)")
+    html_count = check_anti_spam_compliance()
+    print(f"SECURITY & ANTI-SPAM AUDIT PASSED ({js_count} edge JS files, {html_count} HTML files, CSP, firewall, APIs, Wrangler observability)")
 
 
 if __name__ == "__main__":

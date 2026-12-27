@@ -130,7 +130,16 @@ const KEYWORD_ROUTES = {
   "/paranjape-forest-trails-township-bhugaon-location-proximity": `Forest Trails location proximity, Bhugaon near Chandani Chowk, Bhugaon near Bavdhan, Bhugaon near Kothrud, ${BRAND_KW}`,
   // ─── Paranjape Schemes Full Brand + Project Ecosystem ────────────────────────
   "/paranjape-schemes-all-projects-pune": `Paranjape Schemes Pune, all Paranjape projects 2026, Paranjape Schemes Construction, Paranjape builder Pune, Paranjape real estate Pune, Paranjape projects list, best builder Pune, Paranjape Schemes review 2026, ${BRAND_KW}`,
-  "/paranjape-blue-ridge-hinjewadi": `Paranjape Blue Ridge, Blue Ridge Hinjewadi Pune, Paranjape Blue Ridge price 2026, 2BHK Hinjewadi, 3BHK Hinjewadi, Paranjape Schemes Hinjewadi, Blue Ridge apartments Pune, ${BRAND_KW}`,
+  "/paranjape-blue-ridge-hinjewadi": `Paranjape Blue Ridge, Blue Ridge Hinjewadi Pune, Blue Ridge Hinjawadi Phase 1, Paranjape Blue Ridge price 2026, Rajiv Gandhi Infotech Park flats, ${BRAND_KW}`,
+  "/paranjape-blue-ridge-hinjewadi/the-altius": `The Altius Blue Ridge, Paranjape The Altius Hinjewadi, Tower 26 R7 Blue Ridge, 3 BHK 4 BHK 5 BHK Hinjewadi Phase 1, P52100078116`,
+  "/paranjape-blue-ridge-hinjewadi/the-promenade": `The Promenade Blue Ridge, Paranjape The Promenade Hinjewadi, Mula riverfront 3 BHK 4 BHK Pune, P52100029952`,
+  "/paranjape-blue-ridge-hinjewadi/the-ridges-41": `The Ridges 41 Blue Ridge, 41 storey tower Hinjewadi Phase 1, 2 BHK 3 BHK 4 BHK Blue Ridge, P52100055581`,
+  "/paranjape-blue-ridge-hinjewadi/the-lofts": `Blue Ridge The Lofts, 1 BHK Hinjewadi Phase 1, Studio apartment Rajiv Gandhi Infotech Park, Hinjewadi rental yield, P52100000060`,
+  "/paranjape-blue-ridge-hinjewadi/orion-towers": `Blue Ridge Orion Towers 15 16 17, 2 BHK 3 BHK ready resale Hinjewadi Phase 1, P52100021945`,
+  "/paranjape-blue-ridge-hinjewadi/towers-18-19-24-25": `Blue Ridge Project C Project E, Towers 18 19 24 25 Hinjewadi, P52100000054, P52100016328`,
+  "/paranjape-blue-ridge-hinjewadi/floor-plans-and-pricing": `Paranjape Blue Ridge floor plan, Blue Ridge Hinjewadi price list 2026, Blue Ridge carpet area brochure`,
+  "/paranjape-blue-ridge-hinjewadi/amenities-golf-club-school": `Blue Ridge 9 hole golf course, Blue Ridge Public School ICSE, Blue Ridge Boat Club Hinjewadi amenities`,
+  "/paranjape-blue-ridge-hinjewadi/master-layout-and-sez": `Paranjape Blue Ridge master layout plan, Blue Ridge IT SEZ Hinjewadi Phase 1, Metro Line 3 connectivity`,
   "/paranjape-athashri-pune-projects": `Paranjape Athashri, Athashri Pune, Athashri senior living, Paranjape senior living Pune, retirement homes Pune, Athashri Bhugaon, Athashri price 2026, senior citizen apartments Pune, ${BRAND_KW}`,
   "/paranjape-aspire-pune": `Paranjape Aspire, Aspire Pune, Paranjape Aspire price 2026, affordable flats Pune Paranjape, 1BHK Pune Paranjape, 2BHK affordable Pune, Paranjape Schemes affordable housing, ${BRAND_KW}`,
   "/paranjape-schemes-wakad-pune": `Paranjape Schemes Wakad, Paranjape Wakad, Paranjape projects Wakad Pune, 2BHK Wakad Pune, Paranjape builder Wakad, flats Wakad Paranjape 2026, ${BRAND_KW}`,
@@ -680,9 +689,10 @@ class KeywordMetaInjector {
       
       // Recognized micro-markets
       const localities = [
-        "aundh", "balewadi", "baner", "bavdhan", "bhugaon", "chandani chowk",
-        "erandwane", "hadapsar", "hinjewadi", "karve nagar", "kharadi", "kothrud",
-        "mulshi", "pashan", "paud road", "pirangut", "pune west", "shivaji nagar",
+        "aundh", "balewadi", "baner", "bavdhan", "bavdhan budruk", "bhugaon", "chandani chowk",
+        "erandwane", "hadapsar", "hinjawadi", "hinjewadi", "karve nagar", "kharadi", "kothrud",
+        "kothrud depot", "lavale", "mulshi", "nda road", "pashan", "paud", "paud road",
+        "pirangut", "pune west", "rajiv gandhi infotech park", "shivaji nagar",
         "sus", "undri", "viman nagar", "wagholi", "wakad", "warje"
       ];
       let matchedLoc = null;
@@ -1350,7 +1360,7 @@ export async function onRequest(context) {
     // └─────────────────────────────────────────────────────────┘
     const isApi = url.pathname.startsWith("/api/");
     const isGet = request.method === "GET";
-    const CACHE_VERSION = "2026.12.27.v17";
+    const CACHE_VERSION = "2026.12.27.v18";
     const cacheUrl = new URL(url.toString());
     cacheUrl.searchParams.set("_cv", CACHE_VERSION);
     const cacheKey = new Request(cacheUrl.toString(), request);

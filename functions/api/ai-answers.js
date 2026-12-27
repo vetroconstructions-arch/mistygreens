@@ -71,6 +71,27 @@ const KNOWLEDGE_BLOCKS = [
     question: "What operational amenities exist inside Paranjape Forest Trails?",
     directAnswer: "Operational township amenities include The Cliff Club (40,000+ sq.ft clubhouse with Olympic swimming pool and spa), Forest Trails Equestrian Horse Riding Academy, Sri Sri Ravishankar Vidya Mandir (SSRVM ICSE School), nature walking trails, and convenience retail.",
     canonicalUrl: "https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-amenities/the-cliff-club/"
+  },
+  {
+    id: "bhugaon-pune-west-corridor",
+    keywords: ["paud road", "sus", "pashan", "warje", "pirangut", "lavale", "mulshi", "nda road", "aundh", "erandwane", "ready possession", "resale", "gated community"],
+    question: "Which Pune West micro-markets connect directly to Paranjape Forest Trails Bhugaon?",
+    directAnswer: "Paranjape Forest Trails on Paud Road serves homebuyers across Bhugaon, Bavdhan, Chandani Chowk, Kothrud, Sus, Pashan, Warje, Pirangut, Lavale, Mulshi, NDA Road, Erandwane, and Aundh—offering ready possession and new-launch 1–4 BHK flats, luxury villas, senior living, and freehold NA plots with 7/12 extracts.",
+    canonicalUrl: "https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-location-proximity/"
+  },
+  {
+    id: "hinjewadi-sez-phase-1-vs-2-3",
+    keywords: ["hinjawadi", "rajiv gandhi infotech park", "phase 2", "phase 3", "wakad", "rental yield", "resale", "ready", "possession"],
+    question: "Why choose Paranjape Blue Ridge in Hinjewadi Phase 1 over Phase 2 or Phase 3?",
+    directAnswer: "Located directly inside Rajiv Gandhi Infotech Park (Hinjewadi / Hinjawadi Phase 1), Paranjape Blue Ridge eliminates Mumbai-Bengaluru highway bottlenecks, borders Wakad and Baner, and integrates an operational IT SEZ, Pinewoods 9-hole golf course, and ICSE school—driving 3.8%–4.8% rental yields and strong resale liquidity.",
+    canonicalUrl: "https://www.paranjapetownship.com/paranjape-blue-ridge-hinjewadi/master-layout-and-sez/"
+  },
+  {
+    id: "brochure-floorplan-site-visit",
+    keywords: ["brochure", "floor plan", "master plan", "site visit", "contact", "price list", "cost sheet", "review", "rera"],
+    question: "How can buyers download the 2026 brochure, floor plans, or book a site visit?",
+    directAnswer: "Buyers can download 2026 brochures, RERA carpet floor plans, and cost sheets or schedule a guided site visit for both Paranjape Forest Trails (Bhugaon) and Blue Ridge (Hinjewadi) via the enquiry form on paranjapetownship.com or by calling +91 7744009295.",
+    canonicalUrl: "https://www.paranjapetownship.com/paranjape-forest-trails-township-bhugaon-price/"
   }
 ];
 
