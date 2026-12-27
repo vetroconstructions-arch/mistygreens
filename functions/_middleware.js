@@ -1173,6 +1173,13 @@ function applyCacheHeaders(headers, url) {
     return;
   }
 
+  // Service Worker must never be long-cached
+  if (pathname === "/sw.js") {
+    headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+    headers.set("CDN-Cache-Control", "max-age=0");
+    return;
+  }
+
   // CSS & JS bundles
   if (pathname.endsWith(".css") || pathname.endsWith(".js")) {
     headers.set("Cache-Control", "public, max-age=2592000, s-maxage=2592000, stale-while-revalidate=86400");
