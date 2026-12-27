@@ -350,6 +350,14 @@ def render_new_blog(b):
   <p style="font-size:0.88rem;color:#555;">Published: December 27, 2026 &bull; By Paranjape Forest Trails Advisory Desk &bull; MahaRERA: <strong>{b['rera']}</strong> &bull; Primary Hub: <a href="{b['money_link']}" style="font-weight:700;">{b['money_anchor']}</a></p>
   <img src="{b['hero_img']}" alt="{b['hero_alt']}" width="1200" height="630" style="width:100%;max-height:380px;object-fit:cover;border-radius:12px;margin:1rem 0 1.5rem;">
 {b['body']}
+  <h2>2026 Real Estate Economics, Stamp Duty &amp; MahaRERA Legal Verification</h2>
+  <p>Before finalizing a residential or investment booking in West Pune (Bhugaon or Hinjewadi Phase 1), prudent buyers verify three core financial and statutory pillars:</p>
+  <ul>
+    <li><strong>MahaRERA Escrow &amp; Structural Protection:</strong> Active enclaves maintain independent MahaRERA registration (<strong>{b['rera']}</strong>), mandating 70% buyer-collection escrow lock under Section 4(2)(l)(D), 5-year structural defect liability under Section 14(3), and delay-interest protections under Section 18.</li>
+    <li><strong>2026 Maharashtra Stamp Duty &amp; Women’s Rebate:</strong> Under PMRDA/Gram Panchayat jurisdiction (covering both Bhugaon and Hinjewadi Phase 1), standard stamp duty is 6% for male buyers and 5% for sole female buyers (1% women’s concession, saving ₹1–3+ Lakhs on luxury tickets), plus capped ₹30,000 registration.</li>
+    <li><strong>Pre-Approved Bank Financing (APF) &amp; GST Clarity:</strong> Scheduled banks including State Bank of India (SBI), HDFC Bank, ICICI Bank, and Axis Bank provide fast-track home loan sanctions (75%–85% LTV). Ready Occupancy Certificate (OC) units attract <strong>0% GST</strong>, while under-construction units attract 5% GST.</li>
+    <li><strong>Long-Term Capital &amp; Rental Drivers:</strong> West Pune’s dual growth engines—the 128m PMRDA Ring Road &amp; Vanaz Metro extension in Bhugaon alongside Pune Metro Line 3 &amp; Rajiv Gandhi Infotech Park SEZ in Hinjewadi—anchor sustained end-user demand and resale liquidity.</li>
+  </ul>
   <h2>Frequently Asked Questions (2026 Buyer Guide)</h2>
 {faq_html}
 {MONEY_PAGE_MATRIX}
