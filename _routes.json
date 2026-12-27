@@ -8,7 +8,6 @@
     "/images/*",
     "/assets/*",
     "/media/*",
-    "/scripts/*",
     "/styles/*",
     "/*.css",
     "/*.js",
