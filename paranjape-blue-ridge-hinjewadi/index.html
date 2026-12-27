@@ -208,18 +208,51 @@
       padding: 0.65rem 1.25rem;
     }
     .br-header-inner {
-      max-width: 1240px; margin: 0 auto;
+      max-width: 1440px; margin: 0 auto;
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;
     }
     .br-brand {
       display: inline-flex; align-items: center; gap: 10px;
-      background: #ffffff; color: #4A0808; padding: 6px 15px; border-radius: 50px;
-      border: 1.5px solid var(--gold); text-decoration: none; font-weight: 800; font-size: 0.9rem;
-      min-height: 44px; box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+      background: #ffffff; color: #4A0808; padding: 4px 14px; border-radius: 50px;
+      border: 1.5px solid var(--gold); text-decoration: none; font-weight: 800; font-size: 0.85rem;
+      min-height: 48px; height: 48px; box-sizing: border-box; box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+      flex-shrink: 0;
     }
-    .br-nav { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; font-size: 0.86rem; }
-    .br-nav a { color: #fbf0ca; text-decoration: none; font-weight: 600; padding: 0.35rem 0.2rem; }
-    .br-nav a:hover { color: #ffffff; }
+    .br-brand-divider {
+      width: 1.5px; height: 22px; background: var(--gold); display: inline-block; flex-shrink: 0;
+    }
+    .br-nav {
+      display: flex; flex-wrap: wrap; gap: 0.25rem; align-items: center;
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 50px;
+      padding: 0.25rem 0.85rem;
+      backdrop-filter: blur(12px);
+    }
+    .br-nav a {
+      color: #ffffff; text-decoration: none; font-weight: 800;
+      font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.45rem 0.7rem; border-radius: 50px;
+      min-height: 36px; display: inline-flex; align-items: center;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+    .br-nav a:hover { background: rgba(212,175,55,0.18); color: #fbf0ca; }
+    .br-nav a.br-nav-pill-active {
+      background: linear-gradient(135deg, rgba(212,175,55,0.28) 0%, rgba(212,175,55,0.14) 100%);
+      border: 1px solid rgba(212,175,55,0.75);
+      color: #fbf0ca;
+    }
+    .br-header-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+    .br-wa-pill {
+      background: #25D366; color: #0e0c14 !important; padding: 0.5rem 0.95rem; border-radius: 50px;
+      font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem;
+      text-decoration: none; display: inline-flex; align-items: center; min-height: 40px;
+      box-shadow: 0 4px 12px rgba(37,211,102,0.3);
+    }
+    @media (max-width: 1024px) {
+      .br-nav { width: 100%; overflow-x: auto; flex-wrap: nowrap; border-radius: 14px; padding: 0.3rem 0.6rem; }
+    }
     .br-cta-pill {
       background: linear-gradient(135deg, #fff8dc 0%, #D4AF37 55%, #a37f14 100%);
       color: #0e0c14 !important; padding: 0.55rem 1.15rem !important; border-radius: 50px;
@@ -384,19 +417,25 @@
 <body>
 <header class="br-header">
   <div class="br-header-inner">
-    <a class="br-brand" href="/paranjape-blue-ridge-hinjewadi/">
-      <img src="/assets/branding/paranjape-corporate-logo.webp" alt="Paranjape Schemes Corporate Brand Logo - Premier Real Estate Developer in Pune with 35+ Year Legacy" width="90" height="24" style="height:22px;width:auto;">
-      <span>Blue Ridge &bull; Hinjewadi</span>
+    <a class="br-brand" href="/paranjape-blue-ridge-hinjewadi/" aria-label="Paranjape Schemes &amp; Blue Ridge Township Home">
+      <img src="/assets/branding/paranjape-corporate-logo.webp" alt="Paranjape Schemes Corporate Brand Logo" width="96" height="22" style="height:22px;width:auto;display:block;object-fit:contain;">
+      <span class="br-brand-divider" aria-hidden="true"></span>
+      <img src="/assets/branding/blue-ridge-logo.webp" alt="Paranjape Blue Ridge Township Official Logo" width="44" height="32" style="height:30px;width:auto;display:block;object-fit:contain;">
     </a>
     <nav class="br-nav" aria-label="Blue Ridge Township Navigation">
-      <a href="/">Forest Trails Hub</a>
-      <a href="/paranjape-blue-ridge-hinjewadi/">Blue Ridge Hub</a>
-      <a href="/paranjape-blue-ridge-hinjewadi/the-ridges-41/">The Ridges 41</a>
-      <a href="/paranjape-blue-ridge-hinjewadi/the-lofts/">The Lofts</a>
-      <a href="/paranjape-blue-ridge-hinjewadi/floor-plans-and-pricing/">Floor Plans &amp; Price</a>
-      <a href="/paranjape-blue-ridge-hinjewadi/amenities-golf-club-school/">Golf &amp; Amenities</a>
-      <a class="br-cta-pill" href="#enquire-blue-ridge">Enquire Now</a>
+      <a href="/">FOREST TRAILS</a>
+      <a class="br-nav-pill-active" href="/paranjape-blue-ridge-hinjewadi/">BLUE RIDGE</a>
+      <a href="/paranjape-blue-ridge-hinjewadi/the-altius/">THE ALTIUS</a>
+      <a href="/paranjape-blue-ridge-hinjewadi/the-promenade/">THE PROMENADE</a>
+      <a href="/paranjape-blue-ridge-hinjewadi/the-ridges-41/">THE RIDGES 41</a>
+      <a href="/paranjape-blue-ridge-hinjewadi/the-lofts/">THE LOFTS</a>
+      <a href="/paranjape-blue-ridge-hinjewadi/floor-plans-and-pricing/">PLANS &amp; PRICE</a>
+      <a href="/paranjape-blue-ridge-hinjewadi/amenities-golf-club-school/">AMENITIES</a>
     </nav>
+    <div class="br-header-actions">
+      <a class="br-wa-pill" href="https://wa.me/917744009295?text=Hi%2C%20I%20am%20interested%20in%20Paranjape%20Blue%20Ridge%20Hinjewadi." target="_blank" rel="noopener">WHATSAPP</a>
+      <a class="br-cta-pill" href="#enquire-blue-ridge">ENQUIRE NOW</a>
+    </div>
   </div>
 </header>
 
