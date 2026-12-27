@@ -250,7 +250,7 @@ CLUSTER_CARDS_SECTION = """
       </div>
     </a>
     <a class="br-card" data-cat="1bhk" href="/paranjape-blue-ridge-hinjewadi/the-lofts/">
-      <img class="br-card-img" src="/images/everglades.webp" alt="Blue Ridge The Lofts 1 BHK and Studio Apartments Hinjewadi Phase 1 Pune" width="600" height="320" loading="lazy">
+      <img class="br-card-img" src="/images/blue-ridge-view.webp" alt="Blue Ridge The Lofts 1 BHK and Studio Apartments Hinjewadi Phase 1 Pune" width="600" height="320" loading="lazy">
       <div class="br-card-body">
         <div>
           <h3>The Lofts (1 BHK &amp; Studio)</h3>
@@ -260,7 +260,7 @@ CLUSTER_CARDS_SECTION = """
       </div>
     </a>
     <a class="br-card" data-cat="2bhk luxury" href="/paranjape-blue-ridge-hinjewadi/the-altius/">
-      <img class="br-card-img" src="/images/blue-ridge-ridges-41.webp" alt="The Altius Tower 26 R7 3 4 and 5 BHK Luxury Residences at Paranjape Blue Ridge Hinjewadi Pune" width="600" height="320" loading="lazy">
+      <img class="br-card-img" src="/images/blue-ridge-the-altius.webp" alt="The Altius Tower 26 R7 3 4 and 5 BHK Luxury Residences at Paranjape Blue Ridge Hinjewadi Pune" width="600" height="320" loading="lazy">
       <div class="br-card-body">
         <div>
           <h3>The Altius (Tower 26 / R7)</h3>
@@ -270,7 +270,7 @@ CLUSTER_CARDS_SECTION = """
       </div>
     </a>
     <a class="br-card" data-cat="2bhk luxury" href="/paranjape-blue-ridge-hinjewadi/the-promenade/">
-      <img class="br-card-img" src="/images/blue-ridge-township-hero.webp" alt="The Promenade Waterfront 3 and 4 BHK Residences at Paranjape Blue Ridge Hinjewadi Pune" width="600" height="320" loading="lazy">
+      <img class="br-card-img" src="/images/blue-ridge-the-promenade.webp" alt="The Promenade Waterfront 3 and 4 BHK Residences at Paranjape Blue Ridge Hinjewadi Pune" width="600" height="320" loading="lazy">
       <div class="br-card-body">
         <div>
           <h3>The Promenade (Waterfront 3 &amp; 4 BHK)</h3>
@@ -290,7 +290,7 @@ CLUSTER_CARDS_SECTION = """
       </div>
     </a>
     <a class="br-card" data-cat="2bhk" href="/paranjape-blue-ridge-hinjewadi/orion-towers/">
-      <img class="br-card-img" src="/images/canopy-card.webp" alt="Orion Towers 15 16 and 17 at Paranjape Blue Ridge Hinjewadi Pune" width="600" height="320" loading="lazy">
+      <img class="br-card-img" src="/images/blue-ridge-life-1.webp" alt="Orion Towers 15 16 and 17 at Paranjape Blue Ridge Hinjewadi Pune" width="600" height="320" loading="lazy">
       <div class="br-card-body">
         <div>
           <h3>Orion (Towers 15, 16 &amp; 17)</h3>
@@ -300,7 +300,7 @@ CLUSTER_CARDS_SECTION = """
       </div>
     </a>
     <a class="br-card" data-cat="2bhk luxury" href="/paranjape-blue-ridge-hinjewadi/towers-18-19-24-25/">
-      <img class="br-card-img" src="/images/hero-township.webp" alt="Blue Ridge Project C and Project E Towers 18 19 24 25 Hinjewadi Pune" width="600" height="320" loading="lazy">
+      <img class="br-card-img" src="/images/blue-ridge-life-2.webp" alt="Blue Ridge Project C and Project E Towers 18 19 24 25 Hinjewadi Pune" width="600" height="320" loading="lazy">
       <div class="br-card-body">
         <div>
           <h3>Project C &amp; E (T18, T19, T24, T25)</h3>
@@ -310,7 +310,7 @@ CLUSTER_CARDS_SECTION = """
       </div>
     </a>
     <a class="br-card" data-cat="1bhk 2bhk luxury lifestyle" href="/paranjape-blue-ridge-hinjewadi/floor-plans-and-pricing/">
-      <img class="br-card-img" src="/images/blue-ridge-master-layout.webp" alt="Paranjape Blue Ridge Floor Plans and 2026 Price Sheet Hinjewadi Pune" width="600" height="320" loading="lazy">
+      <img class="br-card-img" src="/images/blue-ridge-promenade-3bhk-plan.webp" alt="Paranjape Blue Ridge Floor Plans and 2026 Price Sheet Hinjewadi Pune" width="600" height="320" loading="lazy">
       <div class="br-card-body">
         <div>
           <h3>Floor Plans &amp; 2026 Price Sheet</h3>
@@ -320,7 +320,7 @@ CLUSTER_CARDS_SECTION = """
       </div>
     </a>
     <a class="br-card" data-cat="lifestyle" href="/paranjape-blue-ridge-hinjewadi/amenities-golf-club-school/">
-      <img class="br-card-img" src="/images/cliff-club.webp" alt="Paranjape Blue Ridge 9-Hole Golf Course Boat Club and ICSE School Hinjewadi" width="600" height="320" loading="lazy">
+      <img class="br-card-img" src="/images/blue-ridge-golf-pathway.webp" alt="Paranjape Blue Ridge 9-Hole Golf Course Boat Club and ICSE School Hinjewadi" width="600" height="320" loading="lazy">
       <div class="br-card-body">
         <div>
           <h3>Golf Course, Club &amp; ICSE School</h3>
@@ -330,7 +330,7 @@ CLUSTER_CARDS_SECTION = """
       </div>
     </a>
     <a class="br-card" data-cat="lifestyle" href="/paranjape-blue-ridge-hinjewadi/master-layout-and-sez/">
-      <img class="br-card-img" src="/images/blue-ridge-master-layout.webp" alt="Paranjape Blue Ridge 138-Acre Master Layout Plan and IT SEZ Hinjewadi Phase 1" width="600" height="320" loading="lazy">
+      <img class="br-card-img" src="/images/blue-ridge-promenade-map.webp" alt="Paranjape Blue Ridge 138-Acre Master Layout Plan and IT SEZ Hinjewadi Phase 1" width="600" height="320" loading="lazy">
       <div class="br-card-body">
         <div>
           <h3>138-Acre Master Layout &amp; IT SEZ</h3>
@@ -529,7 +529,7 @@ PAGES = [
     },
     {
         "slug": "paranjape-blue-ridge-hinjewadi/the-lofts",
-        "hero_img": "/images/everglades.webp",
+        "hero_img": "/images/blue-ridge-view.webp",
         "title": "Blue Ridge The Lofts Hinjewadi | 1 BHK & Studio Lofts | MahaRERA P52100000060",
         "meta_desc": "Paranjape Blue Ridge The Lofts in Hinjewadi Phase 1, Pune. Smart 1 BHK & Studio Lofts (390–510 sq.ft carpet) from ₹89 Lakhs*. MahaRERA P52100000060. High IT rental yield.",
         "keywords": "Blue Ridge The Lofts, The Lofts Hinjewadi, 1 BHK Blue Ridge Hinjewadi, studio apartment Hinjewadi Phase 1, P52100000060",
@@ -570,7 +570,7 @@ PAGES = [
     },
     {
         "slug": "paranjape-blue-ridge-hinjewadi/the-altius",
-        "hero_img": "/images/blue-ridge-ridges-41.webp",
+        "hero_img": "/images/blue-ridge-the-altius.webp",
         "title": "The Altius at Blue Ridge Hinjewadi | 3, 4 & 5 BHK | P52100078116",
         "meta_desc": "The Altius (Tower 26 / R7) at Paranjape Blue Ridge Township, Hinjewadi Phase 1 Pune. G+36/39 storey 3, 4 & 5 BHK luxury residences (1,222–2,740 sq.ft carpet) from ₹1.61 Cr*. MahaRERA P52100078116.",
         "keywords": "The Altius Blue Ridge, Paranjape The Altius Hinjewadi, Tower 26 R7 Blue Ridge, P52100078116, 3 BHK 4 BHK 5 BHK Blue Ridge Hinjewadi",
@@ -613,7 +613,7 @@ PAGES = [
     },
     {
         "slug": "paranjape-blue-ridge-hinjewadi/the-promenade",
-        "hero_img": "/images/blue-ridge-township-hero.webp",
+        "hero_img": "/images/blue-ridge-the-promenade.webp",
         "title": "The Promenade at Paranjape Blue Ridge Hinjewadi | 3 & 4 BHK Waterfront | P52100029952",
         "meta_desc": "The Promenade Residences at Paranjape Blue Ridge Township, Hinjewadi Phase 1 Pune. 32-storey Mula Riverfront 3 & 4 BHK homes (1,316–1,718 sq.ft carpet) from ₹1.65 Cr*. MahaRERA P52100029952.",
         "keywords": "The Promenade Blue Ridge, Paranjape The Promenade Hinjewadi, The Promenade Residences Pune, 3 BHK 4 BHK waterfront Hinjewadi, P52100029952",
@@ -692,7 +692,7 @@ PAGES = [
     },
     {
         "slug": "paranjape-blue-ridge-hinjewadi/orion-towers",
-        "hero_img": "/images/canopy-card.webp",
+        "hero_img": "/images/blue-ridge-life-1.webp",
         "title": "Blue Ridge Orion Towers 15, 16 & 17 Hinjewadi | 2 & 3 BHK | P52100021945",
         "meta_desc": "Orion at Paranjape Blue Ridge (Towers 15, 16, 17) in Hinjewadi Phase 1, Pune. 2 & 3 BHK apartments (741–1,331 sq.ft carpet) from ₹90 Lakhs*. MahaRERA P52100021945.",
         "keywords": "Blue Ridge Orion, Blue Ridge Towers 15 16 17, P52100021945, 2 BHK 3 BHK Blue Ridge Hinjewadi",
@@ -727,7 +727,7 @@ PAGES = [
     },
     {
         "slug": "paranjape-blue-ridge-hinjewadi/towers-18-19-24-25",
-        "hero_img": "/images/hero-township.webp",
+        "hero_img": "/images/blue-ridge-life-2.webp",
         "title": "Blue Ridge Project C & E (Towers 18, 19, 24, 25) | P52100000054 & P52100016328",
         "meta_desc": "Explore Project C (Towers T18, T19 - P52100000054) and Project E (Towers T24, T25 - P52100016328) at Paranjape Blue Ridge Hinjewadi Phase 1. 2, 3 & 4 BHK golf-view residences.",
         "keywords": "Blue Ridge Project C, Blue Ridge Project E, Blue Ridge Tower 18 19 24 25, P52100000054, P52100016328",
@@ -761,7 +761,7 @@ PAGES = [
     },
     {
         "slug": "paranjape-blue-ridge-hinjewadi/floor-plans-and-pricing",
-        "hero_img": "/images/blue-ridge-master-layout.webp",
+        "hero_img": "/images/blue-ridge-promenade-3bhk-plan.webp",
         "title": "Paranjape Blue Ridge Floor Plans & 2026 Price List | 1, 2, 3, 4 & 5 BHK",
         "meta_desc": "Complete 2026 floor plans, RERA carpet area matrix (390 to 2,484+ sq.ft), and starting price guide (₹89 L* to ₹2.85 Cr*+) for Paranjape Blue Ridge Township, Hinjewadi.",
         "keywords": "Paranjape Blue Ridge floor plan, Blue Ridge Hinjewadi price list 2026, Blue Ridge 2 BHK carpet area, Blue Ridge 3 BHK 4 BHK price",
@@ -797,7 +797,7 @@ PAGES = [
     },
     {
         "slug": "paranjape-blue-ridge-hinjewadi/amenities-golf-club-school",
-        "hero_img": "/images/cliff-club.webp",
+        "hero_img": "/images/blue-ridge-golf-pathway.webp",
         "title": "Blue Ridge Hinjewadi Amenities | 9-Hole Golf Course, Boat Club & ICSE School",
         "meta_desc": "Explore Paranjape Blue Ridge's operational lifestyle ecosystem in Hinjewadi Phase 1: 9-Hole Golf Course, Mula River Boat Club, Swimming Pools, Tennis Courts & Blue Ridge Public School (ICSE).",
         "keywords": "Blue Ridge Golf Course Hinjewadi, Blue Ridge Public School ICSE, Blue Ridge Boat Club, Paranjape Blue Ridge amenities",
@@ -827,7 +827,7 @@ PAGES = [
     },
     {
         "slug": "paranjape-blue-ridge-hinjewadi/master-layout-and-sez",
-        "hero_img": "/images/blue-ridge-township-hero.webp",
+        "hero_img": "/images/blue-ridge-promenade-map.webp",
         "title": "Paranjape Blue Ridge 138-Acre Master Layout Plan & IT SEZ | Hinjewadi Phase 1",
         "meta_desc": "Detailed 138-acre Master Layout Plan of Paranjape Blue Ridge, Hinjewadi Phase 1. Explore residential tower zoning, Blue Ridge IT SEZ, golf course, school, and Pune Metro Line 3 access.",
         "keywords": "Paranjape Blue Ridge master plan, Blue Ridge layout plan Hinjewadi, Blue Ridge SEZ IT Park, Hinjewadi Phase 1 township map",
@@ -1018,6 +1018,20 @@ def build_page(page):
   </section>
 
 {page['body']}
+  <section class="br-section">
+    <h2>Original Blue Ridge Township, Cluster &amp; Floor Plan Gallery</h2>
+    <p>Verified architectural views, golf course pathways, waterfront residences, and floor plans across Paranjape Blue Ridge Township, Hinjewadi Phase 1.</p>
+    <div class="br-grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));">
+      <div class="br-card"><img class="br-card-img" src="/images/blue-ridge-the-altius.webp" alt="The Altius Tower 26 Luxury Residences at Paranjape Blue Ridge Hinjewadi" width="600" height="320" loading="lazy"><div class="br-card-body"><h3>The Altius (Tower 26)</h3><p class="br-card-meta">3, 4 &amp; 5 BHK Sky Residences</p></div></div>
+      <div class="br-card"><img class="br-card-img" src="/images/blue-ridge-the-promenade.webp" alt="The Promenade Waterfront Towers at Paranjape Blue Ridge Hinjewadi" width="600" height="320" loading="lazy"><div class="br-card-body"><h3>The Promenade</h3><p class="br-card-meta">Mula Riverfront 3 &amp; 4 BHK Towers</p></div></div>
+      <div class="br-card"><img class="br-card-img" src="/images/blue-ridge-golf-pathway.webp" alt="9-Hole Golf Course Pathway at Paranjape Blue Ridge Hinjewadi" width="600" height="320" loading="lazy"><div class="br-card-body"><h3>Pinewoods 9-Hole Golf Course</h3><p class="br-card-meta">Operational Township Golf Greens</p></div></div>
+      <div class="br-card"><img class="br-card-img" src="/images/blue-ridge-promenade-3bhk-plan.webp" alt="The Promenade 3 BHK Floor Plan at Paranjape Blue Ridge Hinjewadi" width="600" height="320" loading="lazy"><div class="br-card-body"><h3>3 BHK Floor Plan Layout</h3><p class="br-card-meta">Efficient Cross-Ventilated Design</p></div></div>
+      <div class="br-card"><img class="br-card-img" src="/images/blue-ridge-promenade-4bhk-plan.webp" alt="The Promenade 4 BHK Floor Plan at Paranjape Blue Ridge Hinjewadi" width="600" height="320" loading="lazy"><div class="br-card-body"><h3>4 BHK Floor Plan Layout</h3><p class="br-card-meta">Expansive River &amp; Golf Deck Suites</p></div></div>
+      <div class="br-card"><img class="br-card-img" src="/images/blue-ridge-altius-gallery-1.webp" alt="Life at Paranjape Blue Ridge Altius Clubhouse and Podium Hinjewadi" width="600" height="320" loading="lazy"><div class="br-card-body"><h3>Altius Podium &amp; Clubhouse</h3><p class="br-card-meta">10+ Acres Open Spaces &amp; Sports</p></div></div>
+      <div class="br-card"><img class="br-card-img" src="/images/blue-ridge-life-3.webp" alt="Paranjape Blue Ridge Township Skyline and Courtyard Hinjewadi" width="600" height="320" loading="lazy"><div class="br-card-body"><h3>Life @ Blue Ridge</h3><p class="br-card-meta">138-Acre Integrated SEZ Community</p></div></div>
+      <div class="br-card"><img class="br-card-img" src="/images/blue-ridge-promenade-map.webp" alt="Paranjape Blue Ridge Hinjewadi Phase 1 Neighbourhood Map" width="600" height="320" loading="lazy"><div class="br-card-body"><h3>Hinjewadi Phase 1 Map</h3><p class="br-card-meta">Walk-to-Work IT SEZ &amp; Metro Access</p></div></div>
+    </div>
+  </section>
 {SHARED_SPECS_SECTION}
 {CLUSTER_CARDS_SECTION}
 
