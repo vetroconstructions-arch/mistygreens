@@ -1360,7 +1360,7 @@ export async function onRequest(context) {
     // └─────────────────────────────────────────────────────────┘
     const isApi = url.pathname.startsWith("/api/");
     const isGet = request.method === "GET";
-    const CACHE_VERSION = "2026.12.27.v20";
+    const CACHE_VERSION = "2026.12.27.v21";
     const cacheUrl = new URL(url.toString());
     cacheUrl.searchParams.set("_cv", CACHE_VERSION);
     const cacheKey = new Request(cacheUrl.toString(), request);

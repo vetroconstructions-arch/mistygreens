@@ -920,6 +920,7 @@ def build_page(page):
                 "@id": f"{CANONICAL_ORIGIN}/paranjape-blue-ridge-hinjewadi/#blueridge",
                 "name": "Paranjape Blue Ridge Township, Hinjewadi",
                 "url": f"{CANONICAL_ORIGIN}/paranjape-blue-ridge-hinjewadi/",
+                "image": f"{CANONICAL_ORIGIN}/images/blue-ridge-township-hero.webp",
                 "description": "138-acre integrated SEZ and residential township in Hinjewadi Phase 1, Pune by Paranjape Schemes (Construction) Ltd.",
                 "brand": {"@type": "Brand", "name": "Paranjape Schemes (Construction) Ltd"},
                 "areaServed": [
@@ -940,6 +941,8 @@ def build_page(page):
                 },
                 "geo": {"@type": "GeoCoordinates", "latitude": 18.5877, "longitude": 73.7393},
                 "containsPlace": [
+                    {"@type": "Place", "name": "The Altius at Blue Ridge (Tower 26 / R7)", "url": f"{CANONICAL_ORIGIN}/paranjape-blue-ridge-hinjewadi/the-altius/"},
+                    {"@type": "Place", "name": "The Promenade at Blue Ridge", "url": f"{CANONICAL_ORIGIN}/paranjape-blue-ridge-hinjewadi/the-promenade/"},
                     {"@type": "Place", "name": "Blue Ridge The Lofts", "url": f"{CANONICAL_ORIGIN}/paranjape-blue-ridge-hinjewadi/the-lofts/"},
                     {"@type": "Place", "name": "The Ridges 41 at Blue Ridge", "url": f"{CANONICAL_ORIGIN}/paranjape-blue-ridge-hinjewadi/the-ridges-41/"},
                     {"@type": "Place", "name": "Orion Towers 15-17 at Blue Ridge", "url": f"{CANONICAL_ORIGIN}/paranjape-blue-ridge-hinjewadi/orion-towers/"},
@@ -950,22 +953,17 @@ def build_page(page):
             {
                 "@type": "Product",
                 "name": page["h1"].replace("&amp;", "&"),
+                "url": url,
+                "image": f"{CANONICAL_ORIGIN}{page['hero_img']}",
                 "description": page["meta_desc"],
                 "brand": {"@type": "Brand", "name": "Paranjape Schemes (Construction) Ltd"},
-                "areaServed": [
-                    "Hinjewadi", "Hinjewadi Phase 1", "Hinjewadi Phase 2", "Hinjewadi Phase 3",
-                    "Hinjawadi", "Rajiv Gandhi Infotech Park", "Wakad", "Baner", "Pune West"
-                ],
-                "knowsAbout": [
-                    "Integrated Township", "IT SEZ Walk-to-Work Homes", "Mivan Construction",
-                    "MahaRERA Registered Apartments", "9-Hole Golf Course Residences", "Hinjewadi Rental Yield"
-                ],
                 "offers": {
                     "@type": "AggregateOffer",
+                    "url": url,
                     "priceCurrency": "INR",
                     "lowPrice": "8900000",
-                    "highPrice": "28500000",
-                    "offerCount": "6",
+                    "highPrice": "39500000",
+                    "offerCount": "7",
                     "availability": "https://schema.org/InStock"
                 }
             },

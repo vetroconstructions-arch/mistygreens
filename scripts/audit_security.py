@@ -83,6 +83,7 @@ def check_wrangler():
 def check_anti_spam_compliance():
     kw_meta_re = re.compile(r'<meta[^>]+name=["\']keywords["\'][^>]+content=["\']([^"\']*)["\']', re.I)
     script_re = re.compile(r"<script\b[^>]*>.*?</script>", re.I | re.S)
+    ld_re = re.compile(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', re.I | re.S)
     tag_re = re.compile(r"<[^>]+>")
     checked = 0
     for html_path in ROOT.rglob("*.html"):
@@ -97,6 +98,13 @@ def check_anti_spam_compliance():
         visible = tag_re.sub(" ", script_re.sub(" ", txt))
         if "7744009295" in visible:
             raise AssertionError(f"Exposed visible phone number in {html_path.relative_to(ROOT)}")
+        for lm in ld_re.finditer(txt):
+            data = json.loads(lm.group(1).strip())
+            nodes = data.get("@graph", [data]) if isinstance(data, dict) else (data if isinstance(data, list) else [])
+            for node in nodes:
+                if isinstance(node, dict) and node.get("@type") == "Product":
+                    if "areaServed" in node or "knowsAbout" in node:
+                        raise AssertionError(f"Invalid Product attribute in {html_path.relative_to(ROOT)}")
     return checked
 
 
