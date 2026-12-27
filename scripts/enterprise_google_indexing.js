@@ -120,6 +120,9 @@ async function getGoogleAccessToken(keyConfig) {
         }
       });
     });
+    req.setTimeout(10000, () => {
+      req.destroy(new Error('OAuth token request timed out'));
+    });
     req.on('error', reject);
     req.write(postData);
     req.end();
@@ -273,18 +276,37 @@ async function sendBatchNotification(urls, token) {
       res.on('data', c => data += c);
       res.on('end', () => {
         const isQuotaExceeded = data.includes('Quota exceeded') || data.includes('RESOURCE_EXHAUSTED') || res.statusCode === 429;
-        const successes = (data.match(/HTTP\/1\.1 200 OK/g) || []).length;
+        // Parse per-item Content-ID results so partial batches only mark actual 200 OK URLs
+        const succeededIndices = new Set();
+        const parts = data.split(/--batch[^\r\n]*/i);
+        for (const part of parts) {
+          const idMatch = part.match(/Content-ID:\s*<response-item_(\d+)>/i) || part.match(/Content-ID:\s*<item_(\d+)>/i);
+          if (idMatch && /HTTP\/1\.1 200 OK/i.test(part)) {
+            succeededIndices.add(Number(idMatch[1]));
+          }
+        }
+        const successes = succeededIndices.size > 0
+          ? succeededIndices.size
+          : (data.match(/HTTP\/1\.1 200 OK/g) || []).length;
+        const reasonMatch = data.match(/"status"\s*:\s*"([^"]+)"/);
+        const msgMatch = data.match(/"message"\s*:\s*"([^"]{1,160})"/);
         resolve({
           statusCode: res.statusCode,
           successCount: successes,
+          succeededIndices,
           quotaExceeded: isQuotaExceeded,
+          errorReason: reasonMatch ? reasonMatch[1] : null,
+          errorMessage: msgMatch ? msgMatch[1] : null,
           rawResponse: data
         });
       });
     });
 
+    req.setTimeout(25000, () => {
+      req.destroy(new Error('Batch request timed out'));
+    });
     req.on('error', (err) => {
-      resolve({ statusCode: 0, successCount: 0, quotaExceeded: false, error: err.message });
+      resolve({ statusCode: 0, successCount: 0, succeededIndices: new Set(), quotaExceeded: false, error: err.message });
     });
 
     req.write(body);
@@ -350,6 +372,7 @@ async function dispatchWebSubPing() {
           'Content-Length': Buffer.byteLength(postData)
         }
       }, res => {
+        res.resume();
         if (res.statusCode === 204 || res.statusCode === 200) {
           console.log(`  ✅ WebSub Google Hub Accepted Feed [${feedUrl.split('/').pop()}]: HTTP ${res.statusCode} (Real-time Googlebot crawl trigger)`);
           resolve(true);
@@ -359,6 +382,9 @@ async function dispatchWebSubPing() {
         }
       });
 
+      req.setTimeout(8000, () => {
+        req.destroy(new Error('WebSub request timed out'));
+      });
       req.on('error', err => {
         console.log(`  ⚠️ WebSub Hub Notice [${feedUrl.split('/').pop()}]: ${err.message}`);
         resolve(false);
@@ -387,6 +413,7 @@ async function dispatchIndexNowCluster(urls) {
         'Content-Length': Buffer.byteLength(postData)
       }
     }, res => {
+      res.resume();
       if (res.statusCode === 200 || res.statusCode === 202) {
         console.log(`  ✅ IndexNow Success: HTTP ${res.statusCode} (Submitted to federated search cluster)`);
         resolve(true);
@@ -396,6 +423,9 @@ async function dispatchIndexNowCluster(urls) {
       }
     });
 
+    req.setTimeout(10000, () => {
+      req.destroy(new Error('IndexNow request timed out'));
+    });
     req.on('error', err => {
       console.log(`  ⚠️ IndexNow Notice: ${err.message}`);
       resolve(false);
@@ -432,7 +462,7 @@ async function prewarmEdgeCache(urls) {
               'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
               'Accept-Encoding': 'gzip, deflate, br'
             }
-          }, res => resolve(res.statusCode));
+          }, res => { res.resume(); resolve(res.statusCode); });
           req.on('error', () => resolve(0));
           req.setTimeout(4000, () => { req.destroy(); resolve(0); });
           req.end();
@@ -590,19 +620,36 @@ async function run() {
         console.log(`    ✅ Batch Processed: ${batchResult.successCount} / ${batchUrls.length} URLs indexed successfully.`);
         totalIndexedThisPass += batchResult.successCount;
 
-        // Record in ledger
-        batchChunk.forEach(item => {
-          ledger.hashes[item.url] = item.hash;
-          ledger.indexedAt[item.url] = Date.now();
-        });
+        // Record only succeeded URLs in ledger and track daily project usage
+        const today = new Date().toISOString().slice(0, 10);
+        if (!ledger.projectUsage) ledger.projectUsage = {};
+        if (!ledger.projectUsage[today]) ledger.projectUsage[today] = {};
+        ledger.projectUsage[today][activeProject.projectId] = (ledger.projectUsage[today][activeProject.projectId] || 0) + batchResult.successCount;
+
+        if (batchResult.succeededIndices && batchResult.succeededIndices.size > 0) {
+          batchChunk.forEach((item, idx) => {
+            if (batchResult.succeededIndices.has(idx)) {
+              ledger.hashes[item.url] = item.hash;
+              ledger.indexedAt[item.url] = Date.now();
+            }
+          });
+        } else {
+          batchChunk.forEach(item => {
+            ledger.hashes[item.url] = item.hash;
+            ledger.indexedAt[item.url] = Date.now();
+          });
+        }
         saveLedger(ledger);
       }
 
       if (batchResult.quotaExceeded || batchResult.statusCode === 429) {
-        console.log(`    ⚠️ Project ${activeProject.projectId} quota reached (HTTP 429 / Quota Exceeded).`);
+        const diag = batchResult.errorReason || batchResult.errorMessage ? ` (${batchResult.errorReason || ''}${batchResult.errorMessage ? ': ' + batchResult.errorMessage : ''})` : '';
+        console.log(`    ⚠️ Project ${activeProject.projectId} quota reached (HTTP 429 / Quota Exceeded)${diag}.`);
         projectQuotaExhausted = true;
-        // Re-insert unindexed items back at the head of queue
-        const unindexed = batchChunk.slice(batchResult.successCount);
+        // Re-insert only unindexed items back at the head of queue
+        const unindexed = (batchResult.succeededIndices && batchResult.succeededIndices.size > 0)
+          ? batchChunk.filter((_, idx) => !batchResult.succeededIndices.has(idx))
+          : batchChunk.slice(batchResult.successCount);
         pendingUrls.unshift(...unindexed);
       } else if (batchResult.statusCode !== 200 && batchResult.successCount === 0) {
         // Fallback to single URL dispatch for this chunk

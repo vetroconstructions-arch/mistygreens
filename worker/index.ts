@@ -976,10 +976,14 @@ export default {
 
     const contentType = response.headers.get("content-type") || "";
     const isHTML = contentType.includes("text/html");
+    const isAmpStory =
+      url.pathname.startsWith("/web-stories/") &&
+      url.pathname !== "/web-stories/" &&
+      url.pathname !== "/web-stories/index.html";
 
-    // 6. Streaming HTMLRewriter Transformation (HTML Only)
+    // 6. Streaming HTMLRewriter Transformation (Non-AMP HTML Only)
     let transformedResponse = response;
-    if (isHTML && response.status === 200) {
+    if (isHTML && !isAmpStory && response.status === 200) {
       const cf = (request as any).cf;
       const cfData = {
         country: cf?.country || "IN",

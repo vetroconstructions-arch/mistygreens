@@ -1393,13 +1393,17 @@ export async function onRequest(context) {
     const response = await next();
     const contentType = response.headers.get("content-type") || "";
     const isHTML = contentType.includes("text/html");
+    const isAmpStory =
+      url.pathname.startsWith("/web-stories/") &&
+      url.pathname !== "/web-stories/" &&
+      url.pathname !== "/web-stories/index.html";
 
     // ┌─────────────────────────────────────────────────────────┐
-    // │ 3. HTMLRewriter Pipeline (HTML responses only)           │
+    // │ 3. HTMLRewriter Pipeline (Non-AMP HTML responses only)   │
     // └─────────────────────────────────────────────────────────┘
     let transformedResponse = response;
 
-    if (isHTML && response.status === 200) {
+    if (isHTML && !isAmpStory && response.status === 200) {
       // Extract Cloudflare geo data
       const cfData = {
         country: request.cf?.country || "IN",

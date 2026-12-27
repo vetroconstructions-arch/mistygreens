@@ -7,8 +7,10 @@ import {
   checkDuplicateLead,
   checkIpBurstLimit,
   fetchWithTimeout,
+  isLeadDuplicate,
   isPayloadTooLarge,
   isTrustedOrigin,
+  markLeadSubmitted,
   resolveAllowedOrigin,
   validateLeadPayload,
 } from "../_lib/security.js";
@@ -59,7 +61,21 @@ export async function onRequestPost(context) {
     let isHtmlForm = false;
 
     if (contentType.includes("application/json")) {
-      const data = await request.json();
+      let data;
+      try {
+        data = await request.json();
+      } catch {
+        return new Response(
+          JSON.stringify({ success: false, error: "Invalid JSON payload." }),
+          { status: 400, headers: responseHeaders }
+        );
+      }
+      if (!data || typeof data !== "object" || Array.isArray(data)) {
+        return new Response(
+          JSON.stringify({ success: false, error: "Invalid JSON payload." }),
+          { status: 400, headers: responseHeaders }
+        );
+      }
       rawName = data.name || data.full_name || "";
       rawPhone = data.phone || data.mobile || "";
       rawEmail = data.email || "N/A";
@@ -134,7 +150,7 @@ export async function onRequestPost(context) {
 
     const { name, phone, email, project, source } = validation.data;
 
-    if (await checkDuplicateLead(phone, project)) {
+    if (await isLeadDuplicate(phone, project)) {
       if (isHtmlForm) {
         return Response.redirect("https://www.paranjapetownship.com/thank-you.html", 303);
       }
@@ -174,7 +190,19 @@ export async function onRequestPost(context) {
 
     if (!formSubmitRes.ok) {
       console.error("Lead gateway non-OK status:", formSubmitRes.status);
+      if (isHtmlForm) {
+        return new Response("Unable to process enquiry right now. Please try again or message us on WhatsApp.", {
+          status: 502,
+          headers: apiSecurityHeaders({ "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" }),
+        });
+      }
+      return new Response(
+        JSON.stringify({ success: false, error: "Unable to process enquiry right now. Please try again or message us on WhatsApp." }),
+        { status: 502, headers: responseHeaders }
+      );
     }
+
+    await markLeadSubmitted(phone, project);
 
     // If HTML form submission without AJAX, redirect to thank-you page
     if (isHtmlForm) {

@@ -6,8 +6,10 @@ import {
   checkDuplicateLead,
   checkIpBurstLimit,
   fetchWithTimeout,
+  isLeadDuplicate,
   isPayloadTooLarge,
   isTrustedOrigin,
+  markLeadSubmitted,
   resolveAllowedOrigin,
   validateLeadPayload,
 } from "../_lib/security.js";
@@ -54,7 +56,20 @@ export async function onRequestPost(context) {
     const contentType = request.headers.get("content-type") || "";
     let body = {};
     if (contentType.includes("application/json")) {
-      body = await request.json();
+      try {
+        body = await request.json();
+      } catch {
+        return new Response(
+          JSON.stringify({ success: false, error: "Invalid JSON payload." }),
+          { status: 400, headers: responseHeaders }
+        );
+      }
+      if (!body || typeof body !== "object" || Array.isArray(body)) {
+        return new Response(
+          JSON.stringify({ success: false, error: "Invalid JSON payload." }),
+          { status: 400, headers: responseHeaders }
+        );
+      }
     } else if (
       contentType.includes("application/x-www-form-urlencoded") ||
       contentType.includes("multipart/form-data")
@@ -98,7 +113,7 @@ export async function onRequestPost(context) {
     const { name, phone, email, project, source } = validation.data;
     const timestamp = new Date().toISOString();
 
-    if (await checkDuplicateLead(phone, project)) {
+    if (await isLeadDuplicate(phone, project)) {
       return new Response(
         JSON.stringify({ success: true, timestamp, message: "Lead processed & dispatched successfully." }),
         { status: 200, headers: responseHeaders }
@@ -128,6 +143,8 @@ export async function onRequestPost(context) {
         { status: 502, headers: responseHeaders }
       );
     }
+
+    await markLeadSubmitted(phone, project);
 
     return new Response(
       JSON.stringify({

@@ -137,20 +137,36 @@ export async function checkIpBurstLimit(request, maxPerMinute = 12) {
   return false;
 }
 
-export async function checkDuplicateLead(phone, project) {
+export async function isLeadDuplicate(phone, project) {
   try {
     if (typeof caches === "undefined" || !caches.default) return false;
     const digits = String(phone || "").replace(/\D/g, "");
     const projSlug = String(project || "default").toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 60);
     const key = new Request(`https://internal-dedup.local/lead/${digits}/${projSlug}`);
-    const existing = await caches.default.match(key);
-    if (existing) return true;
+    return Boolean(await caches.default.match(key));
+  } catch {
+    return false;
+  }
+}
+
+export async function markLeadSubmitted(phone, project) {
+  try {
+    if (typeof caches === "undefined" || !caches.default) return;
+    const digits = String(phone || "").replace(/\D/g, "");
+    const projSlug = String(project || "default").toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 60);
+    const key = new Request(`https://internal-dedup.local/lead/${digits}/${projSlug}`);
     await caches.default.put(
       key,
       new Response("1", { headers: { "Cache-Control": "public, max-age=15" } })
     );
   } catch {
-    return false;
+    // Ignore cache write errors
   }
+}
+
+export async function checkDuplicateLead(phone, project) {
+  const dup = await isLeadDuplicate(phone, project);
+  if (dup) return true;
+  await markLeadSubmitted(phone, project);
   return false;
 }

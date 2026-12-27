@@ -64,9 +64,11 @@ def check_apis():
         text = (ROOT / "functions" / "api" / api_name).read_text(encoding="utf-8")
         if '"Access-Control-Allow-Origin": "*"' in text or "'Access-Control-Allow-Origin': '*'" in text:
             raise AssertionError(f"Wildcard CORS found in lead endpoint {api_name}")
-        for fn in ["isTrustedOrigin", "validateLeadPayload", "checkIpBurstLimit", "checkDuplicateLead"]:
+        for fn in ["isTrustedOrigin", "validateLeadPayload", "checkIpBurstLimit", "isLeadDuplicate", "markLeadSubmitted", "Invalid JSON payload."]:
             if fn not in text:
                 raise AssertionError(f"Missing {fn} in {api_name}")
+        if "status: 502" not in text:
+            raise AssertionError(f"Missing 502 upstream failure handling in {api_name}")
 
     for pub_api in ["ai-answers.js", "inventory.js", "township-knowledge.js"]:
         text = (ROOT / "functions" / "api" / pub_api).read_text(encoding="utf-8")
@@ -78,6 +80,38 @@ def check_wrangler():
     wrangler = (ROOT / "wrangler.toml").read_text(encoding="utf-8")
     if "[observability.logs]" not in wrangler or "[observability.traces]" not in wrangler:
         raise AssertionError("Missing observability logs/traces in wrangler.toml")
+
+
+def check_gemini_and_indexing():
+    ai_api = (ROOT / "functions" / "api" / "ai-answers.js").read_text(encoding="utf-8")
+    for token in [
+        "sanitizeUserQuery",
+        "sanitizeModelOutput",
+        "GEMINI_SAFETY_SETTINGS",
+        "thinkingBudget: 0",
+        "checkIpBurstLimit(request, 12)",
+        "X-AI-Mode",
+        "X-AI-Cache",
+        "internal-ai-cache.local",
+        "noindex, nofollow",
+    ]:
+        if token not in ai_api:
+            raise AssertionError(f"Missing Gemini hardening token in ai-answers.js: {token}")
+    if "key=" in ai_api:
+        raise AssertionError("Gemini API key must be passed via x-goog-api-key header, never query string")
+
+    indexer = (ROOT / "scripts" / "enterprise_google_indexing.js").read_text(encoding="utf-8")
+    for token in [
+        "res.resume()",
+        "req.setTimeout(",
+        "succeededIndices",
+        "ledger.projectUsage",
+    ]:
+        if token not in indexer:
+            raise AssertionError(f"Missing indexing hardening token in enterprise_google_indexing.js: {token}")
+    res = subprocess.run(["node", "--check", str(ROOT / "scripts" / "enterprise_google_indexing.js")], capture_output=True, text=True)
+    if res.returncode != 0:
+        raise AssertionError(f"JS syntax error in enterprise_google_indexing.js: {res.stderr}")
 
 
 def check_anti_spam_compliance():
@@ -108,6 +142,33 @@ def check_anti_spam_compliance():
     return checked
 
 
+def check_amp_web_stories():
+    mw = (ROOT / "functions" / "_middleware.js").read_text(encoding="utf-8")
+    worker = (ROOT / "worker" / "index.ts").read_text(encoding="utf-8")
+    if "isAmpStory" not in mw or "isHTML && !isAmpStory" not in mw:
+        raise AssertionError("functions/_middleware.js must bypass HTMLRewriter for AMP Web Stories")
+    if "isAmpStory" not in worker or "isHTML && !isAmpStory" not in worker:
+        raise AssertionError("worker/index.ts must bypass HTMLRewriter for AMP Web Stories")
+
+    story_files = sorted((ROOT / "web-stories").glob("*/index.html"))
+    for p in story_files:
+        txt = p.read_text(encoding="utf-8", errors="ignore")
+        body_m = re.search(r"<body[^>]*>(.*?)</body>", txt, re.S | re.I)
+        if not body_m:
+            raise AssertionError(f"Missing <body> in AMP story {p}")
+        body = body_m.group(1)
+        story_m = re.search(r"<amp-story\b.*?</amp-story>", body, re.S | re.I)
+        if not story_m:
+            raise AssertionError(f"Missing <amp-story> in AMP story {p}")
+        if body[:story_m.start()].strip() or body[story_m.end():].strip():
+            raise AssertionError(f"<amp-story> has forbidden sibling tags inside <body> in {p}")
+        if re.search(r"\son[a-z]+\s*=", txt, re.I):
+            raise AssertionError(f"Forbidden on* event attribute in AMP story {p}")
+        for m in re.finditer(r"<amp-analytics[^>]*>\s*<script[^>]*type=[\"']application/json[\"'][^>]*>(.*?)</script>\s*</amp-analytics>", txt, re.S | re.I):
+            json.loads(m.group(1))
+    return len(story_files)
+
+
 def check_robots_and_sitemaps():
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     for required in ["Disallow: /scripts/", "Disallow: /.git/", "Disallow: /api/lead-capture", "Allow: /api/ai-answers", "Sitemap: https://www.paranjapetownship.com/sitemap.xml"]:
@@ -125,9 +186,11 @@ def main():
     check_middleware_and_headers()
     check_apis()
     check_wrangler()
+    check_gemini_and_indexing()
+    amp_count = check_amp_web_stories()
     check_robots_and_sitemaps()
     html_count = check_anti_spam_compliance()
-    print(f"SECURITY & ANTI-SPAM AUDIT PASSED ({js_count} edge JS files, {html_count} HTML files, CSP, firewall, APIs, robots, sitemaps, Wrangler observability)")
+    print(f"SECURITY, GEMINI, INDEXING & AMP AUDIT PASSED ({js_count} edge JS files, {amp_count} AMP stories, {html_count} HTML files, CSP, firewall, Gemini API, Indexing, robots, sitemaps, Wrangler observability)")
 
 
 if __name__ == "__main__":
