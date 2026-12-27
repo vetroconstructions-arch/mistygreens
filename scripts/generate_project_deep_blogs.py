@@ -235,6 +235,128 @@ NEW_BLOGS = [
         "faqs": [
             ("Where is The Highlands located inside Forest Trails?", "The Highlands is a 7.72-acre elevated residential enclave inside Paranjape Forest Trails, Bhugaon, Pune West.")
         ]
+    },
+    {
+        "slug": "blue-ridge-orion-towers-15-16-17-review-2026",
+        "title": "Blue Ridge Orion Towers 15, 16 & 17 Review 2026 | Ready 2 & 3 BHK Hinjewadi",
+        "meta_desc": "2026 buyer & investor review of Orion (Towers 15, 16 & 17) at Paranjape Blue Ridge, Hinjewadi Phase 1. Ready 2 & 3 BHK (741–1,331 sq.ft) from ₹90 L*, MahaRERA P52100021945.",
+        "keywords": "Blue Ridge Orion Towers, Orion Towers 15 16 17 Hinjewadi, 2 BHK 3 BHK Blue Ridge ready, P52100021945",
+        "h1": "Orion (Towers 15, 16 &amp; 17) at Blue Ridge Hinjewadi — Ready 2 &amp; 3 BHK Review (2026)",
+        "hero_img": "/images/blue-ridge-life-1.webp",
+        "hero_alt": "Orion Towers 15 16 and 17 Residential Enclave at Paranjape Blue Ridge Hinjewadi Phase 1 Pune",
+        "money_link": "/paranjape-blue-ridge-hinjewadi/orion-towers/",
+        "money_anchor": "Blue Ridge Orion Towers 15–17 Page",
+        "rera": "P52100021945",
+        "body": """
+<p class="lead"><strong>Orion (Towers 15, 16 &amp; 17)</strong> inside Paranjape Blue Ridge Township, Hinjewadi Phase 1 (MahaRERA: <strong>P52100021945</strong>) is a high-demand ready-possession cluster offering spacious 2 &amp; 3 BHK residences (741–1,331 sq.ft carpet, ₹90 L* – ₹1.85 Cr*) with immediate rental income potential and <strong>0% GST</strong> on ready OC inventory.</p>
+<h2>1. Ready Possession Economics vs. Under-Construction Towers</h2>
+<ul>
+  <li><strong>Immediate Cash Flow:</strong> Families and IT professionals move in on day one or lease immediately to Rajiv Gandhi Infotech Park tenants at 3.8%–4.5% gross annual yields (indicative).</li>
+  <li><strong>Zero Construction Risk:</strong> Finished podiums, operational clubhouses, and direct proximity to Blue Ridge Public School (ICSE) and Pinewoods 9-hole golf course.</li>
+</ul>
+""",
+        "faqs": [
+            ("What is the MahaRERA number and configuration of Orion Towers at Blue Ridge?", "Orion Towers 15, 16 & 17 are registered under MahaRERA P52100021945, offering 2 & 3 BHK residences from 741 to 1,331 sq.ft starting around ₹90 Lakhs*."),
+            ("Do ready Orion Towers flats attract GST?", "Completed units with Occupancy Certificate (OC) do not attract 5% under-construction GST.")
+        ]
+    },
+    {
+        "slug": "blue-ridge-project-c-e-towers-18-19-24-25-review-2026",
+        "title": "Blue Ridge Project C & E (Towers 18, 19, 24, 25) Review 2026 | Hinjewadi",
+        "meta_desc": "2026 review of Blue Ridge Project C (T18–T19, P52100000054) and Project E (T24–T25, P52100016328) in Hinjewadi Phase 1. Golf & riverfront 2, 3 & 4 BHK homes from ₹98 L*.",
+        "keywords": "Blue Ridge Project C T18 T19, Blue Ridge Project E T24 T25, P52100000054, P52100016328, Blue Ridge Hinjewadi",
+        "h1": "Blue Ridge Project C &amp; E (Towers 18, 19, 24 &amp; 25) — Golf &amp; Waterfront Review (2026)",
+        "hero_img": "/images/blue-ridge-life-2.webp",
+        "hero_alt": "Blue Ridge Project C and Project E Towers 18 19 24 and 25 in Hinjewadi Phase 1 Pune",
+        "money_link": "/paranjape-blue-ridge-hinjewadi/towers-18-19-24-25/",
+        "money_anchor": "Blue Ridge Towers 18, 19, 24 & 25 Cluster",
+        "rera": "P52100000054 / P52100016328",
+        "body": """
+<p class="lead"><strong>Project C (Towers T18 &amp; T19, MahaRERA: P52100000054)</strong> and <strong>Project E (Towers T24 &amp; T25, MahaRERA: P52100016328)</strong> occupy central golf-and-riverfront vistas inside Paranjape Blue Ridge Township, Hinjewadi Phase 1, delivering 2, 3 &amp; 4 BHK apartments from ₹98 L* to ₹2.40 Cr*.</p>
+<h2>1. Central Township Positioning &amp; Podium Living</h2>
+<p>Positioned midway between the Pinewoods 9-hole golf greens and the Mula Riverfront promenade, Towers 18, 19, 24, and 25 feature multi-level podium parking, landscaped vehicle-free podium gardens, and rapid access to the IT SEZ gates.</p>
+""",
+        "faqs": [
+            ("What are the MahaRERA IDs for Towers 18, 19, 24, and 25 at Blue Ridge?", "Towers T18 and T19 belong to Project C (P52100000054), and Towers T24 and T25 belong to Project E (P52100016328).")
+        ]
+    },
+    {
+        "slug": "blue-ridge-golf-course-boat-club-icse-school-guide-2026",
+        "title": "Blue Ridge 9-Hole Golf Course, Boat Club & ICSE School Guide 2026 | Hinjewadi",
+        "meta_desc": "Inside Paranjape Blue Ridge's operational lifestyle ecosystem in Hinjewadi Phase 1: Pinewoods 9-Hole Golf Course, Mula River Boat Club, and Blue Ridge Public School (ICSE).",
+        "keywords": "Blue Ridge Golf Course Hinjewadi, Blue Ridge Public School ICSE, Blue Ridge Boat Club, Hinjewadi Phase 1 amenities",
+        "h1": "Paranjape Blue Ridge Lifestyle Research: 9-Hole Golf Course, Boat Club &amp; ICSE School (2026)",
+        "hero_img": "/images/blue-ridge-golf-pathway.webp",
+        "hero_alt": "Pinewoods 9-Hole Golf Course Pathway inside Paranjape Blue Ridge Township Hinjewadi",
+        "money_link": "/paranjape-blue-ridge-hinjewadi/amenities-golf-club-school/",
+        "money_anchor": "Blue Ridge Amenities, Golf & School Hub",
+        "rera": "P52100055581 / P52100078116",
+        "body": """
+<p class="lead">What separates <strong>Paranjape Blue Ridge</strong> from standalone Hinjewadi high-rises is its operational 138-acre social infrastructure: the <strong>Pinewoods 9-Hole Golf Course</strong>, <strong>Mula River Marina &amp; Boat Club</strong>, <strong>Butterfly Garden</strong>, and <strong>Blue Ridge Public School (ICSE)</strong>.</p>
+<h2>1. Why On-Campus ICSE Schooling &amp; Golf Greens Protect Property Value</h2>
+<p>Families working in Rajiv Gandhi Infotech Park avoid 60–90 minute highway school bus commutes because Blue Ridge Public School (ICSE) sits inside the township gates. Combined with 10+ acres of open greens and floodlit sports courts, resident retention and resale demand consistently outpace standalone Phase 2/3 towers.</p>
+""",
+        "faqs": [
+            ("Is Blue Ridge Public School operational inside the township?", "Yes, Blue Ridge Public School (ICSE board) operates directly inside the 138-acre Paranjape Blue Ridge Township in Hinjewadi Phase 1.")
+        ]
+    },
+    {
+        "slug": "paranjape-forest-trails-vs-blue-ridge-2026-research-artifact",
+        "title": "Forest Trails Bhugaon vs Blue Ridge Hinjewadi 2026 Research Artifact | Full Data",
+        "meta_desc": "2026 West Pune Township Research Artifact comparing Paranjape Forest Trails (190 Acres, Bhugaon) vs Blue Ridge (138 Acres, Hinjewadi Phase 1): prices, ROI, AQI, RERA & commute.",
+        "keywords": "Paranjape Forest Trails vs Blue Ridge, Bhugaon vs Hinjewadi 2026, West Pune township comparison, NA plots vs IT SEZ flats",
+        "h1": "2026 West Pune Township Research Artifact: Forest Trails (Bhugaon) vs. Blue Ridge (Hinjewadi)",
+        "hero_img": "/images/drone-aerial.webp",
+        "hero_alt": "Aerial View of Paranjape Forest Trails 190-Acre Township in Bhugaon Pune West",
+        "money_link": "/paranjape-blue-ridge-hinjewadi/",
+        "money_anchor": "Compare Forest Trails & Blue Ridge",
+        "rera": "P52100053834 / P52100078116",
+        "body": """
+<p class="lead">This 2026 West Pune Real Estate Research Artifact compares Paranjape Schemes' two flagship integrated townships side-by-side across pricing, asset appreciation, rental yield, AQI microclimate, schooling, and infrastructure catalysts.</p>
+<h2>1. Master Side-by-Side Comparison Matrix (2026)</h2>
+<div style="overflow-x:auto;margin:1.25rem 0;">
+<table>
+  <thead><tr><th>Benchmark Metric</th><th>Paranjape Forest Trails (Bhugaon)</th><th>Paranjape Blue Ridge (Hinjewadi Phase 1)</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Township Scale</strong></td><td>190 Acres (Sahyadri foothills, 30,000+ trees)</td><td>138 Acres (Mula Riverfront + IT SEZ)</td></tr>
+    <tr><td><strong>Core Typologies</strong></td><td>Freehold NA Plots, 4–5 BHK Villas, 1–3 BHK Flats, Senior Living</td><td>1 BHK Lofts, 2–5 BHK High-Rise Towers (up to 41 storeys)</td></tr>
+    <tr><td><strong>2026 Indicative Starting Price*</strong></td><td>₹48.50 L* (Everglades) – ₹3.89 Cr*+ (Rivolo Villas)</td><td>₹89 L* (The Lofts) – ₹3.95 Cr*+ (The Altius)</td></tr>
+    <tr><td><strong>Signature Lifestyle</strong></td><td>The Cliff Club (40,000+ sq.ft), Equestrian Academy, SSRVM ICSE</td><td>Pinewoods 9-Hole Golf Course, Boat Club, Blue Ridge Public School (ICSE)</td></tr>
+    <tr><td><strong>Primary Growth Catalyst</strong></td><td>Chandani Chowk Multi-Level Flyover + PMRDA 128m Ring Road</td><td>Rajiv Gandhi Infotech Park SEZ + Pune Metro Line 3</td></tr>
+    <tr><td><strong>Best-Fit Buyer Profile</strong></td><td>Land/villa buyers, nature-first families, retirees, long-term land wealth</td><td>IT executives, walk-to-work families, high-yield rental investors (3.8%–4.8%*)</td></tr>
+  </tbody>
+</table>
+</div>
+""",
+        "faqs": [
+            ("Which Paranjape township is better for rental yield vs. land appreciation in 2026?", "Blue Ridge (Hinjewadi Phase 1) leads in immediate IT rental yield (3.8%–4.8%*) due to its on-site SEZ, while Forest Trails (Bhugaon) leads in low-density land appreciation via Misty Greens freehold NA bungalow plots and luxury villas.")
+        ]
+    },
+    {
+        "slug": "pune-west-real-estate-master-faq-2026",
+        "title": "Pune West Real Estate Master FAQ 2026 | Bhugaon, Hinjewadi, RERA & 7/12 Guide",
+        "meta_desc": "Master 2026 FAQ & Legal Reference Artifact for Bhugaon, Paud Road, Bavdhan, Kothrud, Sus & Hinjewadi Phase 1–3: MahaRERA, 7/12 extracts, NA orders, NRI FEMA & stamp duty.",
+        "keywords": "Pune West real estate FAQ 2026, Bhugaon 7/12 NA plot guide, Hinjewadi MahaRERA check, NRI property India FEMA 2026",
+        "h1": "Pune West Real Estate Master FAQ &amp; Legal Reference Artifact (2026)",
+        "hero_img": "/images/hero-township.webp",
+        "hero_alt": "Paranjape Schemes West Pune Integrated Townships Bhugaon and Hinjewadi Overview",
+        "money_link": "/",
+        "money_anchor": "Paranjape Forest Trails & Blue Ridge Hub",
+        "rera": "A031262401295",
+        "body": """
+<p class="lead">A unified 2026 buyer reference covering legal title due diligence, 7/12 extracts, PMRDA NA sanctions, MahaRERA escrow protections, NRI FEMA repatriation, and home loan / tax rules across Bhugaon, Paud Road, Bavdhan, Kothrud, Sus, Pashan, Warje, and Hinjewadi Phase 1–3.</p>
+<h2>1. Core Legal, Financial &amp; Corridor Benchmarks</h2>
+<ul>
+  <li><strong>7/12 Extract &amp; Collector NA Order (Misty Greens):</strong> Freehold NA bungalow plot buyers receive an independent 7/12 (Saat Baara Utara) revenue extract backed by Collector &amp; PMRDA layout sanctions.</li>
+  <li><strong>MahaRERA Verification:</strong> Always cross-check project registration IDs (such as P52100053834 for Misty Greens or P52100078116 for The Altius) directly on <code>maharera.maharashtra.gov.in</code>.</li>
+  <li><strong>NRI &amp; OCI Eligibility:</strong> NRIs and OCIs can freely purchase residential apartments, villas, and sanctioned NA residential plots in India via NRE/NRO/FCNR banking channels under FEMA guidelines.</li>
+</ul>
+""",
+        "faqs": [
+            ("How do I verify a Paranjape Forest Trails or Blue Ridge MahaRERA registration?", "Visit maharera.maharashtra.gov.in and enter the cluster's exact registration number (e.g., P52100053834 for Misty Greens, P52100078116 for The Altius, P52100029952 for The Promenade, P52100055581 for The Ridges 41)."),
+            ("What is the 2026 Maharashtra stamp duty for Bhugaon and Hinjewadi Phase 1?", "Standard stamp duty is 6% for male buyers and 5% for sole female buyers (1% women's concession), plus ₹30,000 capped registration."),
+            ("Can NRIs buy NA plots or luxury apartments in Forest Trails and Blue Ridge?", "Yes. Under FEMA rules, NRIs and OCIs can purchase residential apartments, villas, and sanctioned NA residential plots through NRE/NRO/FCNR accounts.")
+        ]
     }
 ]
 
@@ -345,11 +467,18 @@ def render_new_blog(b):
   </div>
 </header>
 <main id="main-content">
-  <p style="font-size:0.86rem;color:#666;"><a href="/">Home</a> &rsaquo; <a href="/paranjape-forest-trails-township-bhugaon-blogs/">Research &amp; Blogs</a> &rsaquo; {b['h1']}</p>
-  <h1>{b['h1']}</h1>
-  <p style="font-size:0.88rem;color:#555;">Published: December 27, 2026 &bull; By Paranjape Forest Trails Advisory Desk &bull; MahaRERA: <strong>{b['rera']}</strong> &bull; Primary Hub: <a href="{b['money_link']}" style="font-weight:700;">{b['money_anchor']}</a></p>
-  <img src="{b['hero_img']}" alt="{b['hero_alt']}" width="1200" height="630" style="width:100%;max-height:380px;object-fit:cover;border-radius:12px;margin:1rem 0 1.5rem;">
+  <article itemscope itemtype="https://schema.org/BlogPosting">
+    <p style="font-size:0.86rem;color:#666;"><a href="/">Home</a> &rsaquo; <a href="/paranjape-forest-trails-township-bhugaon-blogs/">Research &amp; Blogs</a> &rsaquo; {b['h1']}</p>
+    <h1 itemprop="headline">{b['h1']}</h1>
+    <p style="font-size:0.88rem;color:#555;">Published: <time datetime="2026-12-27" itemprop="datePublished">December 27, 2026</time> &bull; By Paranjape Forest Trails Advisory Desk &bull; MahaRERA: <strong>{b['rera']}</strong> &bull; Primary Hub: <a href="{b['money_link']}" style="font-weight:700;">{b['money_anchor']}</a></p>
+    <figure style="margin:1rem 0 1.5rem;">
+      <img src="{b['hero_img']}" alt="{b['hero_alt']}" width="1200" height="630" itemprop="image" style="width:100%;max-height:380px;object-fit:cover;border-radius:12px;display:block;">
+      <figcaption style="font-size:0.82rem;color:#666;margin-top:0.4rem;">{b['hero_alt']}</figcaption>
+    </figure>
+    <div itemprop="articleBody">
 {b['body']}
+    </div>
+  </article>
   <h2>2026 Real Estate Economics, Stamp Duty &amp; MahaRERA Legal Verification</h2>
   <p>Before finalizing a residential or investment booking in West Pune (Bhugaon or Hinjewadi Phase 1), prudent buyers verify three core financial and statutory pillars:</p>
   <ul>
