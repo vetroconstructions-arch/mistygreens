@@ -1130,27 +1130,13 @@ class PrivacyFooterEmailSanitizer {
 }
 
 class PropSmartTextSanitizer {
-  constructor() {
-    this.buffer = "";
-  }
   text(text) {
-    this.buffer += text.text;
-    if (text.lastInTextNode) {
-      let cleaned = this.buffer;
-      if (/propsmart/i.test(cleaned)) {
-        cleaned = cleaned
-          .replace(/propsmartrealty@gmail\.com/gi, "Sales Advisory Desk")
-          .replace(/PropSmart\s+Realty/gi, "Authorized Channel Partner")
-          .replace(/\bPropSmart\b/gi, "Authorized Channel Partner");
-      }
-      if (cleaned !== this.buffer) {
-        text.replace(cleaned);
-      } else if (this.buffer !== text.text) {
-        text.replace(this.buffer);
-      }
-      this.buffer = "";
-    } else {
-      text.remove();
+    if (text.text && /propsmart/i.test(text.text)) {
+      const cleaned = text.text
+        .replace(/propsmartrealty@gmail\.com/gi, "Sales Advisory Desk")
+        .replace(/PropSmart\s+Realty/gi, "Authorized Channel Partner")
+        .replace(/\bPropSmart\b/gi, "Authorized Channel Partner");
+      text.replace(cleaned, { html: true });
     }
   }
 }
@@ -1273,7 +1259,7 @@ export async function onRequest(context) {
     // │ 1d. Cloudflare Edge Cache Lookup (GET requests)         │
     // └─────────────────────────────────────────────────────────┘
     const isGet = request.method === "GET";
-    const CACHE_VERSION = "2026.12.27.v10";
+    const CACHE_VERSION = "2026.12.27.v11";
     const cacheUrl = new URL(url.toString());
     cacheUrl.searchParams.set("_cv", CACHE_VERSION);
     const cacheKey = new Request(cacheUrl.toString(), request);
