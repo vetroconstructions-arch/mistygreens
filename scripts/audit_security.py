@@ -82,6 +82,8 @@ def check_wrangler():
 
 def check_anti_spam_compliance():
     kw_meta_re = re.compile(r'<meta[^>]+name=["\']keywords["\'][^>]+content=["\']([^"\']*)["\']', re.I)
+    script_re = re.compile(r"<script\b[^>]*>.*?</script>", re.I | re.S)
+    tag_re = re.compile(r"<[^>]+>")
     checked = 0
     for html_path in ROOT.rglob("*.html"):
         if ".git" in html_path.parts or "node_modules" in html_path.parts:
@@ -92,6 +94,9 @@ def check_anti_spam_compliance():
             kw_val = m.group(1)
             if len(kw_val) > 500:
                 raise AssertionError(f"Bloated meta keywords ({len(kw_val)} chars) in {html_path.relative_to(ROOT)}")
+        visible = tag_re.sub(" ", script_re.sub(" ", txt))
+        if "7744009295" in visible:
+            raise AssertionError(f"Exposed visible phone number in {html_path.relative_to(ROOT)}")
     return checked
 
 

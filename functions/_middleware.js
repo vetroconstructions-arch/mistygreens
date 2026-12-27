@@ -343,7 +343,7 @@ const KEYWORD_ROUTES = {
   // ─── Paranjape Brand Vanity Slugs ────────────────────────────────────────────
   "/paranjape-schemes": `Paranjape Schemes, Paranjape Schemes Construction Ltd, Paranjape builder Pune, Paranjape real estate, Paranjape projects Pune 2026, ${BRAND_KW}`,
   "/paranjape-schemes-review": `Paranjape Schemes review, Paranjape Schemes customer review 2026, Paranjape builder review, is Paranjape Schemes good, Paranjape Schemes rating, ${BRAND_KW}`,
-  "/paranjape-schemes-contact": `Paranjape Schemes contact number, Paranjape Schemes phone number Pune, Paranjape builder contact, Forest Trails contact, +91 7744009295, ${BRAND_KW}`,
+  "/paranjape-schemes-contact": `Paranjape Schemes contact, Paranjape Schemes phone Pune, Paranjape builder contact, Forest Trails contact, ${BRAND_KW}`,
   "/paranjape-forest-trails-review": `Paranjape Forest Trails review, Forest Trails Bhugaon review, Forest Trails rating 2026, Forest Trails buyer review, is Forest Trails good investment, ${BRAND_KW}`,
   "/paranjape-nri-investment": `Paranjape Schemes NRI investment, Paranjape NRI property Pune, NRI buy Forest Trails, Paranjape Schemes FEMA, NRI real estate Paranjape Pune, ${BRAND_KW}`,
 
@@ -1133,7 +1133,7 @@ class ExitIntentConciergeInjector {
 class PrivacyFooterEmailSanitizer {
   element(element) {
     element.replace(
-      '<a href="https://wa.me/917744009295" target="_blank" rel="noopener" style="color: #25D366; text-decoration: underline;">+91 7744009295 ↗</a>',
+      '<a href="https://wa.me/917744009295" target="_blank" rel="noopener" aria-label="WhatsApp Sales Desk" style="color: #25D366; text-decoration: none; font-weight: 700;">💬 WhatsApp Sales Desk ↗</a>',
       { html: true }
     );
   }
@@ -1360,7 +1360,7 @@ export async function onRequest(context) {
     // └─────────────────────────────────────────────────────────┘
     const isApi = url.pathname.startsWith("/api/");
     const isGet = request.method === "GET";
-    const CACHE_VERSION = "2026.12.27.v18";
+    const CACHE_VERSION = "2026.12.27.v19";
     const cacheUrl = new URL(url.toString());
     cacheUrl.searchParams.set("_cv", CACHE_VERSION);
     const cacheKey = new Request(cacheUrl.toString(), request);
