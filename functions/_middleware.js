@@ -1201,14 +1201,80 @@ function applyCacheHeaders(headers, url) {
 
 // ─── Security Headers ────────────────────────────────────────────────────────
 
-function applySecurityHeaders(headers) {
+const HARDENED_CSP = [
+  "default-src 'self' data: blob:",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://static.cloudflareinsights.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cdn.ampproject.org",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com",
+  "font-src 'self' https://fonts.gstatic.com data:",
+  "img-src 'self' data: https: blob:",
+  "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://stats.g.doubleclick.net https://cloudflareinsights.com https://static.cloudflareinsights.com https://formsubmit.co https://*.formsubmit.co https://api.indexnow.org https://pubsubhubbub.appspot.com",
+  "frame-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com https://www.youtube-nocookie.com https://td.doubleclick.net",
+  "frame-ancestors 'self'",
+  "form-action 'self' https://formsubmit.co",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "upgrade-insecure-requests",
+  "report-to default"
+].join("; ") + ";";
+
+const BLOCKED_PATH_PREFIXES = [
+  "/.git",
+  "/.env",
+  "/.vscode",
+  "/.idea",
+  "/scripts/",
+  "/scratch/",
+  "/keys/",
+  "/service-account",
+  "/wp-admin",
+  "/wp-content",
+  "/wp-includes",
+  "/actuator"
+];
+
+const BLOCKED_EXACT_PATHS = new Set([
+  "/package.json",
+  "/package-lock.json",
+  "/pnpm-lock.yaml",
+  "/yarn.lock",
+  "/wrangler.toml",
+  "/wrangler.json",
+  "/wrangler.jsonc",
+  "/tsconfig.json",
+  "/.ds_store",
+  "/.gitignore",
+  "/.htaccess",
+  "/wp-login.php",
+  "/xmlrpc.php",
+  "/phpinfo.php",
+  "/server-status"
+]);
+
+const BLOCKED_EXT_RE = /\.(py|sh|bash|zsh|sql|bak|old|orig|swp|log|env|toml|ini|conf|key|pem|crt|p12)$/i;
+
+function isBlockedSensitivePath(pathname) {
+  const lower = pathname.toLowerCase();
+  if (BLOCKED_EXACT_PATHS.has(lower)) return true;
+  if (BLOCKED_PATH_PREFIXES.some((prefix) => lower.startsWith(prefix))) return true;
+  if (BLOCKED_EXT_RE.test(lower)) return true;
+  return false;
+}
+
+function applySecurityHeaders(headers, isHtml = true) {
   headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("X-Frame-Options", "SAMEORIGIN");
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   headers.set("X-DNS-Prefetch-Control", "on");
-  headers.set("Permissions-Policy", "geolocation=(), microphone=(), camera=(), payment=(), usb=(), magnetometer=(), gyroscope=()");
+  headers.set("X-Permitted-Cross-Domain-Policies", "none");
+  headers.set("Origin-Agent-Cluster", "?1");
+  headers.set("Permissions-Policy", "geolocation=(), microphone=(), camera=(), payment=(), usb=(), bluetooth=(), magnetometer=(), gyroscope=(), hid=(), serial=(), browsing-topics=(), interest-cohort=()");
   headers.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
+  headers.set("Cross-Origin-Resource-Policy", "cross-origin");
+  headers.set("Content-Security-Policy", HARDENED_CSP);
+  if (isHtml) {
+    headers.delete("Access-Control-Allow-Origin");
+  }
 }
 
 // ─── Main Middleware ─────────────────────────────────────────────────────────
@@ -1263,10 +1329,24 @@ export async function onRequest(context) {
     }
 
     // ┌─────────────────────────────────────────────────────────┐
-    // │ 1d. Cloudflare Edge Cache Lookup (GET requests)         │
+    // │ 1c-sec. Edge Firewall: Block Internal/Sensitive Paths   │
     // └─────────────────────────────────────────────────────────┘
+    if (isBlockedSensitivePath(url.pathname)) {
+      const blockedHeaders = new Headers({
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store, no-cache, private",
+        "X-Robots-Tag": "noindex, nofollow, noarchive"
+      });
+      applySecurityHeaders(blockedHeaders, false);
+      return new Response("Not Found", { status: 404, headers: blockedHeaders });
+    }
+
+    // ┌─────────────────────────────────────────────────────────┐
+    // │ 1d. Cloudflare Edge Cache Lookup (GET non-API requests) │
+    // └─────────────────────────────────────────────────────────┘
+    const isApi = url.pathname.startsWith("/api/");
     const isGet = request.method === "GET";
-    const CACHE_VERSION = "2026.12.27.v13";
+    const CACHE_VERSION = "2026.12.27.v14";
     const cacheUrl = new URL(url.toString());
     cacheUrl.searchParams.set("_cv", CACHE_VERSION);
     const cacheKey = new Request(cacheUrl.toString(), request);
@@ -1277,7 +1357,7 @@ export async function onRequest(context) {
       }
     } catch (_) {}
 
-    if (edgeCache && isGet && !url.searchParams.has("preview") && !url.pathname.startsWith("/thank-you") && !url.pathname.startsWith("/404")) {
+    if (edgeCache && isGet && !isApi && !url.searchParams.has("preview") && !url.pathname.startsWith("/thank-you") && !url.pathname.startsWith("/404")) {
       try {
         const cached = await edgeCache.match(cacheKey);
         if (cached) {
@@ -1364,27 +1444,29 @@ export async function onRequest(context) {
     const headers = new Headers(transformedResponse.headers);
 
     // Security headers
-    applySecurityHeaders(headers);
+    applySecurityHeaders(headers, isHTML);
 
-    // Cache strategy
-    applyCacheHeaders(headers, url);
+    // Cache strategy & Link hints (skip overwriting API endpoints)
+    if (!isApi) {
+      applyCacheHeaders(headers, url);
 
-    // Early Hints & preconnect & Sitemap & LLMs discovery
-    const linkHeaders = [
-      ...EARLY_HINTS_LINKS,
-      `<${CANONICAL_ORIGIN}/sitemap.xml>; rel="sitemap"`,
-      `<${CANONICAL_ORIGIN}/rss.xml>; rel="alternate"; type="application/rss+xml"`,
-      `<${CANONICAL_ORIGIN}/feed.json>; rel="alternate"; type="application/feed+json"`,
-      `<${CANONICAL_ORIGIN}/llms.txt>; rel="alternate"; type="text/markdown"`,
-      `<${CANONICAL_ORIGIN}/llms-full.txt>; rel="alternate"; type="text/markdown"`,
-      `<${CANONICAL_ORIGIN}/ai-facts.json>; rel="alternate"; type="application/json"`,
-      `<${CANONICAL_ORIGIN}/openapi.json>; rel="service-desc"`,
-      `<${CANONICAL_ORIGIN}/.well-known/agent.json>; rel="alternate"; type="application/json"`,
-      `<${CANONICAL_ORIGIN}/.well-known/ai-agent.json>; rel="alternate"; type="application/json"`,
-      `<${CANONICAL_ORIGIN}/.well-known/ai-plugin.json>; rel="alternate"; type="application/json"`,
-      `<${CANONICAL_ORIGIN}/api/ai-answers>; rel="service"; type="application/json"`
-    ];
-    headers.set("Link", linkHeaders.join(", "));
+      // Early Hints & preconnect & Sitemap & LLMs discovery
+      const linkHeaders = [
+        ...EARLY_HINTS_LINKS,
+        `<${CANONICAL_ORIGIN}/sitemap.xml>; rel="sitemap"`,
+        `<${CANONICAL_ORIGIN}/rss.xml>; rel="alternate"; type="application/rss+xml"`,
+        `<${CANONICAL_ORIGIN}/feed.json>; rel="alternate"; type="application/feed+json"`,
+        `<${CANONICAL_ORIGIN}/llms.txt>; rel="alternate"; type="text/markdown"`,
+        `<${CANONICAL_ORIGIN}/llms-full.txt>; rel="alternate"; type="text/markdown"`,
+        `<${CANONICAL_ORIGIN}/ai-facts.json>; rel="alternate"; type="application/json"`,
+        `<${CANONICAL_ORIGIN}/openapi.json>; rel="service-desc"`,
+        `<${CANONICAL_ORIGIN}/.well-known/agent.json>; rel="alternate"; type="application/json"`,
+        `<${CANONICAL_ORIGIN}/.well-known/ai-agent.json>; rel="alternate"; type="application/json"`,
+        `<${CANONICAL_ORIGIN}/.well-known/ai-plugin.json>; rel="alternate"; type="application/json"`,
+        `<${CANONICAL_ORIGIN}/api/ai-answers>; rel="service"; type="application/json"`
+      ];
+      headers.set("Link", linkHeaders.join(", "));
+    }
 
     // Google Chrome Client Hints
     headers.set("Accept-CH", "Sec-CH-UA-Model, Sec-CH-UA-Platform-Version, Sec-CH-Width, Sec-CH-Viewport-Width");
@@ -1459,7 +1541,7 @@ export async function onRequest(context) {
       headers,
     });
 
-    if (edgeCache && isGet && transformedResponse.status === 200 && !url.pathname.startsWith("/thank-you") && !url.pathname.startsWith("/404")) {
+    if (edgeCache && isGet && !isApi && transformedResponse.status === 200 && !url.pathname.startsWith("/thank-you") && !url.pathname.startsWith("/404")) {
       try {
         if (context.waitUntil) {
           context.waitUntil(edgeCache.put(cacheKey, finalResponse.clone()));

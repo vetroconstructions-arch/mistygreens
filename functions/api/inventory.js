@@ -2,15 +2,17 @@
 // Route: /api/inventory
 // Purpose: Serves verified inventory data for ChatGPT, Gemini, Claude, and Perplexity AI
 
+import { apiSecurityHeaders, handleHeadFromGet } from "../_lib/security.js";
+
 export async function onRequestOptions() {
   return new Response(null, {
     status: 204,
-    headers: {
+    headers: apiSecurityHeaders({
       "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "GET, OPTIONS",
+      "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type, Accept, User-Agent, Authorization",
       "Access-Control-Max-Age": "86400"
-    }
+    })
   });
 }
 
@@ -172,11 +174,15 @@ export async function onRequestGet(context) {
 
   return new Response(JSON.stringify(inventoryData, null, 2), {
     status: 200,
-    headers: {
+    headers: apiSecurityHeaders({
       "Content-Type": "application/json; charset=utf-8",
       "Access-Control-Allow-Origin": "*",
       "Cache-Control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
       "X-Robots-Tag": "all, index, follow"
-    }
+    })
   });
+}
+
+export async function onRequestHead(context) {
+  return handleHeadFromGet(onRequestGet, context);
 }

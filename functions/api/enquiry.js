@@ -1,35 +1,85 @@
-// Sovereign Cloudflare Edge Function: Serverless Lead Validation & Routing Engine v2.0
+// Sovereign Cloudflare Edge Function: Serverless Lead Validation & Routing Engine v2.1
 // Target Destination: propsmartrealty@gmail.com
 
-export async function onRequestPost(context) {
-  try {
-    const request = context.request;
-    const contentType = request.headers.get("content-type") || "";
+import {
+  apiSecurityHeaders,
+  fetchWithTimeout,
+  isTrustedOrigin,
+  resolveAllowedOrigin,
+  validateLeadPayload,
+} from "../_lib/security.js";
 
+function buildCorsHeaders(request) {
+  const allowedOrigin = resolveAllowedOrigin(request);
+  const headers = {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store, no-cache, must-revalidate",
+    "Vary": "Origin",
+  };
+  if (allowedOrigin) {
+    headers["Access-Control-Allow-Origin"] = allowedOrigin;
+  }
+  return apiSecurityHeaders(headers);
+}
+
+export async function onRequestPost(context) {
+  const request = context.request;
+  const responseHeaders = buildCorsHeaders(request);
+
+  try {
+    if (!isTrustedOrigin(request)) {
+      return new Response(
+        JSON.stringify({ success: false, error: "Origin not permitted." }),
+        { status: 403, headers: responseHeaders }
+      );
+    }
+
+    const contentType = request.headers.get("content-type") || "";
     let body = {};
     if (contentType.includes("application/json")) {
       body = await request.json();
-    } else if (contentType.includes("application/x-www-form-urlencoded") || contentType.includes("multipart/form-data")) {
+    } else if (
+      contentType.includes("application/x-www-form-urlencoded") ||
+      contentType.includes("multipart/form-data")
+    ) {
       const formData = await request.formData();
       for (const [key, value] of formData.entries()) {
-        body[key] = value;
+        if (typeof value === "string") {
+          body[key] = value;
+        }
       }
-    }
-
-    const name = (body.name || "").trim();
-    const phone = (body.phone || "").trim();
-    const email = (body.email || "N/A").trim();
-    const project = (body.project_context || body.project || body.interest || "Paranjape Forest Trails").trim();
-    const source = (body.source || "https://www.paranjapetownship.com/").trim();
-    const timestamp = new Date().toISOString();
-
-    // Edge Validation
-    if (!name || !phone) {
+    } else {
       return new Response(
-        JSON.stringify({ success: false, error: "Name and Mobile Number are required." }),
-        { status: 400, headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" } }
+        JSON.stringify({ success: false, error: "Unsupported content type." }),
+        { status: 415, headers: responseHeaders }
       );
     }
+
+    const validation = validateLeadPayload({
+      name: body.name || body.full_name,
+      phone: body.phone || body.mobile,
+      email: body.email,
+      project: body.project_context || body.project || body.interest,
+      source: body.source || request.headers.get("referer"),
+      honeypot: body._gotcha || body.website || body.company_url,
+    });
+
+    if (validation.isSpam) {
+      return new Response(
+        JSON.stringify({ success: true, message: "Enquiry received." }),
+        { status: 200, headers: responseHeaders }
+      );
+    }
+
+    if (!validation.ok) {
+      return new Response(
+        JSON.stringify({ success: false, error: validation.error }),
+        { status: 400, headers: responseHeaders }
+      );
+    }
+
+    const { name, phone, email, project, source } = validation.data;
+    const timestamp = new Date().toISOString();
 
     // Direct Dispatch to propsmartrealty@gmail.com
     const dispatchFormData = new FormData();
@@ -42,43 +92,49 @@ export async function onRequestPost(context) {
     dispatchFormData.append("_subject", `🌟 New Website Lead: ${project} - ${name} (${phone})`);
     dispatchFormData.append("_captcha", "false");
 
-    await fetch("https://formsubmit.co/propsmartrealty@gmail.com", {
-      method: "POST",
-      body: dispatchFormData
-    });
+    const upstreamRes = await fetchWithTimeout(
+      "https://formsubmit.co/propsmartrealty@gmail.com",
+      { method: "POST", body: dispatchFormData },
+      8000
+    );
 
-    const responsePayload = {
-      success: true,
-      timestamp: timestamp,
-      lead: { name, phone, email, project },
-      message: "Lead processed & dispatched successfully."
-    };
+    if (!upstreamRes.ok) {
+      return new Response(
+        JSON.stringify({ success: false, error: "Unable to process enquiry right now. Please call +91 7744009295." }),
+        { status: 502, headers: responseHeaders }
+      );
+    }
 
-    return new Response(JSON.stringify(responsePayload), {
-      status: 200,
-      headers: {
-        "Content-Type": "application/json",
-        "Access-Control-Allow-Origin": "*",
-        "Cache-Control": "no-store, no-cache, must-revalidate"
-      }
-    });
-
-  } catch (err) {
     return new Response(
-      JSON.stringify({ success: false, error: "Edge Execution Error: " + err.message }),
-      { status: 500, headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" } }
+      JSON.stringify({
+        success: true,
+        timestamp,
+        message: "Lead processed & dispatched successfully.",
+      }),
+      { status: 200, headers: responseHeaders }
+    );
+  } catch (err) {
+    console.error("Enquiry Edge Error:", err?.message || err);
+    return new Response(
+      JSON.stringify({ success: false, error: "Unable to process enquiry. Please try again." }),
+      { status: 500, headers: responseHeaders }
     );
   }
 }
 
-export async function onRequestOptions() {
+export async function onRequestOptions(context) {
+  const allowedOrigin = resolveAllowedOrigin(context.request);
+  const headers = {
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Max-Age": "86400",
+    "Vary": "Origin",
+  };
+  if (allowedOrigin) {
+    headers["Access-Control-Allow-Origin"] = allowedOrigin;
+  }
   return new Response(null, {
     status: 204,
-    headers: {
-      "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type",
-      "Access-Control-Max-Age": "86400"
-    }
+    headers: apiSecurityHeaders(headers),
   });
 }

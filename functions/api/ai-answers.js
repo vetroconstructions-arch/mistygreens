@@ -74,9 +74,11 @@ const KNOWLEDGE_BLOCKS = [
   }
 ];
 
+import { apiSecurityHeaders, handleHeadFromGet } from "../_lib/security.js";
+
 export async function onRequestGet({ request }) {
   const url = new URL(request.url);
-  const q = (url.searchParams.get("q") || "").trim().toLowerCase();
+  const q = (url.searchParams.get("q") || "").trim().slice(0, 200).toLowerCase();
 
   let matched = KNOWLEDGE_BLOCKS;
   if (q) {
@@ -114,12 +116,28 @@ export async function onRequestGet({ request }) {
     ),
     {
       status: 200,
-      headers: {
+      headers: apiSecurityHeaders({
         "Content-Type": "application/json; charset=utf-8",
         "Access-Control-Allow-Origin": "*",
         "Cache-Control": "public, max-age=300, s-maxage=3600",
         "X-Robots-Tag": "index, follow"
-      }
+      })
     }
   );
+}
+
+export async function onRequestHead(context) {
+  return handleHeadFromGet(onRequestGet, context);
+}
+
+export async function onRequestOptions() {
+  return new Response(null, {
+    status: 204,
+    headers: apiSecurityHeaders({
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+      "Access-Control-Max-Age": "86400"
+    })
+  });
 }

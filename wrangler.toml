@@ -4,7 +4,7 @@
 
 name = "paranjape-seo-worker"
 main = "worker/index.ts"
-compatibility_date = "2026-09-01"
+compatibility_date = "2026-12-27"
 compatibility_flags = ["nodejs_compat"]
 
 # Routes & Custom Domains
@@ -13,8 +13,15 @@ compatibility_flags = ["nodejs_compat"]
 #   { pattern = "paranjapetownship.com/*", zone_name = "paranjapetownship.com" }
 # ]
 
-# Observability
+# Observability (Logs & Traces enabled per Cloudflare Workers production standards)
 [observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+
+[observability.traces]
 enabled = true
 
 # Optional R2 Bucket Binding for high-res media CDN
