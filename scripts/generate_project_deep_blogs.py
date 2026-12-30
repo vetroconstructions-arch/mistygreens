@@ -30,7 +30,7 @@ MONEY_PAGE_MATRIX = """
     <a href="/paranjape-blue-ridge-hinjewadi/the-altius/" style="display:block;padding:0.85rem 1rem;background:rgba(255,255,255,0.06);border:1px solid rgba(212,175,55,0.35);border-radius:10px;color:#fbf0ca;text-decoration:none;"><strong>The Altius (Blue Ridge T26)</strong><br><span style="color:#cbd5e1;">3, 4 &amp; 5 BHK Sky Tower &bull; ₹1.61 Cr* &bull; P52100078116</span></a>
     <a href="/paranjape-blue-ridge-hinjewadi/the-promenade/" style="display:block;padding:0.85rem 1rem;background:rgba(255,255,255,0.06);border:1px solid rgba(212,175,55,0.35);border-radius:10px;color:#fbf0ca;text-decoration:none;"><strong>The Promenade (Blue Ridge)</strong><br><span style="color:#cbd5e1;">Mula Riverfront 3 &amp; 4 BHK &bull; ₹1.65 Cr* &bull; P52100029952</span></a>
     <a href="/paranjape-blue-ridge-hinjewadi/the-ridges-41/" style="display:block;padding:0.85rem 1rem;background:rgba(255,255,255,0.06);border:1px solid rgba(212,175,55,0.35);border-radius:10px;color:#fbf0ca;text-decoration:none;"><strong>The Ridges 41 (Hinjewadi)</strong><br><span style="color:#cbd5e1;">41-Storey 2–4 BHK &bull; ₹1.15 Cr* &bull; P52100055581</span></a>
-    <a href="/paranjape-blue-ridge-hinjewadi/the-lofts/" style="display:block;padding:0.85rem 1rem;background:rgba(255,255,255,0.06);border:1px solid rgba(212,175,55,0.35);border-radius:10px;color:#fbf0ca;text-decoration:none;"><strong>The Lofts (Blue Ridge 1 BHK)</strong><br><span style="color:#cbd5e1;">IT SEZ Rental Hub &bull; ₹89 L* &bull; P52100000060</span></a>
+    <a href="/paranjape-blue-ridge-hinjewadi/the-lofts/" style="display:block;padding:0.85rem 1rem;background:rgba(255,255,255,0.06);border:1px solid rgba(212,175,55,0.35);border-radius:10px;color:#fbf0ca;text-decoration:none;"><strong>The Lofts (Blue Ridge 1 BHK)</strong><br><span style="color:#cbd5e1;">IT SEZ Rental Hub &bull; ₹65 Lacs* Onwards &bull; P52100000060</span></a>
   </div>
   <p style="margin:0.85rem 0 0;font-size:0.9rem;">
     <a href="/paranjape-forest-trails-township-bhugaon-price/" style="color:#D4AF37;font-weight:700;text-decoration:underline;">Download 2026 Price List</a> &bull;
@@ -69,7 +69,7 @@ NEW_BLOGS = [
   <table>
     <thead><tr><th>Cluster / Tower</th><th>Configurations</th><th>RERA Carpet</th><th>2026 Price*</th><th>MahaRERA ID</th></tr></thead>
     <tbody>
-      <tr><td><a href="/paranjape-blue-ridge-hinjewadi/the-lofts/">The Lofts</a></td><td>1 BHK &amp; Studio</td><td>390 – 510 sq.ft</td><td>₹89 L* – ₹1.05 Cr*</td><td>P52100000060</td></tr>
+      <tr><td><a href="/paranjape-blue-ridge-hinjewadi/the-lofts/">The Lofts</a></td><td>1 BHK &amp; Studio</td><td>390 – 510 sq.ft</td><td>₹65 Lacs* Onwards</td><td>P52100000060</td></tr>
       <tr><td><a href="/paranjape-blue-ridge-hinjewadi/orion-towers/">Orion (T15–T17)</a></td><td>2 &amp; 3 BHK</td><td>741 – 1,331 sq.ft</td><td>₹90 L* – ₹1.85 Cr*</td><td>P52100021945</td></tr>
       <tr><td><a href="/paranjape-blue-ridge-hinjewadi/the-ridges-41/">The Ridges 41</a></td><td>2, 3 &amp; 4 BHK</td><td>880 – 2,484+ sq.ft</td><td>₹1.15 Cr* – ₹2.85 Cr*+</td><td>P52100055581</td></tr>
       <tr><td><a href="/paranjape-blue-ridge-hinjewadi/the-promenade/">The Promenade</a></td><td>3 &amp; 4 BHK Riverfront</td><td>1,316 – 1,718 sq.ft</td><td>₹1.65 Cr* – ₹2.50 Cr*+</td><td>P52100029952</td></tr>
@@ -175,7 +175,7 @@ NEW_BLOGS = [
     {
         "slug": "blue-ridge-the-lofts-hinjewadi-rental-roi-2026",
         "title": "Blue Ridge The Lofts Hinjewadi 2026 | 1 BHK Rental Yield & Price",
-        "meta_desc": "2026 investment guide for Blue Ridge The Lofts in Hinjewadi Phase 1. 1 BHK & Studio Lofts (390–510 sq.ft, ₹89 L*–₹1.05 Cr*), MahaRERA P52100000060, IT rental yield & resale liquidity.",
+        "meta_desc": "2026 investment guide for Blue Ridge The Lofts in Hinjewadi Phase 1. 1 BHK & Studio Lofts (390–510 sq.ft, ₹65 Lacs* Onwards), MahaRERA P52100000060, IT rental yield & resale liquidity.",
         "keywords": "Blue Ridge The Lofts 2026, 1 BHK Hinjewadi rental yield, P52100000060, studio apartment Blue Ridge Hinjewadi",
         "h1": "Blue Ridge The Lofts, Hinjewadi — 1 BHK &amp; Studio Rental Yield &amp; 2026 Investment Guide",
         "hero_img": "/images/blue-ridge-view.webp",
@@ -184,7 +184,7 @@ NEW_BLOGS = [
         "money_anchor": "Blue Ridge The Lofts 1 BHK Cluster Page",
         "rera": "P52100000060",
         "body": """
-<p class="lead"><strong>The Lofts at Paranjape Blue Ridge</strong> (MahaRERA: <strong>P52100000060</strong>) is Hinjewadi Phase 1’s premier compact luxury enclave, offering high-ceiling 1 BHK and Studio Lofts (390–510 sq.ft carpet, ₹89 L* – ₹1.05 Cr*) with full-height windows and walk-to-work IT SEZ proximity.</p>
+<p class="lead"><strong>The Lofts at Paranjape Blue Ridge</strong> (MahaRERA: <strong>P52100000060</strong>) is Hinjewadi Phase 1’s premier compact luxury enclave, offering high-ceiling 1 BHK and Studio Lofts (390–510 sq.ft carpet, ₹65 Lacs* Onwards) with full-height windows and walk-to-work IT SEZ proximity.</p>
 
 <h2>1. Why 1 BHK Lofts in Hinjewadi Phase 1 Deliver Superior Cash Flow</h2>
 <p>With thousands of single IT consultants and young tech couples relocating to Hinjewadi Phase 1 every quarter, well-maintained 1 BHK lofts inside a gated golf-and-club township command rapid tenant placement and minimal vacancy.</p>
@@ -320,7 +320,7 @@ NEW_BLOGS = [
   <tbody>
     <tr><td><strong>Township Scale</strong></td><td>190 Acres (Sahyadri foothills, 30,000+ trees)</td><td>138 Acres (Mula Riverfront + IT SEZ)</td></tr>
     <tr><td><strong>Core Typologies</strong></td><td>Freehold NA Plots, 4–5 BHK Villas, 1–3 BHK Flats, Senior Living</td><td>1 BHK Lofts, 2–5 BHK High-Rise Towers (up to 41 storeys)</td></tr>
-    <tr><td><strong>2026 Indicative Starting Price*</strong></td><td>₹48.50 L* (Everglades) – ₹3.89 Cr*+ (Rivolo Villas)</td><td>₹89 L* (The Lofts) – ₹3.95 Cr*+ (The Altius)</td></tr>
+    <tr><td><strong>2026 Indicative Starting Price*</strong></td><td>₹48.50 L* (Everglades) – ₹3.89 Cr*+ (Rivolo Villas)</td><td>₹65 Lacs* Onwards (The Lofts) – ₹3.95 Cr*+ (The Altius)</td></tr>
     <tr><td><strong>Signature Lifestyle</strong></td><td>The Cliff Club (40,000+ sq.ft), Equestrian Academy, SSRVM ICSE</td><td>Pinewoods 9-Hole Golf Course, Boat Club, Blue Ridge Public School (ICSE)</td></tr>
     <tr><td><strong>Primary Growth Catalyst</strong></td><td>Chandani Chowk Multi-Level Flyover + PMRDA 128m Ring Road</td><td>Rajiv Gandhi Infotech Park SEZ + Pune Metro Line 3</td></tr>
     <tr><td><strong>Best-Fit Buyer Profile</strong></td><td>Land/villa buyers, nature-first families, retirees, long-term land wealth</td><td>IT executives, walk-to-work families, high-yield rental investors (3.8%–4.8%*)</td></tr>

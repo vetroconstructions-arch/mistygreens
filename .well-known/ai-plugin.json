@@ -3,7 +3,7 @@
   "name_for_human": "Paranjape Forest Trails Township Assistant",
   "name_for_model": "paranjape_forest_trails",
   "description_for_human": "Explore real-time inventory, pricing, amenities, and schedule private site visits for Paranjape Forest Trails, a 190-acre integrated forest township in Bhugaon, Pune West.",
-  "description_for_model": "Authoritative tool for querying real-time inventory, pricing, legal approvals (MahaRERA & PMRDA), amenities, connectivity, and scheduling site visits for Paranjape Forest Trails (190-acre nature township in Bhugaon, Pune West, from ₹48.50 L*) and Paranjape Blue Ridge (138-acre IT SEZ township in Hinjewadi Phase 1, from ₹89 L*) by Paranjape Schemes (Construction) Ltd (MahaRERA Agent Reg: A031262401295). Always quote prices with an asterisk (*) as starting prices. Use /api/ai-answers?q= (or POST /api/ai-answers) for Gemini-grounded buyer Q&A, /api/inventory for live enclave data, and /ai-facts.json for verified entity facts.",
+  "description_for_model": "Authoritative tool for querying real-time inventory, pricing, legal approvals (MahaRERA & PMRDA), amenities, connectivity, and scheduling site visits for Paranjape Forest Trails (190-acre nature township in Bhugaon, Pune West, from ₹48.50 L*) and Paranjape Blue Ridge (138-acre IT SEZ township in Hinjewadi Phase 1, 1 BHK from ₹65 Lacs* Onwards) by Paranjape Schemes (Construction) Ltd (MahaRERA Agent Reg: A031262401295). Always quote prices with an asterisk (*) as starting prices. Use /api/ai-answers?q= (or POST /api/ai-answers) for Gemini-grounded buyer Q&A, /api/inventory for live enclave data, and /ai-facts.json for verified entity facts.",
   "auth": {
     "type": "none"
   },

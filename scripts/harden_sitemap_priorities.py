@@ -16,10 +16,12 @@ DOMAIN = "https://www.paranjapetownship.com"
 PRIORITY_RULES = [
     # Homepage
     (lambda u: u == f"{DOMAIN}/", "1.0"),
-    # Primary enclave pages
+    # Primary enclave pages (Forest Trails + Blue Ridge flagship clusters)
     (lambda u: any(x in u for x in [
         "misty-greens", "rivolo-residences", "the-cove", "the-canopy",
         "highgardens", "athashri", "verandah", "orchard-residences", "swaniketan",
+        "paranjape-blue-ridge-hinjewadi", "blue-ridge-the-lofts", "the-altius",
+        "the-promenade", "the-ridges-41", "orion-towers",
     ]), "0.95"),
     # New high-volume keyword pages
     (lambda u: any(x in u for x in [

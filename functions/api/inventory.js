@@ -173,10 +173,10 @@ export async function onRequestGet(context) {
       name: "Paranjape Blue Ridge Township",
       location: "Rajiv Gandhi Infotech Park, Hinjewadi Phase 1, Pune 411057",
       scale: "138 Acres (IT SEZ + 9-Hole Golf Course + Mula Riverfront + ICSE School)",
-      startingPrice: "₹89 L*",
+      startingPrice: "₹65 Lacs* Onwards",
       url: "https://www.paranjapetownship.com/paranjape-blue-ridge-hinjewadi/",
       clusters: [
-        { id: "the-lofts", name: "The Lofts", typology: "1 BHK & Studio Lofts", startingPrice: "₹89 L*", maharera: "P52100000060", url: "https://www.paranjapetownship.com/paranjape-blue-ridge-hinjewadi/the-lofts/" },
+        { id: "the-lofts", name: "The Lofts", typology: "1 BHK & Studio Lofts", startingPrice: "₹65 Lacs* Onwards", maharera: "P52100000060", url: "https://www.paranjapetownship.com/paranjape-blue-ridge-hinjewadi/the-lofts/" },
         { id: "the-altius", name: "The Altius (Tower 26 / R7)", typology: "3, 4 & 5 BHK Luxury Tower", startingPrice: "₹1.61 Cr*", maharera: "P52100078116", url: "https://www.paranjapetownship.com/paranjape-blue-ridge-hinjewadi/the-altius/" },
         { id: "the-promenade", name: "The Promenade", typology: "Mula Riverfront 3 & 4 BHK", startingPrice: "₹1.65 Cr*", maharera: "P52100029952", url: "https://www.paranjapetownship.com/paranjape-blue-ridge-hinjewadi/the-promenade/" },
         { id: "the-ridges-41", name: "The Ridges 41", typology: "41-Storey 2, 3 & 4 BHK", startingPrice: "₹1.15 Cr*", maharera: "P52100055581", url: "https://www.paranjapetownship.com/paranjape-blue-ridge-hinjewadi/the-ridges-41/" },

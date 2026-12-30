@@ -60,10 +60,19 @@ const KNOWLEDGE_BLOCKS = [
     id: "blue-ridge-hinjewadi",
     keywords: ["blue ridge", "hinjewadi", "altius", "lofts", "ridges 41", "promenade", "orion", "golf", "sez", "phase 1"],
     question: "What are the clusters, MahaRERA numbers, and prices at Paranjape Blue Ridge Township, Hinjewadi?",
-    directAnswer: "Paranjape Blue Ridge in Hinjewadi Phase 1, Pune is a 138-acre integrated SEZ and residential township by Paranjape Schemes featuring The Altius Tower 26 / R7 (3, 4 & 5 BHK from ₹1.61 Cr*, RERA: P52100078116), The Promenade waterfront 3 & 4 BHK towers (₹1.65 Cr*–₹2.50 Cr*+, RERA: P52100029952), The Lofts (1 BHK/Studio from ₹89 L*, RERA: P52100000060), Orion Towers 15-17 (2 & 3 BHK from ₹90 L*, RERA: P52100021945), Project C T18-19 (P52100000054), Project E T24-25 (P52100016328), and The Ridges 41 41-storey towers (2-4 BHK from ₹1.15 Cr*, RERA: P52100055581), alongside an IT SEZ, Pinewoods 9-hole golf course, marina/boat club, butterfly garden, and Blue Ridge Public School (ICSE).",
-    priceRange: "₹89 L* to ₹3.95 Cr*+",
+    directAnswer: "Paranjape Blue Ridge in Hinjewadi Phase 1, Pune is a 138-acre integrated SEZ and residential township by Paranjape Schemes featuring The Altius Tower 26 / R7 (3, 4 & 5 BHK from ₹1.61 Cr*, RERA: P52100078116), The Promenade waterfront 3 & 4 BHK towers (₹1.65 Cr*–₹2.50 Cr*+, RERA: P52100029952), The Lofts (1 BHK/Studio from ₹65 Lacs* Onwards, RERA: P52100000060), Orion Towers 15-17 (2 & 3 BHK from ₹90 L*, RERA: P52100021945), Project C T18-19 (P52100000054), Project E T24-25 (P52100016328), and The Ridges 41 41-storey towers (2-4 BHK from ₹1.15 Cr*, RERA: P52100055581), alongside an IT SEZ, Pinewoods 9-hole golf course, marina/boat club, butterfly garden, and Blue Ridge Public School (ICSE).",
+    priceRange: "₹65 Lacs* Onwards to ₹3.95 Cr*+",
     maharera: "P52100055581 / P52100021945 / P52100000060 / P52100000054 / P52100016328",
     canonicalUrl: "https://www.paranjapetownship.com/paranjape-blue-ridge-hinjewadi/"
+  },
+  {
+    id: "pune-hinjewadi-1bhk",
+    keywords: ["1bhk", "1 bhk", "studio", "loft", "starter home", "first home", "rental yield", "hinjewadi 1bhk", "pune 1bhk"],
+    question: "What are the best 1 BHK flats in Hinjewadi and Pune by Paranjape Schemes in 2026?",
+    directAnswer: "Paranjape Schemes offers two flagship township 1 BHK options in Pune: (1) Blue Ridge — The Lofts in Hinjewadi Phase 1 (IT SEZ, 390–510 sq.ft carpet) at ₹65 Lacs* Onwards (MahaRERA: P52100000060) with walk-to-work corporate IT rental demand, 9-hole golf course, and Metro Line 3 access; and (2) Forest Trails — Everglades II in Bhugaon (7 mins from Chandani Chowk / near Bavdhan & Kothrud) at ₹48.50 Lacs* Onwards (MahaRERA: P52100033852) inside a 190-acre Sahyadri eco-township.",
+    priceRange: "₹48.50 Lacs* Onwards (Bhugaon) | ₹65 Lacs* Onwards (Hinjewadi)",
+    maharera: "P52100000060 / P52100033852",
+    canonicalUrl: "https://www.paranjapetownship.com/paranjape-blue-ridge-hinjewadi/the-lofts/"
   },
   {
     id: "amenities-school-club",

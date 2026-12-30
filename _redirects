@@ -1,105 +1,122 @@
 # Sovereign Cloudflare Edge 301 Redirect Rules v2.0
 # Domain: https://www.paranjapetownship.com
-# Use 301! to force Cloudflare Pages edge to execute redirect even if static files exist
+# Use 301 to force Cloudflare Pages edge to execute redirect even if static files exist
 
 # 1. Clean Trailing Slash Canonicalization
-/paranjape-forest-trails-township-bhugaon-villas-plots.html /paranjape-forest-trails-township-bhugaon-villas-plots/ 301!
-/paranjape-forest-trails-township-bhugaon-facilities.html /paranjape-forest-trails-township-bhugaon-facilities/ 301!
+/paranjape-forest-trails-township-bhugaon-villas-plots.html /paranjape-forest-trails-township-bhugaon-villas-plots/ 301
+/paranjape-forest-trails-township-bhugaon-facilities.html /paranjape-forest-trails-township-bhugaon-facilities/ 301
 
-# 2. Permanent Permalink Canonical Routing (Forced 301!)
-/misty-greens /paranjape-forest-trails-township-bhugaon-misty-greens/ 301!
-/misty-greens/* /paranjape-forest-trails-township-bhugaon-misty-greens/ 301!
+# 2. Permanent Permalink Canonical Routing (Forced 301)
+/misty-greens /paranjape-forest-trails-township-bhugaon-misty-greens/ 301
+/misty-greens/* /paranjape-forest-trails-township-bhugaon-misty-greens/ 301
 
-/the-rivolo /paranjape-forest-trails-township-bhugaon-rivolo-residences/ 301!
-/the-rivolo/* /paranjape-forest-trails-township-bhugaon-rivolo-residences/ 301!
-/rivolo-residences /paranjape-forest-trails-township-bhugaon-rivolo-residences/ 301!
-/rivolo-residences/* /paranjape-forest-trails-township-bhugaon-rivolo-residences/ 301!
+/the-rivolo /paranjape-forest-trails-township-bhugaon-rivolo-residences/ 301
+/the-rivolo/* /paranjape-forest-trails-township-bhugaon-rivolo-residences/ 301
+/rivolo-residences /paranjape-forest-trails-township-bhugaon-rivolo-residences/ 301
+/rivolo-residences/* /paranjape-forest-trails-township-bhugaon-rivolo-residences/ 301
 
-/the-canopy /paranjape-forest-trails-township-bhugaon-the-canopy/ 301!
-/the-canopy/* /paranjape-forest-trails-township-bhugaon-the-canopy/ 301!
-/canopy-apartments-bhugaon /paranjape-forest-trails-township-bhugaon-the-canopy/ 301!
-/canopy-apartments-bhugaon/* /paranjape-forest-trails-township-bhugaon-the-canopy/ 301!
+/the-canopy /paranjape-forest-trails-township-bhugaon-the-canopy/ 301
+/the-canopy/* /paranjape-forest-trails-township-bhugaon-the-canopy/ 301
+/canopy-apartments-bhugaon /paranjape-forest-trails-township-bhugaon-the-canopy/ 301
+/canopy-apartments-bhugaon/* /paranjape-forest-trails-township-bhugaon-the-canopy/ 301
 
-/athashri /paranjape-forest-trails-township-bhugaon-athashri-senior-living-bhugaon/ 301!
-/athashri/* /paranjape-forest-trails-township-bhugaon-athashri-senior-living-bhugaon/ 301!
+/athashri /paranjape-forest-trails-township-bhugaon-athashri-senior-living-bhugaon/ 301
+/athashri/* /paranjape-forest-trails-township-bhugaon-athashri-senior-living-bhugaon/ 301
 
-/the-highgardens /paranjape-forest-trails-township-bhugaon-highgardens/ 301!
-/the-highgardens/* /paranjape-forest-trails-township-bhugaon-highgardens/ 301!
-/highgardens /paranjape-forest-trails-township-bhugaon-highgardens/ 301!
-/highgardens/* /paranjape-forest-trails-township-bhugaon-highgardens/ 301!
+/the-highgardens /paranjape-forest-trails-township-bhugaon-highgardens/ 301
+/the-highgardens/* /paranjape-forest-trails-township-bhugaon-highgardens/ 301
+/highgardens /paranjape-forest-trails-township-bhugaon-highgardens/ 301
+/highgardens/* /paranjape-forest-trails-township-bhugaon-highgardens/ 301
 
-/the-cove /paranjape-forest-trails-township-bhugaon-the-cove/ 301!
-/the-cove/* /paranjape-forest-trails-township-bhugaon-the-cove/ 301!
+/the-cove /paranjape-forest-trails-township-bhugaon-the-cove/ 301
+/the-cove/* /paranjape-forest-trails-township-bhugaon-the-cove/ 301
 
-/everglades /paranjape-forest-trails-township-bhugaon-everglades/ 301!
-/everglades/* /paranjape-forest-trails-township-bhugaon-everglades/ 301!
+/everglades /paranjape-forest-trails-township-bhugaon-everglades/ 301
+/everglades/* /paranjape-forest-trails-township-bhugaon-everglades/ 301
 
-/verandah /paranjape-forest-trails-township-bhugaon-verandah/ 301!
-/verandah/* /paranjape-forest-trails-township-bhugaon-verandah/ 301!
+/verandah /paranjape-forest-trails-township-bhugaon-verandah/ 301
+/verandah/* /paranjape-forest-trails-township-bhugaon-verandah/ 301
 
-/orchard /paranjape-forest-trails-township-bhugaon-orchard-residences/ 301!
-/orchard/* /paranjape-forest-trails-township-bhugaon-orchard-residences/ 301!
+/orchard /paranjape-forest-trails-township-bhugaon-orchard-residences/ 301
+/orchard/* /paranjape-forest-trails-township-bhugaon-orchard-residences/ 301
 
-/swaniketan /paranjape-forest-trails-township-bhugaon-swaniketan/ 301!
-/swaniketan/* /paranjape-forest-trails-township-bhugaon-swaniketan/ 301!
+/swaniketan /paranjape-forest-trails-township-bhugaon-swaniketan/ 301
+/swaniketan/* /paranjape-forest-trails-township-bhugaon-swaniketan/ 301
 
-/the-cliff-lifestyle-hub /paranjape-forest-trails-township-bhugaon-amenities/the-cliff-club/ 301!
-/the-cliff-lifestyle-hub/* /paranjape-forest-trails-township-bhugaon-amenities/the-cliff-club/ 301!
-/cliff-club /paranjape-forest-trails-township-bhugaon-amenities/the-cliff-club/ 301!
-/cliff-club/* /paranjape-forest-trails-township-bhugaon-amenities/the-cliff-club/ 301!
+/the-cliff-lifestyle-hub /paranjape-forest-trails-township-bhugaon-amenities/the-cliff-club/ 301
+/the-cliff-lifestyle-hub/* /paranjape-forest-trails-township-bhugaon-amenities/the-cliff-club/ 301
+/cliff-club /paranjape-forest-trails-township-bhugaon-amenities/the-cliff-club/ 301
+/cliff-club/* /paranjape-forest-trails-township-bhugaon-amenities/the-cliff-club/ 301
 
-/sri-sri-ravishankar-school /paranjape-forest-trails-township-bhugaon-amenities/sri-sri-ravishankar-school/ 301!
-/sri-sri-ravishankar-school/* /paranjape-forest-trails-township-bhugaon-amenities/sri-sri-ravishankar-school/ 301!
-/ssrvm-school /paranjape-forest-trails-township-bhugaon-amenities/sri-sri-ravishankar-school/ 301!
-/ssrvm-school/* /paranjape-forest-trails-township-bhugaon-amenities/sri-sri-ravishankar-school/ 301!
+/sri-sri-ravishankar-school /paranjape-forest-trails-township-bhugaon-amenities/sri-sri-ravishankar-school/ 301
+/sri-sri-ravishankar-school/* /paranjape-forest-trails-township-bhugaon-amenities/sri-sri-ravishankar-school/ 301
+/ssrvm-school /paranjape-forest-trails-township-bhugaon-amenities/sri-sri-ravishankar-school/ 301
+/ssrvm-school/* /paranjape-forest-trails-township-bhugaon-amenities/sri-sri-ravishankar-school/ 301
 
-/equestrian-academy /paranjape-forest-trails-township-bhugaon-amenities/equestrian-academy-pune/ 301!
-/equestrian-academy/* /paranjape-forest-trails-township-bhugaon-amenities/equestrian-academy-pune/ 301!
+/equestrian-academy /paranjape-forest-trails-township-bhugaon-amenities/equestrian-academy-pune/ 301
+/equestrian-academy/* /paranjape-forest-trails-township-bhugaon-amenities/equestrian-academy-pune/ 301
 
 # 3. Legacy Deleted 404 Resolution Matrix (GSC 23 404 Remediation)
-/amenities-equestrian.html /paranjape-forest-trails-township-bhugaon-amenities/equestrian-academy-pune/ 301!
-/amenities-equestrian /paranjape-forest-trails-township-bhugaon-amenities/equestrian-academy-pune/ 301!
-/amenities-sri-sri-school.html /paranjape-forest-trails-township-bhugaon-amenities/sri-sri-ravishankar-school/ 301!
-/amenities-sri-sri-school /paranjape-forest-trails-township-bhugaon-amenities/sri-sri-ravishankar-school/ 301!
-/amenities-the-cliff-club.html /paranjape-forest-trails-township-bhugaon-amenities/the-cliff-club/ 301!
-/amenities-the-cliff-club /paranjape-forest-trails-township-bhugaon-amenities/the-cliff-club/ 301!
-/paranjape-forest-trails-township-bhugaon-apartments-pune.html /paranjape-forest-trails-township-bhugaon-apartments/ 301!
-/paranjape-forest-trails-township-bhugaon-apartments-pune /paranjape-forest-trails-township-bhugaon-apartments/ 301!
-/paranjape-forest-trails-township-bhugaon-canopy-apartments-bhugaon /paranjape-forest-trails-township-bhugaon-the-canopy/ 301!
-/paranjape-forest-trails-township-bhugaon-canopy-apartments-bhugaon/* /paranjape-forest-trails-township-bhugaon-the-canopy/ 301!
-/paranjape-forest-trails-township-bhugaon-canopy-apartments /paranjape-forest-trails-township-bhugaon-the-canopy/ 301!
-/paranjape-forest-trails-township-bhugaon-canopy-apartments/* /paranjape-forest-trails-township-bhugaon-the-canopy/ 301!
-/paranjape-forest-trails-township-bhugaon-athashri-senior-living /paranjape-forest-trails-township-bhugaon-athashri-senior-living-bhugaon/ 301!
-/paranjape-forest-trails-township-bhugaon-athashri-senior-living/* /paranjape-forest-trails-township-bhugaon-athashri-senior-living-bhugaon/ 301!
-/paranjape-forest-trails-township-bhugaon-codename-alpha-apartments /paranjape-forest-trails-township-bhugaon-the-canopy/ 301!
-/paranjape-forest-trails-township-bhugaon-codename-alpha-apartments/* /paranjape-forest-trails-township-bhugaon-the-canopy/ 301!
-/paranjape-forest-trails-township-bhugaon-highgardens-apartments /paranjape-forest-trails-township-bhugaon-highgardens/ 301!
-/paranjape-forest-trails-township-bhugaon-highgardens-apartments/* /paranjape-forest-trails-township-bhugaon-highgardens/ 301!
-/paranjape-forest-trails-township-bhugaon-misty-greens-plots /paranjape-forest-trails-township-bhugaon-misty-greens/ 301!
-/paranjape-forest-trails-township-bhugaon-misty-greens-plots/* /paranjape-forest-trails-township-bhugaon-misty-greens/ 301!
-/paranjape-forest-trails-township-bhugaon-pebbles-apartments /paranjape-forest-trails-township-bhugaon-apartments/ 301!
-/paranjape-forest-trails-township-bhugaon-pebbles-apartments/* /paranjape-forest-trails-township-bhugaon-apartments/ 301!
-/paranjape-forest-trails-township-bhugaon-the-cove-villas /paranjape-forest-trails-township-bhugaon-the-cove/ 301!
-/paranjape-forest-trails-township-bhugaon-the-cove-villas/* /paranjape-forest-trails-township-bhugaon-the-cove/ 301!
-/paranjape-forest-trails-township-bhugaon-the-highlands /highlands/ 301!
-/paranjape-forest-trails-township-bhugaon-the-highlands/* /highlands/ 301!
-/paranjape-forest-trails-township-bhugaon-verandah-flats /paranjape-forest-trails-township-bhugaon-verandah/ 301!
-/paranjape-forest-trails-township-bhugaon-verandah-flats/* /paranjape-forest-trails-township-bhugaon-verandah/ 301!
-/blogs/kaleidoscope-na-bungalow-plots /paranjape-forest-trails-township-bhugaon-misty-greens/ 301!
-/blogs/kaleidoscope-na-bungalow-plots/* /paranjape-forest-trails-township-bhugaon-misty-greens/ 301!
-/kaleidoscope-apartments-bhugaon /paranjape-forest-trails-township-bhugaon-apartments/ 301!
-/kaleidoscope-apartments-bhugaon/* /paranjape-forest-trails-township-bhugaon-apartments/ 301!
-/whistling-meadows-villas-bhugaon /paranjape-forest-trails-township-bhugaon-luxury-forest-villas-bhugaon/ 301!
-/whistling-meadows-villas-bhugaon/* /paranjape-forest-trails-township-bhugaon-luxury-forest-villas-bhugaon/ 301!
-/atmos-smart-homes-bhugaon /paranjape-forest-trails-township-bhugaon-apartments/ 301!
-/atmos-smart-homes-bhugaon/* /paranjape-forest-trails-township-bhugaon-apartments/ 301!
-/bhugaon-growth-ledger.html /investment/growth-ledger/ 301!
-/bhugaon-growth-ledger /investment/growth-ledger/ 301!
-/paranjape-forest-trails-township-bhugaon-legal/privacy-policy.html /privacy-policy/ 301!
-/paranjape-forest-trails-township-bhugaon-legal/privacy-policy /privacy-policy/ 301!
-/paranjape-forest-trails-township-bhugaon-legal/terms-conditions.html /terms-of-use/ 301!
-/paranjape-forest-trails-township-bhugaon-legal/terms-conditions /terms-of-use/ 301!
-/terms-conditions /terms-of-use/ 301!
-/hero.jpg /images/hero-township.webp 301!
-/master-plan.jpg /images/master-layout-plan.webp 301!
-/images/logo.png /favicon.png 301!
+/amenities-equestrian.html /paranjape-forest-trails-township-bhugaon-amenities/equestrian-academy-pune/ 301
+/amenities-equestrian /paranjape-forest-trails-township-bhugaon-amenities/equestrian-academy-pune/ 301
+/amenities-sri-sri-school.html /paranjape-forest-trails-township-bhugaon-amenities/sri-sri-ravishankar-school/ 301
+/amenities-sri-sri-school /paranjape-forest-trails-township-bhugaon-amenities/sri-sri-ravishankar-school/ 301
+/amenities-the-cliff-club.html /paranjape-forest-trails-township-bhugaon-amenities/the-cliff-club/ 301
+/amenities-the-cliff-club /paranjape-forest-trails-township-bhugaon-amenities/the-cliff-club/ 301
+/paranjape-forest-trails-township-bhugaon-apartments-pune.html /paranjape-forest-trails-township-bhugaon-apartments/ 301
+/paranjape-forest-trails-township-bhugaon-apartments-pune /paranjape-forest-trails-township-bhugaon-apartments/ 301
+/paranjape-forest-trails-township-bhugaon-canopy-apartments-bhugaon /paranjape-forest-trails-township-bhugaon-the-canopy/ 301
+/paranjape-forest-trails-township-bhugaon-canopy-apartments-bhugaon/* /paranjape-forest-trails-township-bhugaon-the-canopy/ 301
+/paranjape-forest-trails-township-bhugaon-canopy-apartments /paranjape-forest-trails-township-bhugaon-the-canopy/ 301
+/paranjape-forest-trails-township-bhugaon-canopy-apartments/* /paranjape-forest-trails-township-bhugaon-the-canopy/ 301
+/paranjape-forest-trails-township-bhugaon-athashri-senior-living /paranjape-forest-trails-township-bhugaon-athashri-senior-living-bhugaon/ 301
+/paranjape-forest-trails-township-bhugaon-athashri-senior-living/* /paranjape-forest-trails-township-bhugaon-athashri-senior-living-bhugaon/ 301
+/paranjape-forest-trails-township-bhugaon-codename-alpha-apartments /paranjape-forest-trails-township-bhugaon-the-canopy/ 301
+/paranjape-forest-trails-township-bhugaon-codename-alpha-apartments/* /paranjape-forest-trails-township-bhugaon-the-canopy/ 301
+/paranjape-forest-trails-township-bhugaon-highgardens-apartments /paranjape-forest-trails-township-bhugaon-highgardens/ 301
+/paranjape-forest-trails-township-bhugaon-highgardens-apartments/* /paranjape-forest-trails-township-bhugaon-highgardens/ 301
+/paranjape-forest-trails-township-bhugaon-misty-greens-plots /paranjape-forest-trails-township-bhugaon-misty-greens/ 301
+/paranjape-forest-trails-township-bhugaon-misty-greens-plots/* /paranjape-forest-trails-township-bhugaon-misty-greens/ 301
+/paranjape-forest-trails-township-bhugaon-pebbles-apartments /paranjape-forest-trails-township-bhugaon-apartments/ 301
+/paranjape-forest-trails-township-bhugaon-pebbles-apartments/* /paranjape-forest-trails-township-bhugaon-apartments/ 301
+/paranjape-forest-trails-township-bhugaon-the-cove-villas /paranjape-forest-trails-township-bhugaon-the-cove/ 301
+/paranjape-forest-trails-township-bhugaon-the-cove-villas/* /paranjape-forest-trails-township-bhugaon-the-cove/ 301
+/paranjape-forest-trails-township-bhugaon-the-highlands /highlands/ 301
+/paranjape-forest-trails-township-bhugaon-the-highlands/* /highlands/ 301
+/paranjape-forest-trails-township-bhugaon-verandah-flats /paranjape-forest-trails-township-bhugaon-verandah/ 301
+/paranjape-forest-trails-township-bhugaon-verandah-flats/* /paranjape-forest-trails-township-bhugaon-verandah/ 301
+/blogs/kaleidoscope-na-bungalow-plots /paranjape-forest-trails-township-bhugaon-misty-greens/ 301
+/blogs/kaleidoscope-na-bungalow-plots/* /paranjape-forest-trails-township-bhugaon-misty-greens/ 301
+/kaleidoscope-apartments-bhugaon /paranjape-forest-trails-township-bhugaon-apartments/ 301
+/kaleidoscope-apartments-bhugaon/* /paranjape-forest-trails-township-bhugaon-apartments/ 301
+/whistling-meadows-villas-bhugaon /paranjape-forest-trails-township-bhugaon-luxury-forest-villas-bhugaon/ 301
+/whistling-meadows-villas-bhugaon/* /paranjape-forest-trails-township-bhugaon-luxury-forest-villas-bhugaon/ 301
+/atmos-smart-homes-bhugaon /paranjape-forest-trails-township-bhugaon-apartments/ 301
+/atmos-smart-homes-bhugaon/* /paranjape-forest-trails-township-bhugaon-apartments/ 301
+/bhugaon-growth-ledger.html /investment/growth-ledger/ 301
+/bhugaon-growth-ledger /investment/growth-ledger/ 301
+/paranjape-forest-trails-township-bhugaon-legal/privacy-policy.html /privacy-policy/ 301
+/paranjape-forest-trails-township-bhugaon-legal/privacy-policy /privacy-policy/ 301
+/paranjape-forest-trails-township-bhugaon-legal/terms-conditions.html /terms-of-use/ 301
+/paranjape-forest-trails-township-bhugaon-legal/terms-conditions /terms-of-use/ 301
+/terms-conditions /terms-of-use/ 301
+/hero.jpg /images/hero-township.webp 301
+/master-plan.jpg /images/master-layout-plan.webp 301
+/images/logo.png /favicon.png 301
+
+# 4. Paranjape Blue Ridge Hinjewadi Canonical Short Aliases (301)
+/blue-ridge /paranjape-blue-ridge-hinjewadi/ 301
+/blue-ridge-hinjewadi /paranjape-blue-ridge-hinjewadi/ 301
+/paranjape-blue-ridge /paranjape-blue-ridge-hinjewadi/ 301
+/paranjape-blue-ridge-hinjewadi-phase-1 /paranjape-blue-ridge-hinjewadi/ 301
+/blue-ridge-the-promenade /paranjape-blue-ridge-hinjewadi/the-promenade/ 301
+/blue-ridge-the-altius /paranjape-blue-ridge-hinjewadi/the-altius/ 301
+/blue-ridge-the-ridges-41 /paranjape-blue-ridge-hinjewadi/the-ridges-41/ 301
+/blue-ridge-the-lofts /paranjape-blue-ridge-hinjewadi/the-lofts/ 301
+/blue-ridge-orion-towers /paranjape-blue-ridge-hinjewadi/orion-towers/ 301
+/blue-ridge-1-bhk /paranjape-blue-ridge-hinjewadi/1-bhk-flats/ 301
+/blue-ridge-2-bhk /paranjape-blue-ridge-hinjewadi/2-bhk-flats/ 301
+/blue-ridge-3-bhk /paranjape-blue-ridge-hinjewadi/3-bhk-flats/ 301
+/blue-ridge-4-5-bhk /paranjape-blue-ridge-hinjewadi/4-5-bhk-luxury/ 301
+/blue-ridge-resale /paranjape-blue-ridge-hinjewadi/resale-and-ready-to-move/ 301
+/blue-ridge-maharera /paranjape-blue-ridge-hinjewadi/maharera-and-reviews/ 301

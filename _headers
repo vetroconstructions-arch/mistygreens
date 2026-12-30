@@ -1,31 +1,30 @@
 /*
  * Cloudflare Pages _headers
- * Enterprise Security + Performance + Google / AI Crawler Optimization
+ * Unified Security + Performance + Google / AI Crawler Optimization
+ * NOTE: Cloudflare Pages APPENDS matching header values, so Cache-Control
+ * is intentionally NOT set on the global /* rule to prevent duplicate/conflicting headers.
  */
 
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
-  X-XSS-Protection: 1; mode=block
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(self), interest-cohort=(), browsing-topics=(), payment=(), usb=(), bluetooth=(), hid=(), serial=(), magnetometer=(), gyroscope=(), screen-wake-lock=()
-  Accept-CH: Sec-CH-DPR, Sec-CH-Width, Sec-CH-Viewport-Width, Sec-CH-Prefers-Reduced-Motion
   Cross-Origin-Opener-Policy: same-origin-allow-popups
   Cross-Origin-Resource-Policy: cross-origin
   Origin-Agent-Cluster: ?1
   X-Permitted-Cross-Domain-Policies: none
-  Content-Security-Policy: default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://static.cloudflareinsights.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cdn.ampproject.org https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; media-src 'self' https: data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://stats.g.doubleclick.net https://cloudflareinsights.com https://static.cloudflareinsights.com https://formsubmit.co https://*.formsubmit.co https://api.indexnow.org https://pubsubhubbub.appspot.com; frame-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com https://www.youtube-nocookie.com https://td.doubleclick.net https://challenges.cloudflare.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; frame-ancestors 'self'; form-action 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'; upgrade-insecure-requests; report-to default;
-  X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
-  Cache-Control: public, max-age=0, s-maxage=604800, stale-while-revalidate=86400
+  Content-Security-Policy: default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://static.cloudflareinsights.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cdn.ampproject.org https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; media-src 'self' https: data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://stats.g.doubleclick.net https://cloudflareinsights.com https://static.cloudflareinsights.com https://formsubmit.co https://*.formsubmit.co https://api.indexnow.org https://pubsubhubbub.appspot.com; frame-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com https://www.youtube-nocookie.com https://td.doubleclick.net https://challenges.cloudflare.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; frame-ancestors 'self'; form-action 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'; upgrade-insecure-requests;
 
 /
-  Cache-Control: public, max-age=0, s-maxage=604800, stale-while-revalidate=86400
-  Link: </images/drone-aerial.webp>; rel=preload; as=image; fetchpriority=high, </rss.xml>; rel=alternate; type="application/rss+xml", </feed.json>; rel=alternate; type="application/feed+json", </sitemap.xml>; rel=sitemap, </llms.txt>; rel=alternate; type="text/markdown", </ai-facts.json>; rel=alternate; type="application/json", </openapi.json>; rel=service-desc, </.well-known/agent.json>; rel=alternate; type="application/json"
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+  X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+  Link: </images/drone-aerial.webp>; rel=preload; as=image; fetchpriority=high, <https://fonts.googleapis.com>; rel=preconnect, <https://fonts.gstatic.com>; rel=preconnect; crossorigin
 
 /*.html
-  Cache-Control: public, max-age=0, s-maxage=604800, stale-while-revalidate=86400
-  Link: </rss.xml>; rel=alternate; type="application/rss+xml", </feed.json>; rel=alternate; type="application/feed+json", </sitemap.xml>; rel=sitemap, </llms.txt>; rel=alternate; type="text/markdown", </ai-facts.json>; rel=alternate; type="application/json"
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+  X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
 
 /sw.js
   Cache-Control: public, max-age=0, must-revalidate
@@ -33,32 +32,32 @@
   Content-Type: application/javascript; charset=utf-8
 
 /favicon.ico
-  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable
+  Cache-Control: public, max-age=2592000, s-maxage=31536000, stale-while-revalidate=86400
   Timing-Allow-Origin: *
 
 /favicon.png
-  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable
+  Cache-Control: public, max-age=2592000, s-maxage=31536000, stale-while-revalidate=86400
   Timing-Allow-Origin: *
 
 /apple-touch-icon.png
-  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable
+  Cache-Control: public, max-age=2592000, s-maxage=31536000, stale-while-revalidate=86400
   Timing-Allow-Origin: *
 
 /manifest.json
-  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
+  Content-Type: application/manifest+json; charset=utf-8
   Timing-Allow-Origin: *
 
 /images/*
-  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable
-  X-Content-Type-Options: nosniff
+  Cache-Control: public, max-age=2592000, s-maxage=31536000, stale-while-revalidate=86400
   Timing-Allow-Origin: *
 
 /assets/branding/*
-  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable
+  Cache-Control: public, max-age=2592000, s-maxage=31536000, stale-while-revalidate=86400
   Timing-Allow-Origin: *
 
 /assets/*
-  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable
+  Cache-Control: public, max-age=2592000, s-maxage=31536000, stale-while-revalidate=86400
   Timing-Allow-Origin: *
 
 /_astro/*
@@ -66,24 +65,18 @@
   Timing-Allow-Origin: *
 
 /style*.css
-  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable
+  Cache-Control: public, max-age=86400, s-maxage=2592000, stale-while-revalidate=86400
   Content-Type: text/css; charset=utf-8
 
 /*.js
-  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable
-
-/exit-intent-concierge.js
-  Cache-Control: public, max-age=300, s-maxage=3600, must-revalidate
-
-/script.min.js
-  Cache-Control: public, max-age=300, s-maxage=3600, must-revalidate
+  Cache-Control: public, max-age=86400, s-maxage=2592000, stale-while-revalidate=86400
 
 /*.woff2
   Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable
   Access-Control-Allow-Origin: *
 
 /*.webp
-  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable
+  Cache-Control: public, max-age=2592000, s-maxage=31536000, stale-while-revalidate=86400
   Timing-Allow-Origin: *
 
 /sitemap*.xml
@@ -101,19 +94,16 @@
   Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
   Content-Type: application/rss+xml; charset=utf-8
   Access-Control-Allow-Origin: *
-  X-Robots-Tag: index, follow
 
 /feed.json
   Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
   Content-Type: application/feed+json; charset=utf-8
   Access-Control-Allow-Origin: *
-  X-Robots-Tag: index, follow
 
 /web-stories/feed.xml
   Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
   Content-Type: application/rss+xml; charset=utf-8
   Access-Control-Allow-Origin: *
-  X-Robots-Tag: index, follow
 
 /robots.txt
   Cache-Control: public, max-age=3600, s-maxage=86400
@@ -124,52 +114,44 @@
   Cache-Control: public, max-age=3600, s-maxage=86400
   Content-Type: text/markdown; charset=utf-8
   Access-Control-Allow-Origin: *
-  X-Robots-Tag: index, follow
 
 /ai-facts.json
   Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
-  X-Robots-Tag: index, follow
 
 /openapi.json
   Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
-  X-Robots-Tag: index, follow
 
 /ai-manifest.json
   Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
-  X-Robots-Tag: index, follow
 
 /.well-known/*
   Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
-  X-Robots-Tag: index, follow
 
 /api/ai-answers
   Cache-Control: public, max-age=300, s-maxage=3600
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
-  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
-  X-Robots-Tag: index, follow
+  Access-Control-Allow-Methods: GET, OPTIONS
 
 /api/inventory
   Cache-Control: public, max-age=300, s-maxage=3600
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
-  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
-  X-Robots-Tag: index, follow
+  Access-Control-Allow-Methods: GET, OPTIONS
 
 /api/township-knowledge
   Cache-Control: public, max-age=300, s-maxage=3600
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
-  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
-  X-Robots-Tag: index, follow
+  Access-Control-Allow-Methods: GET, OPTIONS
 
 /api/lead-capture
   Cache-Control: no-store, no-cache
@@ -192,6 +174,9 @@
 /thank-you.html
   X-Robots-Tag: noindex, nofollow, noarchive
   Cache-Control: no-store, no-cache, private
+
+/components/*
+  X-Robots-Tag: noindex, nofollow, noarchive
 
 /service-account*.json
   X-Robots-Tag: noindex, nofollow, noarchive

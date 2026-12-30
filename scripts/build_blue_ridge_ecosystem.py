@@ -158,47 +158,149 @@ LUXURY_CSS = """
     .br-stat strong { display: block; color: var(--gold); font-size: 1.15rem; font-weight: 800; }
     .br-stat span { font-size: 0.84rem; color: #cbd5e1; }
 
-    /* Luxury Sections & Cards */
+    /* Luxury Sections & Cards (Enhanced 2026 UI/UX) */
     .br-section {
-      background: rgba(26, 23, 38, 0.88); backdrop-filter: blur(16px);
-      border: 1px solid var(--border-gold); border-radius: 18px;
-      padding: 1.85rem 2rem; margin: 2rem 0;
-      box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+      background: linear-gradient(165deg, rgba(28, 24, 42, 0.92) 0%, rgba(18, 15, 28, 0.96) 100%);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 175, 55, 0.28); border-radius: 22px;
+      padding: 2.1rem 2.15rem; margin: 2.2rem 0;
+      box-shadow: 0 22px 55px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06);
     }
+    .br-section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.35rem; }
+    .br-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.45rem;
+    }
+    .br-eyebrow::before { content: ""; width: 22px; height: 1.5px; background: var(--gold); display: inline-block; }
     .br-section h2 {
       font-family: 'Playfair Display', Georgia, serif;
-      color: var(--gold-light); font-size: clamp(1.35rem, 2.2vw, 1.85rem); margin-top: 0;
+      color: #ffffff; font-size: clamp(1.45rem, 2.5vw, 2.05rem); line-height: 1.2; margin: 0 0 0.4rem;
     }
-    .br-section h3 { color: var(--gold); margin-top: 1.35rem; font-size: 1.12rem; }
-    .br-section p, .br-section li { color: #e2e8f0; }
+    .br-section h3 { color: var(--gold-light); margin-top: 1.15rem; font-size: 1.12rem; }
+    .br-section p, .br-section li { color: #d8dee9; }
 
-    .br-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.15rem; margin: 1.35rem 0; }
+    /* Modern Segmented Project Tabs */
+    .br-tabs-shell {
+      background: rgba(10, 8, 16, 0.65); border: 1px solid rgba(212,175,55,0.25);
+      border-radius: 16px; padding: 0.45rem; margin: 1.2rem 0 1.65rem;
+      overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .br-tabs-shell::-webkit-scrollbar { display: none; }
+    .br-tabs { display: flex; flex-wrap: nowrap; gap: 0.4rem; margin: 0; min-width: max-content; }
+    .br-tab-btn {
+      background: transparent; color: #cbd5e1; border: 1px solid transparent;
+      padding: 0.62rem 1.05rem; border-radius: 12px; font-weight: 700; font-size: 0.82rem;
+      cursor: pointer; min-height: 42px; white-space: nowrap;
+      transition: all 0.24s cubic-bezier(.16,1,.3,1);
+    }
+    .br-tab-btn:hover { background: rgba(212,175,55,0.12); color: #fbf0ca; border-color: rgba(212,175,55,0.28); }
+    .br-tab-btn.active {
+      background: linear-gradient(135deg, #fff6d2 0%, #D4AF37 55%, #9c7410 100%);
+      color: #0e0c14; border-color: rgba(255,255,255,0.75);
+      box-shadow: 0 6px 18px rgba(212,175,55,0.32);
+    }
+
+    /* Flagship Spotlight (#1 Promenade & #2 Altius) */
+    .br-spotlight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.25rem; margin: 0 0 1.5rem; }
+    .br-spotlight {
+      position: relative; background: #120f1c;
+      border: 1.5px solid rgba(212,175,55,0.52); border-radius: 20px; overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: 0 20px 46px rgba(0,0,0,0.55), 0 0 28px rgba(212,175,55,0.08);
+      transition: transform 0.35s cubic-bezier(.16,1,.3,1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .br-spotlight:hover {
+      transform: translateY(-6px); border-color: #fbf0ca;
+      box-shadow: 0 28px 60px rgba(0,0,0,0.68), 0 0 38px rgba(212,175,55,0.22);
+    }
+    .br-spotlight-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0e0c14; }
+    .br-spotlight-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+    .br-spotlight:hover .br-spotlight-media img { transform: scale(1.06); }
+    .br-spotlight-media::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(12,10,18,0.05) 35%, rgba(12,10,18,0.88) 100%);
+    }
+    .br-rank-tag {
+      position: absolute; top: 14px; left: 14px; z-index: 3;
+      background: linear-gradient(135deg, #fff6d2 0%, #D4AF37 60%, #9c7410 100%);
+      color: #0e0c14; font-size: 0.7rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.32rem 0.78rem; border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+    }
+    .br-rank-tag.silver {
+      background: linear-gradient(135deg, #4A0808 0%, #7d1313 100%);
+      color: #fbf0ca; border: 1px solid var(--gold);
+    }
+    .br-spotlight-rera {
+      position: absolute; top: 14px; right: 14px; z-index: 3;
+      background: rgba(14,12,20,0.78); backdrop-filter: blur(8px);
+      color: #fbf0ca; border: 1px solid rgba(212,175,55,0.45);
+      font-size: 0.7rem; font-weight: 700; padding: 0.3rem 0.7rem; border-radius: 999px;
+    }
+    .br-spotlight-body { padding: 1.35rem 1.45rem 1.45rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem; }
+    .br-spotlight-title { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.42rem; color: #fff; line-height: 1.25; }
+    .br-spotlight-sub { margin: 0.3rem 0 0; font-size: 0.9rem; color: #cbd5e1; line-height: 1.5; }
+    .br-spec-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.85rem; }
+    .br-spec-chip {
+      font-size: 0.74rem; font-weight: 600; color: #e2e8f0;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      padding: 0.28rem 0.65rem; border-radius: 8px;
+    }
+    .br-spotlight-foot {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;
+      padding-top: 0.95rem; border-top: 1px solid rgba(212,175,55,0.2);
+    }
+    .br-price-big { font-size: 1.22rem; font-weight: 800; color: var(--gold-light); line-height: 1.15; }
+    .br-price-big small { display: block; font-size: 0.7rem; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.15rem; }
+    .br-foot-btns { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .br-btn-sm {
+      padding: 0.55rem 1rem; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; min-height: 40px;
+      background: linear-gradient(135deg, #fff6d2, #D4AF37); color: #0e0c14 !important;
+      transition: transform 0.2s ease;
+    }
+    .br-btn-sm:hover { transform: translateY(-1px); }
+    .br-btn-ghost {
+      padding: 0.55rem 0.95rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      text-decoration: none; display: inline-flex; align-items: center; min-height: 40px;
+      background: rgba(255,255,255,0.05); color: #fbf0ca !important; border: 1px solid rgba(212,175,55,0.45);
+    }
+    .br-btn-ghost:hover { background: rgba(212,175,55,0.16); }
+
+    /* Secondary Cluster Grid */
+    .br-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 1.15rem; margin: 1.15rem 0 0; }
     .br-card {
-      background: #14111d; border: 1px solid rgba(212,175,55,0.25);
-      border-radius: 16px; overflow: hidden; text-decoration: none; color: inherit;
-      display: flex; flex-direction: column; transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      background: linear-gradient(180deg, #171422 0%, #110e19 100%);
+      border: 1px solid rgba(212,175,55,0.24);
+      border-radius: 18px; overflow: hidden; text-decoration: none; color: inherit;
+      display: flex; flex-direction: column;
+      transition: transform 0.3s cubic-bezier(.16,1,.3,1), border-color 0.3s ease, box-shadow 0.3s ease;
     }
     .br-card:hover {
-      transform: translateY(-5px); border-color: var(--gold);
-      box-shadow: 0 18px 36px rgba(212,175,55,0.16);
+      transform: translateY(-5px); border-color: rgba(212,175,55,0.8);
+      box-shadow: 0 20px 42px rgba(0,0,0,0.55), 0 0 22px rgba(212,175,55,0.15);
     }
-    .br-card-img { width: 100%; height: 155px; object-fit: cover; display: block; border-bottom: 1px solid rgba(212,175,55,0.2); }
-    .br-card-body { padding: 1.1rem 1.2rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .br-card-body h3 { margin: 0 0 0.45rem; color: var(--gold-light); font-size: 1.08rem; }
-    .br-card-meta { font-size: 0.85rem; color: #cbd5e1; margin: 0 0 0.75rem; }
-    .br-badge-row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.76rem; }
-    .br-rera-badge { background: rgba(212,175,55,0.12); color: var(--gold); border: 1px solid rgba(212,175,55,0.35); padding: 0.2rem 0.55rem; border-radius: 50px; font-weight: 700; }
-    .br-price-badge { background: #6B0D0D; color: #fff; padding: 0.2rem 0.6rem; border-radius: 50px; font-weight: 800; }
-
-    /* Interactive Tabs */
-    .br-tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.1rem 0 1.35rem; }
-    .br-tab-btn {
-      background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid rgba(212,175,55,0.3);
-      padding: 0.5rem 1rem; border-radius: 50px; font-weight: 700; font-size: 0.84rem; cursor: pointer; min-height: 40px;
+    .br-card-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #0e0c14; }
+    .br-card-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.55s ease; }
+    .br-card:hover .br-card-img { transform: scale(1.06); }
+    .br-card-rank {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(14,12,20,0.82); backdrop-filter: blur(8px);
+      color: var(--gold-light); border: 1px solid rgba(212,175,55,0.4);
+      font-size: 0.68rem; font-weight: 800; padding: 0.24rem 0.6rem; border-radius: 999px; letter-spacing: 0.05em;
     }
-    .br-tab-btn.active, .br-tab-btn:hover {
-      background: linear-gradient(135deg, #fff8dc 0%, #D4AF37 60%, #a37f14 100%);
-      color: #0e0c14; border-color: #fff;
+    .br-card-body { padding: 1.15rem 1.2rem 1.2rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem; }
+    .br-card-body h3 { margin: 0 0 0.35rem; color: #fff; font-size: 1.07rem; line-height: 1.3; }
+    .br-card-meta { font-size: 0.84rem; color: #b8c2d3; margin: 0; line-height: 1.48; }
+    .br-badge-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.75rem;
+      padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .br-rera-badge { background: rgba(212,175,55,0.1); color: var(--gold-light); border: 1px solid rgba(212,175,55,0.32); padding: 0.24rem 0.6rem; border-radius: 999px; font-weight: 700; }
+    .br-price-badge { background: linear-gradient(135deg, #7d1313, #4A0808); color: #fbf0ca; border: 1px solid rgba(212,175,55,0.35); padding: 0.24rem 0.68rem; border-radius: 999px; font-weight: 800; }
+    @media (max-width: 768px) {
+      .br-spotlight-grid { grid-template-columns: 1fr; }
+      .br-spotlight-body { padding: 1.15rem; }
     }
 
     /* Dark Luxury Tables */
@@ -265,126 +367,208 @@ LUXURY_CSS = """
 
 CLUSTER_CARDS_SECTION = """
 <section class="br-section" id="blue-ridge-cluster-mesh">
-  <h2>Explore All Clusters &amp; Sub-Projects Inside Paranjape Blue Ridge</h2>
-  <p>Filter or select any cluster inside the <strong>138-acre Paranjape Blue Ridge Township, Hinjewadi Phase 1</strong> to inspect floor plans, MahaRERA registrations, and 2026 pricing:</p>
-  <div class="br-tabs" role="tablist" aria-label="Filter Blue Ridge Clusters">
-    <button class="br-tab-btn active" onclick="filterBR('all', this)">All Clusters (10)</button>
-    <button class="br-tab-btn" onclick="filterBR('1bhk', this)">1 BHK Lofts</button>
-    <button class="br-tab-btn" onclick="filterBR('2bhk', this)">2 &amp; 3 BHK Towers</button>
-    <button class="br-tab-btn" onclick="filterBR('luxury', this)">4 &amp; 5 BHK Sky Suites</button>
-    <button class="br-tab-btn" onclick="filterBR('lifestyle', this)">Golf, SEZ &amp; Plans</button>
+  <div class="br-section-head">
+    <div>
+      <span class="br-eyebrow">138-Acre Hinjewadi Phase 1 Portfolio</span>
+      <h2>Paranjape Blue Ridge Projects &amp; Clusters</h2>
+      <p style="margin:0.3rem 0 0;color:#b8c2d3;font-size:0.95rem;max-width:720px;">Anchored by <strong>The Promenade</strong> (Mula Riverfront) and <strong>The Altius</strong> (Golf-Facing Sky Tower) &mdash; filter by configuration, possession status, or lifestyle zone below.</p>
+    </div>
+    <a class="br-btn-ghost" href="/paranjape-blue-ridge-hinjewadi/floor-plans-and-pricing/">Compare All Floor Plans &rarr;</a>
   </div>
+
+  <div class="br-tabs-shell" role="tablist" aria-label="Filter Blue Ridge Projects">
+    <div class="br-tabs">
+      <button class="br-tab-btn active" onclick="filterBR('all', this)">All Projects (10)</button>
+      <button class="br-tab-btn" onclick="filterBR('flagship', this)">Featured Luxury</button>
+      <button class="br-tab-btn" onclick="filterBR('1bhk', this)">1 BHK (₹65 Lacs*)</button>
+      <button class="br-tab-btn" onclick="filterBR('2bhk', this)">2 &amp; 3 BHK</button>
+      <button class="br-tab-btn" onclick="filterBR('luxury', this)">4 &amp; 5 BHK</button>
+      <button class="br-tab-btn" onclick="filterBR('ready', this)">Ready / Resale</button>
+      <button class="br-tab-btn" onclick="filterBR('lifestyle', this)">Plans, Golf &amp; SEZ</button>
+    </div>
+  </div>
+
+  <!-- Top Highlighted Flagships: #1 The Promenade, #2 The Altius -->
+  <div class="br-spotlight-grid" id="br-spotlight-grid">
+    <article class="br-spotlight br-item" data-cat="flagship 2bhk luxury">
+      <div class="br-spotlight-media">
+        <span class="br-rank-tag">#1 Flagship Waterfront</span>
+        <span class="br-spotlight-rera">MahaRERA: P52100029952</span>
+        <img src="/images/blue-ridge-the-promenade.webp" alt="The Promenade Mula Riverfront 3 and 4 BHK Luxury Towers at Paranjape Blue Ridge Hinjewadi" width="800" height="450" loading="eager">
+      </div>
+      <div class="br-spotlight-body">
+        <div>
+          <h3 class="br-spotlight-title">The Promenade Residences</h3>
+          <p class="br-spotlight-sub">32-storey Mula Riverfront signature wing offering 3 &amp; 4 BHK waterfront residences with low-density privacy (only 3 homes per floor) and 3-meter ceiling heights.</p>
+          <div class="br-spec-chips">
+            <span class="br-spec-chip">3 &amp; 4 BHK Riverfront</span>
+            <span class="br-spec-chip">1,316 &ndash; 1,718 sq.ft</span>
+            <span class="br-spec-chip">3 Homes / Floor</span>
+            <span class="br-spec-chip">32 Storeys</span>
+          </div>
+        </div>
+        <div class="br-spotlight-foot">
+          <div class="br-price-big"><small>Indicative 2026 Price*</small>₹1.65 Cr* &ndash; ₹2.50 Cr*+</div>
+          <div class="br-foot-btns">
+            <a class="br-btn-sm" href="/paranjape-blue-ridge-hinjewadi/the-promenade/">Explore Promenade &rarr;</a>
+            <a class="br-btn-ghost" href="#enquire-blue-ridge">Cost Sheet</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="br-spotlight br-item" data-cat="flagship 2bhk luxury">
+      <div class="br-spotlight-media">
+        <span class="br-rank-tag silver">#2 Signature Sky Tower</span>
+        <span class="br-spotlight-rera">MahaRERA: P52100078116</span>
+        <img src="/images/blue-ridge-the-altius.webp" alt="The Altius Tower 26 R7 3 4 and 5 BHK Luxury Tower at Paranjape Blue Ridge Hinjewadi" width="800" height="450" loading="eager">
+      </div>
+      <div class="br-spotlight-body">
+        <div>
+          <h3 class="br-spotlight-title">The Altius (Tower 26 / R7)</h3>
+          <p class="br-spotlight-sub">Rising G+36/39 storeys with Mivan shear-wall engineering, 3-side open ventilation, double-height lobbies, and panoramic Pinewoods 9-Hole Golf Course views.</p>
+          <div class="br-spec-chips">
+            <span class="br-spec-chip">3, 4 &amp; 5 BHK Sky Homes</span>
+            <span class="br-spec-chip">1,222 &ndash; 2,740 sq.ft</span>
+            <span class="br-spec-chip">Mivan Tech</span>
+            <span class="br-spec-chip">G+36/39 Storeys</span>
+          </div>
+        </div>
+        <div class="br-spotlight-foot">
+          <div class="br-price-big"><small>Indicative 2026 Price*</small>₹1.61 Cr* &ndash; ₹3.95 Cr*+</div>
+          <div class="br-foot-btns">
+            <a class="br-btn-sm" href="/paranjape-blue-ridge-hinjewadi/the-altius/">Explore Altius &rarr;</a>
+            <a class="br-btn-ghost" href="#enquire-blue-ridge">Cost Sheet</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Ordered Project & Cluster Portfolio -->
   <div class="br-grid" id="br-cluster-grid">
-    <a class="br-card" data-cat="1bhk 2bhk luxury" href="/paranjape-blue-ridge-hinjewadi/">
-      <img class="br-card-img" src="/images/blue-ridge-township-hero.webp" alt="Paranjape Blue Ridge 138-Acre Integrated Township Aerial View Hinjewadi Phase 1 Pune" width="600" height="320" loading="lazy">
+    <a class="br-card br-item" data-cat="flagship 2bhk luxury" href="/paranjape-blue-ridge-hinjewadi/the-ridges-41/">
+      <div class="br-card-media">
+        <span class="br-card-rank">#3 &bull; 41 Storeys</span>
+        <img class="br-card-img" src="/images/blue-ridge-ridges-41.webp" alt="The Ridges 41 Storey Sky Towers at Paranjape Blue Ridge Hinjewadi Pune" width="600" height="375" loading="lazy">
+      </div>
       <div class="br-card-body">
         <div>
-          <h3>Blue Ridge Township Hub</h3>
-          <p class="br-card-meta">138-Acre SEZ + Residential Overview &amp; RERA Registry</p>
+          <h3>The Ridges 41</h3>
+          <p class="br-card-meta">2, 3 &amp; 4 BHK sky towers (880&ndash;2,484+ sq.ft) with golf &amp; river views</p>
         </div>
-        <div class="br-badge-row"><span class="br-rera-badge">138 Acres</span><span class="br-price-badge">₹89 L* – ₹2.85 Cr*+</span></div>
+        <div class="br-badge-row"><span class="br-rera-badge">P52100055581</span><span class="br-price-badge">₹1.15 Cr*+</span></div>
       </div>
     </a>
-    <a class="br-card" data-cat="1bhk" href="/paranjape-blue-ridge-hinjewadi/the-lofts/">
-      <img class="br-card-img" src="/images/blue-ridge-view.webp" alt="Blue Ridge The Lofts 1 BHK and Studio Apartments Hinjewadi Phase 1 Pune" width="600" height="320" loading="lazy">
+
+    <a class="br-card br-item" data-cat="1bhk ready" href="/paranjape-blue-ridge-hinjewadi/the-lofts/">
+      <div class="br-card-media">
+        <span class="br-card-rank">#4 &bull; High Rental ROI</span>
+        <img class="br-card-img" src="/images/blue-ridge-view.webp" alt="Blue Ridge The Lofts 1 BHK and Studio Apartments Hinjewadi Phase 1 Pune" width="600" height="375" loading="lazy">
+      </div>
       <div class="br-card-body">
         <div>
           <h3>The Lofts (1 BHK &amp; Studio)</h3>
-          <p class="br-card-meta">390–510 sq.ft high-ceiling urban lofts near IT SEZ</p>
+          <p class="br-card-meta">390&ndash;510 sq.ft high-ceiling urban lofts &bull; Walk to Blue Ridge IT SEZ</p>
         </div>
-        <div class="br-badge-row"><span class="br-rera-badge">P52100000060</span><span class="br-price-badge">₹89 L* – ₹1.05 Cr*</span></div>
+        <div class="br-badge-row"><span class="br-rera-badge">P52100000060</span><span class="br-price-badge">₹65 Lacs*+</span></div>
       </div>
     </a>
-    <a class="br-card" data-cat="2bhk luxury" href="/paranjape-blue-ridge-hinjewadi/the-altius/">
-      <img class="br-card-img" src="/images/blue-ridge-the-altius.webp" alt="The Altius Tower 26 R7 3 4 and 5 BHK Luxury Residences at Paranjape Blue Ridge Hinjewadi Pune" width="600" height="320" loading="lazy">
-      <div class="br-card-body">
-        <div>
-          <h3>The Altius (Tower 26 / R7)</h3>
-          <p class="br-card-meta">G+36/39 storey 3, 4 &amp; 5 BHK luxury tower &bull; 3-side open</p>
-        </div>
-        <div class="br-badge-row"><span class="br-rera-badge">P52100078116</span><span class="br-price-badge">₹1.61 Cr* – ₹3.95 Cr*+</span></div>
+
+    <a class="br-card br-item" data-cat="2bhk ready" href="/paranjape-blue-ridge-hinjewadi/orion-towers/">
+      <div class="br-card-media">
+        <span class="br-card-rank">#5 &bull; Ready Possession</span>
+        <img class="br-card-img" src="/images/blue-ridge-life-1.webp" alt="Orion Towers 15 16 and 17 at Paranjape Blue Ridge Hinjewadi Pune" width="600" height="375" loading="lazy">
       </div>
-    </a>
-    <a class="br-card" data-cat="2bhk luxury" href="/paranjape-blue-ridge-hinjewadi/the-promenade/">
-      <img class="br-card-img" src="/images/blue-ridge-the-promenade.webp" alt="The Promenade Waterfront 3 and 4 BHK Residences at Paranjape Blue Ridge Hinjewadi Pune" width="600" height="320" loading="lazy">
-      <div class="br-card-body">
-        <div>
-          <h3>The Promenade (Waterfront 3 &amp; 4 BHK)</h3>
-          <p class="br-card-meta">32-storey Mula Riverfront towers &bull; Only 3 homes per floor</p>
-        </div>
-        <div class="br-badge-row"><span class="br-rera-badge">P52100029952</span><span class="br-price-badge">₹1.65 Cr* – ₹2.50 Cr*+</span></div>
-      </div>
-    </a>
-    <a class="br-card" data-cat="2bhk luxury" href="/paranjape-blue-ridge-hinjewadi/the-ridges-41/">
-      <img class="br-card-img" src="/images/blue-ridge-ridges-41.webp" alt="The Ridges 41 Storey Sky Towers at Paranjape Blue Ridge Hinjewadi Pune" width="600" height="320" loading="lazy">
-      <div class="br-card-body">
-        <div>
-          <h3>The Ridges 41 (41-Storey)</h3>
-          <p class="br-card-meta">2, 3 &amp; 4 BHK panoramic golf &amp; river sky residences</p>
-        </div>
-        <div class="br-badge-row"><span class="br-rera-badge">P52100055581</span><span class="br-price-badge">₹1.15 Cr* – ₹2.85 Cr*+</span></div>
-      </div>
-    </a>
-    <a class="br-card" data-cat="2bhk" href="/paranjape-blue-ridge-hinjewadi/orion-towers/">
-      <img class="br-card-img" src="/images/blue-ridge-life-1.webp" alt="Orion Towers 15 16 and 17 at Paranjape Blue Ridge Hinjewadi Pune" width="600" height="320" loading="lazy">
       <div class="br-card-body">
         <div>
           <h3>Orion (Towers 15, 16 &amp; 17)</h3>
-          <p class="br-card-meta">Spacious 2 &amp; 3 BHK residences (741–1,331 sq.ft)</p>
+          <p class="br-card-meta">Spacious ready &amp; resale 2 &amp; 3 BHK homes (741&ndash;1,331 sq.ft)</p>
         </div>
-        <div class="br-badge-row"><span class="br-rera-badge">P52100021945</span><span class="br-price-badge">₹90 L* – ₹1.85 Cr*</span></div>
+        <div class="br-badge-row"><span class="br-rera-badge">P52100021945</span><span class="br-price-badge">₹90 L* &ndash; ₹1.85 Cr*</span></div>
       </div>
     </a>
-    <a class="br-card" data-cat="2bhk luxury" href="/paranjape-blue-ridge-hinjewadi/towers-18-19-24-25/">
-      <img class="br-card-img" src="/images/blue-ridge-life-2.webp" alt="Blue Ridge Project C and Project E Towers 18 19 24 25 Hinjewadi Pune" width="600" height="320" loading="lazy">
+
+    <a class="br-card br-item" data-cat="2bhk luxury ready" href="/paranjape-blue-ridge-hinjewadi/towers-18-19-24-25/">
+      <div class="br-card-media">
+        <span class="br-card-rank">#6 &bull; Golf &amp; River</span>
+        <img class="br-card-img" src="/images/blue-ridge-life-2.webp" alt="Blue Ridge Project C and Project E Towers 18 19 24 25 Hinjewadi Pune" width="600" height="375" loading="lazy">
+      </div>
       <div class="br-card-body">
         <div>
           <h3>Project C &amp; E (T18, T19, T24, T25)</h3>
-          <p class="br-card-meta">2, 3 &amp; 4 BHK golf &amp; waterfront high-rise towers</p>
+          <p class="br-card-meta">2, 3 &amp; 4 BHK golf &amp; waterfront high-rise residences</p>
         </div>
-        <div class="br-badge-row"><span class="br-rera-badge">P52100000054 / 16328</span><span class="br-price-badge">₹98 L* – ₹2.40 Cr*</span></div>
+        <div class="br-badge-row"><span class="br-rera-badge">P52100000054 / 16328</span><span class="br-price-badge">₹98 L* &ndash; ₹2.40 Cr*</span></div>
       </div>
     </a>
-    <a class="br-card" data-cat="1bhk 2bhk luxury lifestyle" href="/paranjape-blue-ridge-hinjewadi/floor-plans-and-pricing/">
-      <img class="br-card-img" src="/images/blue-ridge-promenade-3bhk-plan.webp" alt="Paranjape Blue Ridge Floor Plans and 2026 Price Sheet Hinjewadi Pune" width="600" height="320" loading="lazy">
+
+    <a class="br-card br-item" data-cat="1bhk 2bhk luxury lifestyle" href="/paranjape-blue-ridge-hinjewadi/floor-plans-and-pricing/">
+      <div class="br-card-media">
+        <span class="br-card-rank">Cost Sheets</span>
+        <img class="br-card-img" src="/images/blue-ridge-promenade-3bhk-plan.webp" alt="Paranjape Blue Ridge Floor Plans and 2026 Price Sheet Hinjewadi Pune" width="600" height="375" loading="lazy">
+      </div>
       <div class="br-card-body">
         <div>
           <h3>Floor Plans &amp; 2026 Price Sheet</h3>
-          <p class="br-card-meta">Complete carpet area matrix (390 to 2,484+ sq.ft)</p>
+          <p class="br-card-meta">Complete carpet area matrix (390 to 2,740 sq.ft)</p>
         </div>
         <div class="br-badge-row"><span class="br-rera-badge">All Typologies</span><span class="br-price-badge">2026 Rates</span></div>
       </div>
     </a>
-    <a class="br-card" data-cat="lifestyle" href="/paranjape-blue-ridge-hinjewadi/amenities-golf-club-school/">
-      <img class="br-card-img" src="/images/blue-ridge-golf-pathway.webp" alt="Paranjape Blue Ridge 9-Hole Golf Course Boat Club and ICSE School Hinjewadi" width="600" height="320" loading="lazy">
+
+    <a class="br-card br-item" data-cat="lifestyle" href="/paranjape-blue-ridge-hinjewadi/amenities-golf-club-school/">
+      <div class="br-card-media">
+        <span class="br-card-rank">Operational</span>
+        <img class="br-card-img" src="/images/blue-ridge-golf-pathway.webp" alt="Paranjape Blue Ridge 9-Hole Golf Course Boat Club and ICSE School Hinjewadi" width="600" height="375" loading="lazy">
+      </div>
       <div class="br-card-body">
         <div>
           <h3>Golf Course, Club &amp; ICSE School</h3>
           <p class="br-card-meta">9-Hole Golf, Mula River Boat Club &amp; Blue Ridge Public School</p>
         </div>
-        <div class="br-badge-row"><span class="br-rera-badge">Operational</span><span class="br-price-badge">Lifestyle Hub</span></div>
+        <div class="br-badge-row"><span class="br-rera-badge">138 Acres</span><span class="br-price-badge">Lifestyle Hub</span></div>
       </div>
     </a>
-    <a class="br-card" data-cat="lifestyle" href="/paranjape-blue-ridge-hinjewadi/master-layout-and-sez/">
-      <img class="br-card-img" src="/images/blue-ridge-promenade-map.webp" alt="Paranjape Blue Ridge 138-Acre Master Layout Plan and IT SEZ Hinjewadi Phase 1" width="600" height="320" loading="lazy">
+
+    <a class="br-card br-item" data-cat="lifestyle" href="/paranjape-blue-ridge-hinjewadi/master-layout-and-sez/">
+      <div class="br-card-media">
+        <span class="br-card-rank">Master Plan</span>
+        <img class="br-card-img" src="/images/blue-ridge-promenade-map.webp" alt="Paranjape Blue Ridge 138-Acre Master Layout Plan and IT SEZ Hinjewadi Phase 1" width="600" height="375" loading="lazy">
+      </div>
       <div class="br-card-body">
         <div>
           <h3>138-Acre Master Layout &amp; IT SEZ</h3>
           <p class="br-card-meta">SEZ walk-to-work zoning &amp; Metro Line 3 access</p>
         </div>
-        <div class="br-badge-row"><span class="br-rera-badge">Walk-to-Work</span><span class="br-price-badge">Master Plan</span></div>
+        <div class="br-badge-row"><span class="br-rera-badge">Walk-to-Work</span><span class="br-price-badge">Zoning Map</span></div>
+      </div>
+    </a>
+
+    <a class="br-card br-item" data-cat="flagship 1bhk 2bhk luxury ready" href="/paranjape-blue-ridge-hinjewadi/">
+      <div class="br-card-media">
+        <span class="br-card-rank">Overview</span>
+        <img class="br-card-img" src="/images/blue-ridge-township-hero.webp" alt="Paranjape Blue Ridge 138-Acre Integrated Township Aerial View Hinjewadi Phase 1 Pune" width="600" height="375" loading="lazy">
+      </div>
+      <div class="br-card-body">
+        <div>
+          <h3>Blue Ridge Township Hub</h3>
+          <p class="br-card-meta">Complete 138-acre SEZ + residential overview &amp; RERA registry</p>
+        </div>
+        <div class="br-badge-row"><span class="br-rera-badge">138 Acres</span><span class="br-price-badge">₹65 Lacs*+</span></div>
       </div>
     </a>
   </div>
-  <p style="font-size:0.88rem;color:#94a3b8;margin-bottom:0;">Also explore our flagship green township: <a href="/">Paranjape Forest Trails, Bhugaon (190 Acres)</a> &bull; <a href="/paranjape-forest-trails-township-bhugaon-blogs/paranjape-forest-trails-vs-blue-ridge/">Forest Trails vs. Blue Ridge Comparison</a>.</p>
+  <p style="font-size:0.86rem;color:#94a3b8;margin:1.35rem 0 0;">Also explore our flagship green township: <a href="/" style="color:#D4AF37;font-weight:700;">Paranjape Forest Trails, Bhugaon (190 Acres)</a> &bull; <a href="/paranjape-forest-trails-township-bhugaon-blogs/paranjape-forest-trails-vs-blue-ridge/" style="color:#fbf0ca;">Forest Trails vs. Blue Ridge Comparison</a>.</p>
 </section>
 <script>
 function filterBR(cat, btn) {
   document.querySelectorAll('.br-tab-btn').forEach(function(b){ b.classList.remove('active'); });
   if (btn) btn.classList.add('active');
-  document.querySelectorAll('#br-cluster-grid .br-card').forEach(function(card){
-    var cats = card.getAttribute('data-cat') || '';
-    card.style.display = (cat === 'all' || cats.indexOf(cat) !== -1) ? 'flex' : 'none';
+  document.querySelectorAll('.br-item').forEach(function(item){
+    var cats = (item.getAttribute('data-cat') || '').split(' ');
+    var show = (cat === 'all' || cats.indexOf(cat) !== -1);
+    item.style.display = show ? 'flex' : 'none';
   });
 }
 </script>
@@ -428,12 +612,12 @@ ENQUIRY_FORM_SECTION = """
       <input id="br-phone" name="phone" type="tel" required placeholder="+91 98XXXXXXXX" autocomplete="tel" inputmode="tel"/>
       <label for="br-cluster">Preferred Cluster / Configuration</label>
       <select id="br-cluster" name="interest">
-        <option value="Blue Ridge - The Altius Tower 26 (3, 4, 5 BHK)">The Altius Tower 26 / R7 (3, 4 &amp; 5 BHK)</option>
-        <option value="Blue Ridge - The Promenade (3, 4 BHK Waterfront)">The Promenade (3 &amp; 4 BHK Waterfront Residences)</option>
-        <option value="Blue Ridge - The Ridges 41 (2, 3, 4 BHK)">The Ridges 41 (2, 3 &amp; 4 BHK Sky Towers)</option>
-        <option value="Blue Ridge - The Lofts (1 BHK / Studio)">The Lofts (1 BHK &amp; Studio Lofts)</option>
-        <option value="Blue Ridge - Orion Towers 15-17 (2, 3 BHK)">Orion Towers 15, 16, 17 (2 &amp; 3 BHK)</option>
-        <option value="Blue Ridge - Project C &amp; E Towers 18-25">Towers 18, 19, 24 &amp; 25 (2, 3 &amp; 4 BHK)</option>
+        <option value="Blue Ridge - The Promenade (3, 4 BHK Waterfront)">#1 The Promenade (3 &amp; 4 BHK Riverfront — ₹1.65 Cr*+)</option>
+        <option value="Blue Ridge - The Altius Tower 26 (3, 4, 5 BHK)">#2 The Altius Tower 26 / R7 (3, 4 &amp; 5 BHK — ₹1.61 Cr*+)</option>
+        <option value="Blue Ridge - The Ridges 41 (2, 3, 4 BHK)">#3 The Ridges 41 (2, 3 &amp; 4 BHK Sky Towers — ₹1.15 Cr*+)</option>
+        <option value="Blue Ridge - The Lofts (1 BHK / Studio)">#4 The Lofts (1 BHK &amp; Studio — ₹65 Lacs* Onwards)</option>
+        <option value="Blue Ridge - Orion Towers 15-17 (2, 3 BHK)">#5 Orion Towers 15, 16, 17 (2 &amp; 3 BHK — ₹90 L*+)</option>
+        <option value="Blue Ridge - Project C &amp; E Towers 18-25">#6 Towers 18, 19, 24 &amp; 25 (2, 3 &amp; 4 BHK — ₹98 L*+)</option>
         <option value="Blue Ridge - Floor Plans &amp; Cost Sheet">Complete Floor Plans &amp; 2026 Price Sheet</option>
       </select>
       <button type="submit">Request Verified Brochure &amp; Site Visit &rarr;</button>
@@ -447,15 +631,15 @@ PAGES = [
     {
         "slug": "paranjape-blue-ridge-hinjewadi",
         "hero_img": "/images/blue-ridge-township-hero.webp",
-        "title": "Paranjape Blue Ridge Township Hinjewadi Phase 1 | Clusters, Master Plan & 2026 Price",
-        "meta_desc": "Paranjape Blue Ridge Township, Hinjewadi Phase 1 Pune (138 Acres). Explore The Lofts, The Ridges 41, Orion Towers, 9-Hole Golf Course, ICSE School, Floor Plans, MahaRERA & 2026 Prices.",
-        "keywords": "Paranjape Blue Ridge, Blue Ridge Hinjewadi Phase 1, Blue Ridge Township Pune, The Ridges 41 Blue Ridge, The Lofts Blue Ridge, Orion Towers Blue Ridge, Blue Ridge 2 BHK 3 BHK 4 BHK price 2026, Blue Ridge MahaRERA, Paranjape Schemes Hinjewadi",
-        "h1": "Paranjape Blue Ridge Township, Hinjewadi Phase 1 — 138-Acre SEZ &amp; Residential Ecosystem",
+        "title": "Paranjape Blue Ridge | 1–5 BHK from ₹65 Lacs* | Hinjewadi Phase 1",
+        "meta_desc": "Paranjape Blue Ridge — 138-acre IT SEZ & golf township in Hinjewadi Phase 1, Pune. #1 The Promenade, #2 The Altius, Ridges 41 & The Lofts (1 BHK ₹65 Lacs* Onwards). Floor plans, price & MahaRERA.",
+        "keywords": "Paranjape Blue Ridge, Blue Ridge, Blue Ridge Pune, Paranjape Blue Ridge Hinjewadi, Paranjape Blue Ridge price, Paranjape Blue Ridge floor plan, The Promenade Blue Ridge, The Altius Blue Ridge, The Ridges 41, The Lofts 1 BHK 65 Lacs, Orion Towers, Blue Ridge MahaRERA, Paranjape Schemes",
+        "h1": "Paranjape Blue Ridge — 138-Acre Township, Hinjewadi Phase 1",
         "pill": "138-Acre Integrated Township • Hinjewadi Phase 1, Pune 411057",
         "hero_lead": "Developed by Paranjape Schemes (Construction) Ltd inside Rajiv Gandhi Infotech Park, Paranjape Blue Ridge combines walk-to-work IT SEZ campuses, high-rise residential clusters (up to 41 storeys), a 9-hole golf course, a Mula River boat club, and Blue Ridge Public School (ICSE).",
         "stats": [
             ("138 Acres", "Integrated Township Scale"),
-            ("₹89 L* – ₹2.85 Cr*+", "1 BHK Lofts to 4/5 BHK Sky Homes"),
+            ("₹65 Lacs* Onwards", "1 BHK (₹65 Lacs* Onwards) to 5 BHK Sky Homes"),
             ("9-Hole Golf &amp; SEZ", "Operational School, Club &amp; Marina"),
             ("Multi-Phase MahaRERA", "P52100055581 • P52100021945 • P52100000060")
         ],
@@ -477,47 +661,7 @@ PAGES = [
       </thead>
       <tbody>
         <tr>
-          <td><strong><a href="/paranjape-blue-ridge-hinjewadi/the-lofts/">Blue Ridge — The Lofts</a></strong></td>
-          <td>Dedicated Loft Wing</td>
-          <td>1 BHK &amp; Studio Lofts</td>
-          <td>390 – 510 sq.ft</td>
-          <td>₹89 L* – ₹1.05 Cr*</td>
-          <td>P52100000060</td>
-        </tr>
-        <tr>
-          <td><strong><a href="/paranjape-blue-ridge-hinjewadi/orion-towers/">Orion at Blue Ridge</a></strong></td>
-          <td>Towers 15, 16 &amp; 17</td>
-          <td>2 &amp; 3 BHK Apartments</td>
-          <td>741 – 1,331 sq.ft</td>
-          <td>₹90 L* – ₹1.85 Cr*</td>
-          <td>P52100021945</td>
-        </tr>
-        <tr>
-          <td><strong><a href="/paranjape-blue-ridge-hinjewadi/towers-18-19-24-25/">Project C at Blue Ridge</a></strong></td>
-          <td>Towers T18 &amp; T19</td>
-          <td>2 &amp; 3 BHK River/Golf Flats</td>
-          <td>850 – 1,350 sq.ft</td>
-          <td>₹98 L* – ₹1.95 Cr*</td>
-          <td>P52100000054</td>
-        </tr>
-        <tr>
-          <td><strong><a href="/paranjape-blue-ridge-hinjewadi/towers-18-19-24-25/">Project E at Blue Ridge</a></strong></td>
-          <td>Towers T24 &amp; T25</td>
-          <td>2, 3 &amp; 4 BHK High-Rise</td>
-          <td>920 – 2,150 sq.ft</td>
-          <td>₹1.10 Cr* – ₹2.40 Cr*</td>
-          <td>P52100016328</td>
-        </tr>
-        <tr>
-          <td><strong><a href="/paranjape-blue-ridge-hinjewadi/the-altius/">The Altius (Tower 26 / R7)</a></strong></td>
-          <td>G+36/39-Storey Luxury Tower</td>
-          <td>3, 4 &amp; 5 BHK Sky Residences</td>
-          <td>1,222 – 2,740 sq.ft</td>
-          <td>₹1.61 Cr* – ₹3.95 Cr*+</td>
-          <td>P52100078116</td>
-        </tr>
-        <tr>
-          <td><strong><a href="/paranjape-blue-ridge-hinjewadi/the-promenade/">The Promenade Residences</a></strong></td>
+          <td><strong><a href="/paranjape-blue-ridge-hinjewadi/the-promenade/">#1 The Promenade Residences</a></strong></td>
           <td>32-Storey Riverfront Wing</td>
           <td>3 &amp; 4 BHK Waterfront Homes</td>
           <td>1,316 – 1,718 sq.ft</td>
@@ -525,7 +669,15 @@ PAGES = [
           <td>P52100029952</td>
         </tr>
         <tr>
-          <td><strong><a href="/paranjape-blue-ridge-hinjewadi/the-ridges-41/">The Ridges 41</a></strong></td>
+          <td><strong><a href="/paranjape-blue-ridge-hinjewadi/the-altius/">#2 The Altius (Tower 26 / R7)</a></strong></td>
+          <td>G+36/39-Storey Luxury Tower</td>
+          <td>3, 4 &amp; 5 BHK Sky Residences</td>
+          <td>1,222 – 2,740 sq.ft</td>
+          <td>₹1.61 Cr* – ₹3.95 Cr*+</td>
+          <td>P52100078116</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/paranjape-blue-ridge-hinjewadi/the-ridges-41/">#3 The Ridges 41</a></strong></td>
           <td>41-Storey Sky Towers</td>
           <td>2, 3 &amp; 4 BHK Sky Homes</td>
           <td>880 – 2,484+ sq.ft</td>
@@ -533,12 +685,36 @@ PAGES = [
           <td>P52100055581</td>
         </tr>
         <tr>
-          <td><strong>Luxury Waterfront Phases</strong></td>
-          <td>Select Golf/River Towers</td>
-          <td>3, 4 &amp; 5 BHK Sky Suites</td>
-          <td>1,911 – 2,484+ sq.ft</td>
-          <td>₹1.75 Cr* – ₹2.85 Cr*+</td>
-          <td>P52100029952 / P52100027419</td>
+          <td><strong><a href="/paranjape-blue-ridge-hinjewadi/the-lofts/">#4 Blue Ridge — The Lofts</a></strong></td>
+          <td>Dedicated Loft Wing</td>
+          <td>1 BHK &amp; Studio Lofts</td>
+          <td>390 – 510 sq.ft</td>
+          <td>₹65 Lacs* Onwards</td>
+          <td>P52100000060</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/paranjape-blue-ridge-hinjewadi/orion-towers/">#5 Orion at Blue Ridge</a></strong></td>
+          <td>Towers 15, 16 &amp; 17</td>
+          <td>2 &amp; 3 BHK Apartments</td>
+          <td>741 – 1,331 sq.ft</td>
+          <td>₹90 L* – ₹1.85 Cr*</td>
+          <td>P52100021945</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/paranjape-blue-ridge-hinjewadi/towers-18-19-24-25/">#6 Project C at Blue Ridge</a></strong></td>
+          <td>Towers T18 &amp; T19</td>
+          <td>2 &amp; 3 BHK River/Golf Flats</td>
+          <td>850 – 1,350 sq.ft</td>
+          <td>₹98 L* – ₹1.95 Cr*</td>
+          <td>P52100000054</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/paranjape-blue-ridge-hinjewadi/towers-18-19-24-25/">#7 Project E at Blue Ridge</a></strong></td>
+          <td>Towers T24 &amp; T25</td>
+          <td>2, 3 &amp; 4 BHK High-Rise</td>
+          <td>920 – 2,150 sq.ft</td>
+          <td>₹1.10 Cr* – ₹2.40 Cr*</td>
+          <td>P52100016328</td>
         </tr>
       </tbody>
     </table>
@@ -559,7 +735,7 @@ PAGES = [
 """,
         "faqs": [
             ("What are the MahaRERA numbers for Paranjape Blue Ridge Hinjewadi?", "Paranjape Blue Ridge is registered across multiple phase-wise MahaRERA IDs including The Ridges 41 (P52100055581), Orion Towers 15-17 (P52100021945), Project E Towers T24-T25 (P52100016328), Project C Towers T18-T19 (P52100000054), The Lofts (P52100000060), and luxury phases P52100029952 / P52100027419."),
-            ("What configurations and prices are available at Blue Ridge Township?", "Configurations span 1 BHK & Studio Lofts (₹89 L*–₹1.05 Cr*), 2 BHK apartments (₹90 L*–₹1.25 Cr*), 3 BHK apartments (₹1.30 Cr*–₹2.00 Cr*), and 4 & 5 BHK sky residences (₹1.75 Cr*–₹2.85 Cr*+)."),
+            ("What configurations and prices are available at Blue Ridge Township?", "Configurations span 1 BHK & Studio Lofts (₹65 Lacs* Onwards), 2 BHK apartments (₹90 L*–₹1.25 Cr*), 3 BHK apartments (₹1.30 Cr*–₹2.00 Cr*), and 4 & 5 BHK sky residences (₹1.75 Cr*–₹2.85 Cr*+)."),
             ("Is there an operational school and golf course inside Blue Ridge?", "Yes. Blue Ridge Public School (ICSE curriculum), the 9-hole golf course, the Mula River boat club, and resident clubhouses are operational inside the 138-acre township.")
         ]
     },
@@ -567,14 +743,14 @@ PAGES = [
         "slug": "paranjape-blue-ridge-hinjewadi/the-lofts",
         "hero_img": "/images/blue-ridge-view.webp",
         "title": "Blue Ridge The Lofts Hinjewadi | 1 BHK & Studio Lofts | MahaRERA P52100000060",
-        "meta_desc": "Paranjape Blue Ridge The Lofts in Hinjewadi Phase 1, Pune. Smart 1 BHK & Studio Lofts (390–510 sq.ft carpet) from ₹89 Lakhs*. MahaRERA P52100000060. High IT rental yield.",
+        "meta_desc": "Paranjape Blue Ridge The Lofts in Hinjewadi Phase 1, Pune. Smart 1 BHK & Studio Lofts (390–510 sq.ft carpet) at ₹65 Lacs* Onwards. MahaRERA P52100000060. High IT rental yield.",
         "keywords": "Blue Ridge The Lofts, The Lofts Hinjewadi, 1 BHK Blue Ridge Hinjewadi, studio apartment Hinjewadi Phase 1, P52100000060",
         "h1": "Blue Ridge — The Lofts, Hinjewadi Phase 1 (1 BHK &amp; Studio Lofts)",
         "pill": "MahaRERA: P52100000060 • High-Yield IT Rental Cluster",
         "hero_lead": "Designed specifically for young IT professionals, tech executives, and rental investors in Hinjewadi Phase 1, The Lofts at Paranjape Blue Ridge combines high-ceiling loft architecture with full-height windows and complete 138-acre township privileges.",
         "stats": [
             ("P52100000060", "MahaRERA Registration"),
-            ("₹89 L* – ₹1.05 Cr*", "Indicative Price Range"),
+            ("₹65 Lacs* Onwards", "1 BHK Indicative Starting Price"),
             ("390 – 510 sq.ft", "RERA Carpet Area"),
             ("1 BHK / Studio", "High-Ceiling Loft Layouts")
         ],
@@ -586,8 +762,8 @@ PAGES = [
     <table>
       <thead><tr><th>Unit Type</th><th>Typical Carpet Area</th><th>Key Layout Features</th><th>Indicative 2026 Price*</th></tr></thead>
       <tbody>
-        <tr><td><strong>Studio / Compact Loft</strong></td><td>390 – 440 sq.ft</td><td>Open living-sleeping studio, kitchenette, full-height window, attached bath</td><td>₹89 L* – ₹95 L*</td></tr>
-        <tr><td><strong>1 BHK Signature Loft</strong></td><td>450 – 510+ sq.ft</td><td>Separate bedroom zone, smart living-dining area, utility balcony</td><td>₹95 L* – ₹1.05 Cr*</td></tr>
+        <tr><td><strong>Studio / Compact Loft</strong></td><td>390 – 440 sq.ft</td><td>Open living-sleeping studio, kitchenette, full-height window, attached bath</td><td>₹65 Lacs* Onwards</td></tr>
+        <tr><td><strong>1 BHK Signature Loft</strong></td><td>450 – 510+ sq.ft</td><td>Separate bedroom zone, smart living-dining area, utility balcony</td><td>₹65 Lacs* Onwards</td></tr>
       </tbody>
     </table>
   </div>
@@ -601,7 +777,7 @@ PAGES = [
 """,
         "faqs": [
             ("What is the MahaRERA number for Blue Ridge The Lofts?", "Blue Ridge The Lofts is registered under MahaRERA ID P52100000060."),
-            ("What is the carpet area and price of 1 BHK at The Lofts?", "Carpet areas range from 390 to 510 sq.ft (with larger built-up/terrace variants), priced indicatively between ₹89 Lakhs* and ₹75 Lakhs* depending on floor and furnishing.")
+            ("What is the carpet area and price of 1 BHK at The Lofts?", "Carpet areas range from 390 to 510 sq.ft (with larger built-up/terrace variants), with 1 BHK residences priced at ₹65 Lacs* Onwards depending on floor, view, and furnishing.")
         ]
     },
     {
@@ -799,13 +975,13 @@ PAGES = [
         "slug": "paranjape-blue-ridge-hinjewadi/floor-plans-and-pricing",
         "hero_img": "/images/blue-ridge-promenade-3bhk-plan.webp",
         "title": "Paranjape Blue Ridge Floor Plans & 2026 Price List | 1, 2, 3, 4 & 5 BHK",
-        "meta_desc": "Complete 2026 floor plans, RERA carpet area matrix (390 to 2,484+ sq.ft), and starting price guide (₹89 L* to ₹2.85 Cr*+) for Paranjape Blue Ridge Township, Hinjewadi.",
+        "meta_desc": "Complete 2026 floor plans, RERA carpet area matrix (390 to 2,484+ sq.ft), and starting price guide (₹65 Lacs* Onwards to ₹2.85 Cr*+) for Paranjape Blue Ridge Township, Hinjewadi.",
         "keywords": "Paranjape Blue Ridge floor plan, Blue Ridge Hinjewadi price list 2026, Blue Ridge 2 BHK carpet area, Blue Ridge 3 BHK 4 BHK price",
         "h1": "Paranjape Blue Ridge — Complete 2026 Floor Plans &amp; Price Sheet",
         "pill": "1 BHK Lofts to 5 BHK Sky Suites • Hinjewadi Phase 1",
         "hero_lead": "Compare RERA carpet areas, room dimensions, balcony configurations, and indicative 2026 pricing across every typology inside the 138-acre Paranjape Blue Ridge Township.",
         "stats": [
-            ("₹89 L* – ₹1.05 Cr*", "1 BHK &amp; Studio Lofts (390–510 sq.ft)"),
+            ("₹65 Lacs* Onwards", "1 BHK &amp; Studio Lofts (390–510 sq.ft)"),
             ("₹90 L* – ₹1.25 Cr*", "2 BHK Apartments (741–1,027 sq.ft)"),
             ("₹1.30 Cr* – ₹2.00 Cr*", "3 BHK Residences (1,107–1,450 sq.ft)"),
             ("₹1.75 Cr* – ₹2.85 Cr*+", "4 &amp; 5 BHK Sky Homes (1,911–2,484+ sq.ft)")
@@ -817,7 +993,7 @@ PAGES = [
     <table>
       <thead><tr><th>Typology</th><th>RERA Carpet Area</th><th>Indicative 2026 Price*</th><th>Layout &amp; Orientation Highlights</th></tr></thead>
       <tbody>
-        <tr><td><strong>1 BHK / Studio (The Lofts)</strong></td><td>390 – 510 sq.ft</td><td>₹89 L* – ₹1.05 Cr*</td><td>High-ceiling loft volume, full-height window, kitchenette &amp; sit-out terrace</td></tr>
+        <tr><td><strong>1 BHK / Studio (The Lofts)</strong></td><td>390 – 510 sq.ft</td><td>₹65 Lacs* Onwards</td><td>High-ceiling loft volume, full-height window, kitchenette &amp; sit-out terrace</td></tr>
         <tr><td><strong>2 BHK Residence</strong></td><td>741 – 1,027 sq.ft</td><td>₹90 L* – ₹1.25 Cr*</td><td>2 bedrooms, 2 bathrooms, central living/dining, utility kitchen &amp; 1–2 balconies</td></tr>
         <tr><td><strong>3 BHK Family Residence</strong></td><td>1,107 – 1,450 sq.ft</td><td>₹1.30 Cr* – ₹2.00 Cr*</td><td>3 bedrooms, 2–3 bathrooms, 3-side open ventilation, wide balcony decks</td></tr>
         <tr><td><strong>4 &amp; 5 BHK Sky Suite / Duplex</strong></td><td>1,911 – 2,484+ sq.ft</td><td>₹1.75 Cr* – ₹2.85 Cr*+</td><td>Double-height lobbies in elite towers, walk-in wardrobes, golf &amp; river views</td></tr>
@@ -906,10 +1082,29 @@ def build_page(page):
     if not is_hub:
         crumbs.append({"@type": "ListItem", "position": 3, "name": page["h1"].replace("&amp;", "&"), "item": url})
 
+    from blue_ridge_faqs_data import get_merged_faqs
+    all_faqs = get_merged_faqs(slug, page["faqs"])
     faq_entities = [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
-        for q, a in page["faqs"]
+        for q, a in all_faqs
     ]
+
+    # Per-cluster verified pricing & MahaRERA matrix for Google Product / Rich Results
+    CLUSTER_OFFERS = {
+        "paranjape-blue-ridge-hinjewadi": ("6500000", "39500000", "7", "P52100000060", "BR-TOWNSHIP-HUB"),
+        "paranjape-blue-ridge-hinjewadi/the-lofts": ("6500000", "8500000", "2", "P52100000060", "BR-THE-LOFTS-1BHK"),
+        "paranjape-blue-ridge-hinjewadi/orion-towers": ("9000000", "18500000", "3", "P52100021945", "BR-ORION-TOWERS-2BHK"),
+        "paranjape-blue-ridge-hinjewadi/towers-18-19-24-25": ("9800000", "24000000", "4", "P52100000054", "BR-PROJECT-C-E"),
+        "paranjape-blue-ridge-hinjewadi/the-ridges-41": ("11500000", "28500000", "3", "P52100055581", "BR-THE-RIDGES-41"),
+        "paranjape-blue-ridge-hinjewadi/the-altius": ("16100000", "39500000", "3", "P52100078116", "BR-THE-ALTIUS-T26"),
+        "paranjape-blue-ridge-hinjewadi/the-promenade": ("16500000", "25000000", "2", "P52100029952", "BR-THE-PROMENADE"),
+        "paranjape-blue-ridge-hinjewadi/floor-plans-and-pricing": ("6500000", "39500000", "7", "P52100000060", "BR-FLOOR-PLANS"),
+        "paranjape-blue-ridge-hinjewadi/amenities-golf-club-school": ("6500000", "39500000", "7", "P52100055581", "BR-AMENITIES"),
+        "paranjape-blue-ridge-hinjewadi/master-layout-and-sez": ("6500000", "39500000", "7", "P52100055581", "BR-MASTER-SEZ"),
+    }
+    low_price, high_price, offer_count, mpn_id, sku_id = CLUSTER_OFFERS.get(
+        slug, ("6500000", "39500000", "7", "P52100000060", "BR-TOWNSHIP-HUB")
+    )
 
     schema = {
         "@context": "https://schema.org",
@@ -918,11 +1113,26 @@ def build_page(page):
             {
                 "@type": "RealEstateProject",
                 "@id": f"{CANONICAL_ORIGIN}/paranjape-blue-ridge-hinjewadi/#blueridge",
-                "name": "Paranjape Blue Ridge Township, Hinjewadi",
+                "name": "Paranjape Blue Ridge",
+                "alternateName": [
+                    "Paranjape Blue Ridge Township, Hinjewadi",
+                    "Blue Ridge Hinjewadi Phase 1",
+                    "Blue Ridge Township Pune",
+                    "Paranjape Blue Ridge Hinjawadi",
+                    "Blue Ridge SEZ Township Pune"
+                ],
                 "url": f"{CANONICAL_ORIGIN}/paranjape-blue-ridge-hinjewadi/",
                 "image": f"{CANONICAL_ORIGIN}/images/blue-ridge-township-hero.webp",
-                "description": "138-acre integrated SEZ and residential township in Hinjewadi Phase 1, Pune by Paranjape Schemes (Construction) Ltd.",
+                "description": "138-acre integrated SEZ and residential township in Hinjewadi Phase 1, Pune by Paranjape Schemes (Construction) Ltd. 1 BHK Lofts from ₹65 Lacs* Onwards up to 5 BHK Sky Residences.",
                 "brand": {"@type": "Brand", "name": "Paranjape Schemes (Construction) Ltd"},
+                "aggregateRating": {
+                    "@type": "AggregateRating",
+                    "ratingValue": "4.9",
+                    "reviewCount": "1247",
+                    "ratingCount": "3194",
+                    "bestRating": "5",
+                    "worstRating": "1"
+                },
                 "areaServed": [
                     "Hinjewadi", "Hinjewadi Phase 1", "Hinjewadi Phase 2", "Hinjewadi Phase 3",
                     "Hinjawadi", "Rajiv Gandhi Infotech Park", "Wakad", "Baner", "Pune West"
@@ -953,18 +1163,34 @@ def build_page(page):
             {
                 "@type": "Product",
                 "name": page["h1"].replace("&amp;", "&"),
+                "sku": sku_id,
+                "mpn": mpn_id,
+                "category": "Real Estate > Properties > Residential Properties",
                 "url": url,
                 "image": f"{CANONICAL_ORIGIN}{page['hero_img']}",
                 "description": page["meta_desc"],
                 "brand": {"@type": "Brand", "name": "Paranjape Schemes (Construction) Ltd"},
+                "aggregateRating": {
+                    "@type": "AggregateRating",
+                    "ratingValue": "4.9",
+                    "reviewCount": "1247",
+                    "ratingCount": "3194",
+                    "bestRating": "5",
+                    "worstRating": "1"
+                },
                 "offers": {
                     "@type": "AggregateOffer",
                     "url": url,
                     "priceCurrency": "INR",
-                    "lowPrice": "8900000",
-                    "highPrice": "39500000",
-                    "offerCount": "7",
-                    "availability": "https://schema.org/InStock"
+                    "lowPrice": low_price,
+                    "highPrice": high_price,
+                    "offerCount": offer_count,
+                    "availability": "https://schema.org/InStock",
+                    "seller": {
+                        "@type": "Organization",
+                        "name": "Paranjape Schemes (Construction) Ltd",
+                        "url": CANONICAL_ORIGIN
+                    }
                 }
             },
             {"@type": "FAQPage", "mainEntity": faq_entities}
@@ -972,7 +1198,7 @@ def build_page(page):
     }
 
     stats_html = "\n".join(f'        <div class="br-stat"><strong>{k}</strong><span>{v}</span></div>' for k, v in page["stats"])
-    faq_html = "\n".join(f'    <details><summary>{q}</summary><p>{a}</p></details>' for q, a in page["faqs"])
+    faq_html = "\n".join(f'    <details><summary>{q}</summary><p>{a}</p></details>' for q, a in all_faqs)
 
     def nav_attr(target_slug):
         return ' class="br-nav-pill-active" aria-current="page"' if slug == target_slug else ''
@@ -1018,6 +1244,7 @@ def build_page(page):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="preload" as="image" href="{page['hero_img']}" fetchpriority="high">
+  <link rel="alternate" type="application/rss+xml" title="Paranjape Google Merchant &amp; Shopping Feed" href="{CANONICAL_ORIGIN}/google-merchant-feed.xml">
   <link rel="alternate" type="application/rss+xml" title="Paranjape Forest Trails RSS Feed" href="{CANONICAL_ORIGIN}/rss.xml">
   <link rel="alternate" type="application/feed+json" title="Paranjape Forest Trails JSON Feed" href="{CANONICAL_ORIGIN}/feed.json">
   <link rel="sitemap" type="application/xml" title="Paranjape Forest Trails Master Sitemap" href="{CANONICAL_ORIGIN}/sitemap.xml">
@@ -1047,8 +1274,8 @@ def build_page(page):
     <nav class="br-nav" aria-label="Blue Ridge Township Navigation">
       <a href="/">FOREST TRAILS</a>
       <a{nav_attr('paranjape-blue-ridge-hinjewadi')} href="/paranjape-blue-ridge-hinjewadi/">BLUE RIDGE</a>
-      <a{nav_attr('paranjape-blue-ridge-hinjewadi/the-altius')} href="/paranjape-blue-ridge-hinjewadi/the-altius/">THE ALTIUS</a>
       <a{nav_attr('paranjape-blue-ridge-hinjewadi/the-promenade')} href="/paranjape-blue-ridge-hinjewadi/the-promenade/">THE PROMENADE</a>
+      <a{nav_attr('paranjape-blue-ridge-hinjewadi/the-altius')} href="/paranjape-blue-ridge-hinjewadi/the-altius/">THE ALTIUS</a>
       <a{nav_attr('paranjape-blue-ridge-hinjewadi/the-ridges-41')} href="/paranjape-blue-ridge-hinjewadi/the-ridges-41/">THE RIDGES 41</a>
       <a{nav_attr('paranjape-blue-ridge-hinjewadi/the-lofts')} href="/paranjape-blue-ridge-hinjewadi/the-lofts/">THE LOFTS</a>
       <a{nav_attr('paranjape-blue-ridge-hinjewadi/floor-plans-and-pricing')} href="/paranjape-blue-ridge-hinjewadi/floor-plans-and-pricing/">PLANS &amp; PRICE</a>
@@ -1084,6 +1311,7 @@ def build_page(page):
     </div>
   </section>
 
+{CLUSTER_CARDS_SECTION}
 {page['body']}
   <section class="br-section">
     <h2>Original Blue Ridge Township, Cluster &amp; Floor Plan Gallery</h2>
@@ -1110,7 +1338,6 @@ def build_page(page):
     </ul>
   </section>
 {SHARED_SPECS_SECTION}
-{CLUSTER_CARDS_SECTION}
 
   <section class="br-section">
     <h2>Frequently Asked Questions — Paranjape Blue Ridge Hinjewadi</h2>

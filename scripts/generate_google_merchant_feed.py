@@ -363,6 +363,111 @@ INVENTORY = [
         "product_type": "Lifestyle > Sports Academy > Equestrian Training",
         "mpn": "PFT-AMENITY-EA",
         "labels": ["Township Amenities", "Equestrian Academy", "Horse Riding", "Adventure", "Paranjape Forest Trails"]
+    },
+    # ─── Paranjape Blue Ridge Township, Hinjewadi Phase 1 (138 Acres) ─────────
+    {
+        "id": "BR-THE-LOFTS-1BHK",
+        "title": "Paranjape Blue Ridge The Lofts 1 BHK & Studio Apartment Hinjewadi Phase 1 — MahaRERA P52100000060",
+        "description": "High-ceiling 1 BHK & Studio Lofts (390-510 sq.ft carpet) inside 138-acre Paranjape Blue Ridge Township, Hinjewadi Phase 1, Pune. Starting ₹65 Lacs* Onwards. Walk-to-work IT SEZ, 9-hole golf course, Metro Line 3 access, strong corporate rental yield.",
+        "link": f"{DOMAIN}/paranjape-blue-ridge-hinjewadi/the-lofts/",
+        "image": f"{DOMAIN}/images/blue-ridge-view.webp",
+        "additional_images": [f"{DOMAIN}/images/blue-ridge-township-hero.webp", f"{DOMAIN}/images/blue-ridge-golf-pathway.webp"],
+        "price": "6500000.00 INR",
+        "category": "Real Estate > Properties > Residential Properties",
+        "product_type": "Real Estate > Residential > 1 BHK & Studio Lofts",
+        "mpn": "P52100000060",
+        "labels": ["MahaRERA Registered", "Hinjewadi Phase 1", "1 BHK Flats", "The Lofts", "Paranjape Blue Ridge"]
+    },
+    {
+        "id": "BR-ORION-TOWERS-2BHK",
+        "title": "Paranjape Blue Ridge Orion Towers 15-17 Ready 2 & 3 BHK Hinjewadi Phase 1 — MahaRERA P52100021945",
+        "description": "Ready-to-move 2 & 3 BHK apartments (741-1,331 sq.ft carpet) in Orion Towers 15, 16 & 17 at Paranjape Blue Ridge, Hinjewadi Phase 1. Starting ₹90 L* onwards with operational clubhouse, ICSE school, and IT SEZ connectivity.",
+        "link": f"{DOMAIN}/paranjape-blue-ridge-hinjewadi/orion-towers/",
+        "image": f"{DOMAIN}/images/blue-ridge-life-1.webp",
+        "additional_images": [f"{DOMAIN}/images/blue-ridge-township-hero.webp", f"{DOMAIN}/images/blue-ridge-master-layout.webp"],
+        "price": "9000000.00 INR",
+        "category": "Real Estate > Properties > Residential Properties",
+        "product_type": "Real Estate > Residential > 2 & 3 BHK Apartments",
+        "mpn": "P52100021945",
+        "labels": ["MahaRERA Registered", "Hinjewadi Phase 1", "Ready Possession", "Orion Towers", "Paranjape Blue Ridge"]
+    },
+    {
+        "id": "BR-PROJECT-C-T18-19",
+        "title": "Paranjape Blue Ridge Project C Towers 18 & 19 Golf & River 2-3 BHK — MahaRERA P52100000054",
+        "description": "Golf course and Mula river-facing 2 & 3 BHK residences (850-1,350 sq.ft carpet) in Project C (Towers 18 & 19), Paranjape Blue Ridge Hinjewadi Phase 1. Starting ₹98 L* onwards.",
+        "link": f"{DOMAIN}/paranjape-blue-ridge-hinjewadi/towers-18-19-24-25/",
+        "image": f"{DOMAIN}/images/blue-ridge-life-2.webp",
+        "additional_images": [f"{DOMAIN}/images/blue-ridge-golf-pathway.webp", f"{DOMAIN}/images/blue-ridge-township-hero.webp"],
+        "price": "9800000.00 INR",
+        "category": "Real Estate > Properties > Residential Properties",
+        "product_type": "Real Estate > Residential > Golf & River View Apartments",
+        "mpn": "P52100000054",
+        "labels": ["MahaRERA Registered", "Hinjewadi Phase 1", "2 & 3 BHK Apartments", "Project C T18-19", "Paranjape Blue Ridge"]
+    },
+    {
+        "id": "BR-PROJECT-E-T24-25",
+        "title": "Paranjape Blue Ridge Project E Towers 24 & 25 High-Rise 2-4 BHK — MahaRERA P52100016328",
+        "description": "High-rise 2, 3 & 4 BHK apartments (920-2,150 sq.ft carpet) in Project E (Towers 24 & 25), Paranjape Blue Ridge Township, Hinjewadi Phase 1. Starting ₹1.10 Cr* onwards.",
+        "link": f"{DOMAIN}/paranjape-blue-ridge-hinjewadi/towers-18-19-24-25/",
+        "image": f"{DOMAIN}/images/blue-ridge-life-3.webp",
+        "additional_images": [f"{DOMAIN}/images/blue-ridge-master-layout.webp", f"{DOMAIN}/images/blue-ridge-township-hero.webp"],
+        "price": "11000000.00 INR",
+        "category": "Real Estate > Properties > Residential Properties",
+        "product_type": "Real Estate > Residential > High-Rise Apartments",
+        "mpn": "P52100016328",
+        "labels": ["MahaRERA Registered", "Hinjewadi Phase 1", "2-4 BHK Apartments", "Project E T24-25", "Paranjape Blue Ridge"]
+    },
+    {
+        "id": "BR-THE-RIDGES-41",
+        "title": "The Ridges 41 at Paranjape Blue Ridge 41-Storey 2-4 BHK Sky Homes — MahaRERA P52100055581",
+        "description": "Iconic 41-storey sky towers offering 2, 3 & 4 BHK apartments (880-2,484+ sq.ft carpet) inside Paranjape Blue Ridge, Hinjewadi Phase 1. Starting ₹1.15 Cr* onwards with panoramic golf & valley views.",
+        "link": f"{DOMAIN}/paranjape-blue-ridge-hinjewadi/the-ridges-41/",
+        "image": f"{DOMAIN}/images/blue-ridge-ridges-41.webp",
+        "additional_images": [f"{DOMAIN}/images/blue-ridge-township-hero.webp", f"{DOMAIN}/images/blue-ridge-golf-pathway.webp"],
+        "price": "11500000.00 INR",
+        "category": "Real Estate > Properties > Residential Properties",
+        "product_type": "Real Estate > Residential > Luxury Sky Towers",
+        "mpn": "P52100055581",
+        "labels": ["MahaRERA Registered", "Hinjewadi Phase 1", "41-Storey Towers", "The Ridges 41", "Paranjape Blue Ridge"]
+    },
+    {
+        "id": "BR-THE-ALTIUS-T26",
+        "title": "The Altius Tower 26 R7 at Paranjape Blue Ridge 3, 4 & 5 BHK — MahaRERA P52100078116",
+        "description": "Flagship G+36/39-storey Mivan luxury tower offering 3-side open 3, 4 & 5 BHK sky residences (1,222-2,740 sq.ft carpet) overlooking Pinewoods Golf Course in Blue Ridge Hinjewadi Phase 1. Starting ₹1.61 Cr* onwards.",
+        "link": f"{DOMAIN}/paranjape-blue-ridge-hinjewadi/the-altius/",
+        "image": f"{DOMAIN}/images/blue-ridge-the-altius.webp",
+        "additional_images": [f"{DOMAIN}/images/blue-ridge-altius-gallery-1.webp", f"{DOMAIN}/images/blue-ridge-altius-gallery-2.webp"],
+        "price": "16100000.00 INR",
+        "category": "Real Estate > Properties > Residential Properties",
+        "product_type": "Real Estate > Residential > Ultra-Luxury Apartments",
+        "mpn": "P52100078116",
+        "labels": ["MahaRERA Registered", "Hinjewadi Phase 1", "3-5 BHK Luxury", "The Altius", "Paranjape Blue Ridge"]
+    },
+    {
+        "id": "BR-THE-PROMENADE",
+        "title": "The Promenade at Paranjape Blue Ridge Riverfront 3 & 4 BHK — MahaRERA P52100029952",
+        "description": "32-storey Mula riverfront luxury wing with 3 apartments per floor and 3-meter ceiling heights (1,316-1,718 sq.ft carpet) inside Paranjape Blue Ridge Hinjewadi Phase 1. Starting ₹1.65 Cr* onwards.",
+        "link": f"{DOMAIN}/paranjape-blue-ridge-hinjewadi/the-promenade/",
+        "image": f"{DOMAIN}/images/blue-ridge-the-promenade.webp",
+        "additional_images": [f"{DOMAIN}/images/blue-ridge-promenade-3bhk-plan.webp", f"{DOMAIN}/images/blue-ridge-promenade-4bhk-plan.webp"],
+        "price": "16500000.00 INR",
+        "category": "Real Estate > Properties > Residential Properties",
+        "product_type": "Real Estate > Residential > Riverfront Apartments",
+        "mpn": "P52100029952",
+        "labels": ["MahaRERA Registered", "Hinjewadi Phase 1", "Riverfront 3-4 BHK", "The Promenade", "Paranjape Blue Ridge"]
+    },
+    {
+        "id": "BR-TOWNSHIP-HUB",
+        "title": "Paranjape Blue Ridge Township Hinjewadi Phase 1 — 1 to 5 BHK Homes (₹65 Lacs* Onwards)",
+        "description": "138-acre integrated IT SEZ & residential township in Rajiv Gandhi Infotech Park, Hinjewadi Phase 1, Pune. 1 BHK Lofts ₹65 Lacs* Onwards up to 5 BHK Sky Homes, 9-hole golf course, Boat Club & ICSE School.",
+        "link": f"{DOMAIN}/paranjape-blue-ridge-hinjewadi/",
+        "image": f"{DOMAIN}/images/blue-ridge-township-hero.webp",
+        "additional_images": [f"{DOMAIN}/images/blue-ridge-master-layout.webp", f"{DOMAIN}/images/blue-ridge-golf-pathway.webp"],
+        "price": "6500000.00 INR",
+        "category": "Real Estate > Properties > Residential Properties",
+        "product_type": "Real Estate > Residential > Integrated Township",
+        "mpn": "P52100000060",
+        "labels": ["MahaRERA Registered", "Hinjewadi Phase 1", "1-5 BHK Township", "Township Hub", "Paranjape Blue Ridge"]
     }
 ]
 

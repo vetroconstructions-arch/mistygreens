@@ -16,6 +16,7 @@
   "scripts": {
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && cp -r dist/* .",
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "harden": "python3 scripts/run_master_hardening_pipeline.py",
     "prepare": "husky"
   }
 }

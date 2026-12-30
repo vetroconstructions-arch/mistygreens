@@ -22,6 +22,9 @@ const CANONICAL_ORIGIN = "https://www.paranjapetownship.com";
 
 // Permanent canonical routing for legacy enclaves & facilities
 const PERMALINK_REDIRECTS = {
+  "/paranjape-blue-ridge": "/paranjape-blue-ridge-hinjewadi/",
+  "/blue-ridge": "/paranjape-blue-ridge-hinjewadi/",
+  "/blue-ridge-hinjewadi": "/paranjape-blue-ridge-hinjewadi/",
   "/misty-greens": "/paranjape-forest-trails-township-bhugaon-misty-greens/",
   "/the-rivolo": "/paranjape-forest-trails-township-bhugaon-rivolo-residences/",
   "/rivolo-residences": "/paranjape-forest-trails-township-bhugaon-rivolo-residences/",
@@ -130,16 +133,22 @@ const KEYWORD_ROUTES = {
   "/paranjape-forest-trails-township-bhugaon-location-proximity": `Forest Trails location proximity, Bhugaon near Chandani Chowk, Bhugaon near Bavdhan, Bhugaon near Kothrud, ${BRAND_KW}`,
   // ─── Paranjape Schemes Full Brand + Project Ecosystem ────────────────────────
   "/paranjape-schemes-all-projects-pune": `Paranjape Schemes Pune, all Paranjape projects 2026, Paranjape Schemes Construction, Paranjape builder Pune, Paranjape real estate Pune, Paranjape projects list, best builder Pune, Paranjape Schemes review 2026, ${BRAND_KW}`,
-  "/paranjape-blue-ridge-hinjewadi": `Paranjape Blue Ridge, Blue Ridge Hinjewadi Pune, Blue Ridge Hinjawadi Phase 1, Paranjape Blue Ridge price 2026, Rajiv Gandhi Infotech Park flats, ${BRAND_KW}`,
-  "/paranjape-blue-ridge-hinjewadi/the-altius": `The Altius Blue Ridge, Paranjape The Altius Hinjewadi, Tower 26 R7 Blue Ridge, 3 BHK 4 BHK 5 BHK Hinjewadi Phase 1, P52100078116`,
-  "/paranjape-blue-ridge-hinjewadi/the-promenade": `The Promenade Blue Ridge, Paranjape The Promenade Hinjewadi, Mula riverfront 3 BHK 4 BHK Pune, P52100029952`,
-  "/paranjape-blue-ridge-hinjewadi/the-ridges-41": `The Ridges 41 Blue Ridge, 41 storey tower Hinjewadi Phase 1, 2 BHK 3 BHK 4 BHK Blue Ridge, P52100055581`,
-  "/paranjape-blue-ridge-hinjewadi/the-lofts": `Blue Ridge The Lofts, 1 BHK Hinjewadi Phase 1, Studio apartment Rajiv Gandhi Infotech Park, Hinjewadi rental yield, P52100000060`,
-  "/paranjape-blue-ridge-hinjewadi/orion-towers": `Blue Ridge Orion Towers 15 16 17, 2 BHK 3 BHK ready resale Hinjewadi Phase 1, P52100021945`,
-  "/paranjape-blue-ridge-hinjewadi/towers-18-19-24-25": `Blue Ridge Project C Project E, Towers 18 19 24 25 Hinjewadi, P52100000054, P52100016328`,
-  "/paranjape-blue-ridge-hinjewadi/floor-plans-and-pricing": `Paranjape Blue Ridge floor plan, Blue Ridge Hinjewadi price list 2026, Blue Ridge carpet area brochure`,
-  "/paranjape-blue-ridge-hinjewadi/amenities-golf-club-school": `Blue Ridge 9 hole golf course, Blue Ridge Public School ICSE, Blue Ridge Boat Club Hinjewadi amenities`,
-  "/paranjape-blue-ridge-hinjewadi/master-layout-and-sez": `Paranjape Blue Ridge master layout plan, Blue Ridge IT SEZ Hinjewadi Phase 1, Metro Line 3 connectivity`,
+  "/paranjape-blue-ridge-hinjewadi": `Paranjape Blue Ridge, Blue Ridge Hinjewadi Pune, Blue Ridge Hinjawadi Phase 1, Paranjape Blue Ridge price 2026, Blue Ridge 1 BHK 65 Lacs, Blue Ridge 2 BHK 3 BHK 4 BHK 5 BHK, Blue Ridge resale flats, Rajiv Gandhi Infotech Park flats, Blue Ridge MahaRERA, ${BRAND_KW}`,
+  "/paranjape-blue-ridge-hinjewadi/the-altius": `The Altius Blue Ridge, Paranjape The Altius Hinjewadi, Tower 26 R7 Blue Ridge, 3 BHK 4 BHK 5 BHK Hinjewadi Phase 1, The Altius price 2026, The Altius floor plan, P52100078116`,
+  "/paranjape-blue-ridge-hinjewadi/the-promenade": `The Promenade Blue Ridge, Paranjape The Promenade Hinjewadi, Mula riverfront 3 BHK 4 BHK Pune, The Promenade price 2026, The Promenade floor plan, P52100029952`,
+  "/paranjape-blue-ridge-hinjewadi/the-ridges-41": `The Ridges 41 Blue Ridge, 41 storey tower Hinjewadi Phase 1, 2 BHK 3 BHK 4 BHK Blue Ridge, The Ridges 41 price list 2026, The Ridges 41 floor plan, P52100055581`,
+  "/paranjape-blue-ridge-hinjewadi/the-lofts": `Blue Ridge The Lofts, 1 BHK Blue Ridge 65 Lacs Onwards, 1 BHK Hinjewadi Phase 1, Studio apartment Rajiv Gandhi Infotech Park, Hinjewadi 1 BHK rental yield, The Lofts resale, P52100000060`,
+  "/paranjape-blue-ridge-hinjewadi/orion-towers": `Blue Ridge Orion Towers 15 16 17, 2 BHK 3 BHK ready resale Hinjewadi Phase 1, Orion at Blue Ridge price 2026, Blue Ridge ready to move flats, P52100021945`,
+  "/paranjape-blue-ridge-hinjewadi/towers-18-19-24-25": `Blue Ridge Project C Project E, Towers 18 19 24 25 Hinjewadi, Blue Ridge golf view flats, Blue Ridge riverfront apartments, P52100000054, P52100016328`,
+  "/paranjape-blue-ridge-hinjewadi/floor-plans-and-pricing": `Paranjape Blue Ridge floor plan, Blue Ridge Hinjewadi price list 2026, Blue Ridge 1 BHK 65 Lacs price, Blue Ridge carpet area brochure PDF, Blue Ridge cost sheet`,
+  "/paranjape-blue-ridge-hinjewadi/amenities-golf-club-school": `Blue Ridge 9 hole golf course, Blue Ridge Public School ICSE, Blue Ridge Boat Club Hinjewadi amenities, Pinewoods golf course Pune`,
+  "/paranjape-blue-ridge-hinjewadi/master-layout-and-sez": `Paranjape Blue Ridge master layout plan, Blue Ridge IT SEZ Hinjewadi Phase 1, Metro Line 3 Hinjewadi connectivity, Blue Ridge township map`,
+  "/paranjape-blue-ridge-hinjewadi/1-bhk-flats": `1 BHK Paranjape Blue Ridge, Blue Ridge Hinjewadi 1 BHK 65 Lacs Onwards, Blue Ridge Hinjawadi 1 BHK, The Lofts studio apartment, P52100000060`,
+  "/paranjape-blue-ridge-hinjewadi/2-bhk-flats": `2 BHK Paranjape Blue Ridge, Blue Ridge Hinjewadi 2 BHK price 2026, Blue Ridge Hinjawadi 2 BHK resale, Orion Towers 2 BHK, Ridges 41 2 BHK`,
+  "/paranjape-blue-ridge-hinjewadi/3-bhk-flats": `3 BHK Paranjape Blue Ridge, Blue Ridge Hinjewadi 3 BHK price 2026, Blue Ridge Hinjawadi 3 BHK, The Altius 3 BHK, The Promenade 3 BHK`,
+  "/paranjape-blue-ridge-hinjewadi/4-5-bhk-luxury": `4 BHK 5 BHK Paranjape Blue Ridge, Blue Ridge luxury sky residences Hinjewadi, The Altius Tower 26, The Promenade riverfront, P52100078116`,
+  "/paranjape-blue-ridge-hinjewadi/resale-and-ready-to-move": `Paranjape Blue Ridge resale flats, Blue Ridge Hinjewadi ready to move, Blue Ridge rent vs buy, Hinjawadi Phase 1 resale 2026`,
+  "/paranjape-blue-ridge-hinjewadi/maharera-and-reviews": `Paranjape Blue Ridge MahaRERA number, Blue Ridge Hinjewadi reviews 2026, Blue Ridge possession status, P52100055581 P52100078116`,
   "/paranjape-athashri-pune-projects": `Paranjape Athashri, Athashri Pune, Athashri senior living, Paranjape senior living Pune, retirement homes Pune, Athashri Bhugaon, Athashri price 2026, senior citizen apartments Pune, ${BRAND_KW}`,
   "/paranjape-aspire-pune": `Paranjape Aspire, Aspire Pune, Paranjape Aspire price 2026, affordable flats Pune Paranjape, 1BHK Pune Paranjape, 2BHK affordable Pune, Paranjape Schemes affordable housing, ${BRAND_KW}`,
   "/paranjape-schemes-wakad-pune": `Paranjape Schemes Wakad, Paranjape Wakad, Paranjape projects Wakad Pune, 2BHK Wakad Pune, Paranjape builder Wakad, flats Wakad Paranjape 2026, ${BRAND_KW}`,
@@ -271,75 +280,7 @@ const KEYWORD_ROUTES = {
   "/1bhk-near-wakad": `1BHK near Wakad, 1BHK flat near Wakad Pune, buy 1BHK near Wakad, 1BHK price near Wakad 2026, 1BHK apartment near Wakad, ready to move 1BHK near Wakad, 2BHK 3BHK near Wakad Pune, Forest Trails 1BHK Wakad, Paranjape 1BHK near Wakad, RERA 1BHK near Wakad, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
   "/1bhk-near-baner": `1BHK near Baner, 1BHK flat near Baner Pune, buy 1BHK near Baner, 1BHK price near Baner 2026, 1BHK apartment near Baner, ready to move 1BHK near Baner, 2BHK 3BHK near Baner Pune, Forest Trails 1BHK Baner, Paranjape 1BHK near Baner, RERA 1BHK near Baner, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
   "/1bhk-near-pashan": `1BHK near Pashan, 1BHK flat near Pashan Pune, buy 1BHK near Pashan, 1BHK price near Pashan 2026, 1BHK apartment near Pashan, ready to move 1BHK near Pashan, 2BHK 3BHK near Pashan Pune, Forest Trails 1BHK Pashan, Paranjape 1BHK near Pashan, RERA 1BHK near Pashan, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/2bhk-near-bavdhan": `2BHK near Bavdhan, 2BHK flat near Bavdhan Pune, buy 2BHK near Bavdhan, 2BHK price near Bavdhan 2026, 2BHK apartment near Bavdhan, ready to move 2BHK near Bavdhan, 2BHK 3BHK near Bavdhan Pune, Forest Trails 2BHK Bavdhan, Paranjape 2BHK near Bavdhan, RERA 2BHK near Bavdhan, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/2bhk-near-paud-road": `2BHK near Paud Road, 2BHK flat near Paud Road Pune, buy 2BHK near Paud Road, 2BHK price near Paud Road 2026, 2BHK apartment near Paud Road, ready to move 2BHK near Paud Road, 2BHK 3BHK near Paud Road Pune, Forest Trails 2BHK Paud Road, Paranjape 2BHK near Paud Road, RERA 2BHK near Paud Road, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/2bhk-near-aundh": `2BHK near Aundh, 2BHK flat near Aundh Pune, buy 2BHK near Aundh, 2BHK price near Aundh 2026, 2BHK apartment near Aundh, ready to move 2BHK near Aundh, 2BHK 3BHK near Aundh Pune, Forest Trails 2BHK Aundh, Paranjape 2BHK near Aundh, RERA 2BHK near Aundh, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/2bhk-near-warje": `2BHK near Warje, 2BHK flat near Warje Pune, buy 2BHK near Warje, 2BHK price near Warje 2026, 2BHK apartment near Warje, ready to move 2BHK near Warje, 2BHK 3BHK near Warje Pune, Forest Trails 2BHK Warje, Paranjape 2BHK near Warje, RERA 2BHK near Warje, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/2bhk-near-karve-nagar": `2BHK near Karve Nagar, 2BHK flat near Karve Nagar Pune, buy 2BHK near Karve Nagar, 2BHK price near Karve Nagar 2026, 2BHK apartment near Karve Nagar, ready to move 2BHK near Karve Nagar, 2BHK 3BHK near Karve Nagar Pune, Forest Trails 2BHK Karve Nagar, Paranjape 2BHK near Karve Nagar, RERA 2BHK near Karve Nagar, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/2bhk-near-shivaji-nagar": `2BHK near Shivaji Nagar, 2BHK flat near Shivaji Nagar Pune, buy 2BHK near Shivaji Nagar, 2BHK price near Shivaji Nagar 2026, 2BHK apartment near Shivaji Nagar, ready to move 2BHK near Shivaji Nagar, 2BHK 3BHK near Shivaji Nagar Pune, Forest Trails 2BHK Shivaji Nagar, Paranjape 2BHK near Shivaji Nagar, RERA 2BHK near Shivaji Nagar, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/2bhk-near-hinjewadi": `2BHK near Hinjewadi, 2BHK flat near Hinjewadi Pune, buy 2BHK near Hinjewadi, 2BHK price near Hinjewadi 2026, 2BHK apartment near Hinjewadi, ready to move 2BHK near Hinjewadi, 2BHK 3BHK near Hinjewadi Pune, Forest Trails 2BHK Hinjewadi, Paranjape 2BHK near Hinjewadi, RERA 2BHK near Hinjewadi, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/2bhk-near-wakad": `2BHK near Wakad, 2BHK flat near Wakad Pune, buy 2BHK near Wakad, 2BHK price near Wakad 2026, 2BHK apartment near Wakad, ready to move 2BHK near Wakad, 2BHK 3BHK near Wakad Pune, Forest Trails 2BHK Wakad, Paranjape 2BHK near Wakad, RERA 2BHK near Wakad, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/2bhk-near-baner": `2BHK near Baner, 2BHK flat near Baner Pune, buy 2BHK near Baner, 2BHK price near Baner 2026, 2BHK apartment near Baner, ready to move 2BHK near Baner, 2BHK 3BHK near Baner Pune, Forest Trails 2BHK Baner, Paranjape 2BHK near Baner, RERA 2BHK near Baner, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/2bhk-near-pashan": `2BHK near Pashan, 2BHK flat near Pashan Pune, buy 2BHK near Pashan, 2BHK price near Pashan 2026, 2BHK apartment near Pashan, ready to move 2BHK near Pashan, 2BHK 3BHK near Pashan Pune, Forest Trails 2BHK Pashan, Paranjape 2BHK near Pashan, RERA 2BHK near Pashan, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/3bhk-near-bavdhan": `3BHK near Bavdhan, 3BHK flat near Bavdhan Pune, buy 3BHK near Bavdhan, 3BHK price near Bavdhan 2026, 3BHK apartment near Bavdhan, ready to move 3BHK near Bavdhan, 2BHK 3BHK near Bavdhan Pune, Forest Trails 3BHK Bavdhan, Paranjape 3BHK near Bavdhan, RERA 3BHK near Bavdhan, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/3bhk-near-paud-road": `3BHK near Paud Road, 3BHK flat near Paud Road Pune, buy 3BHK near Paud Road, 3BHK price near Paud Road 2026, 3BHK apartment near Paud Road, ready to move 3BHK near Paud Road, 2BHK 3BHK near Paud Road Pune, Forest Trails 3BHK Paud Road, Paranjape 3BHK near Paud Road, RERA 3BHK near Paud Road, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/3bhk-near-aundh": `3BHK near Aundh, 3BHK flat near Aundh Pune, buy 3BHK near Aundh, 3BHK price near Aundh 2026, 3BHK apartment near Aundh, ready to move 3BHK near Aundh, 2BHK 3BHK near Aundh Pune, Forest Trails 3BHK Aundh, Paranjape 3BHK near Aundh, RERA 3BHK near Aundh, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/3bhk-near-warje": `3BHK near Warje, 3BHK flat near Warje Pune, buy 3BHK near Warje, 3BHK price near Warje 2026, 3BHK apartment near Warje, ready to move 3BHK near Warje, 2BHK 3BHK near Warje Pune, Forest Trails 3BHK Warje, Paranjape 3BHK near Warje, RERA 3BHK near Warje, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/3bhk-near-karve-nagar": `3BHK near Karve Nagar, 3BHK flat near Karve Nagar Pune, buy 3BHK near Karve Nagar, 3BHK price near Karve Nagar 2026, 3BHK apartment near Karve Nagar, ready to move 3BHK near Karve Nagar, 2BHK 3BHK near Karve Nagar Pune, Forest Trails 3BHK Karve Nagar, Paranjape 3BHK near Karve Nagar, RERA 3BHK near Karve Nagar, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/3bhk-near-shivaji-nagar": `3BHK near Shivaji Nagar, 3BHK flat near Shivaji Nagar Pune, buy 3BHK near Shivaji Nagar, 3BHK price near Shivaji Nagar 2026, 3BHK apartment near Shivaji Nagar, ready to move 3BHK near Shivaji Nagar, 2BHK 3BHK near Shivaji Nagar Pune, Forest Trails 3BHK Shivaji Nagar, Paranjape 3BHK near Shivaji Nagar, RERA 3BHK near Shivaji Nagar, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/3bhk-near-hinjewadi": `3BHK near Hinjewadi, 3BHK flat near Hinjewadi Pune, buy 3BHK near Hinjewadi, 3BHK price near Hinjewadi 2026, 3BHK apartment near Hinjewadi, ready to move 3BHK near Hinjewadi, 2BHK 3BHK near Hinjewadi Pune, Forest Trails 3BHK Hinjewadi, Paranjape 3BHK near Hinjewadi, RERA 3BHK near Hinjewadi, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/3bhk-near-wakad": `3BHK near Wakad, 3BHK flat near Wakad Pune, buy 3BHK near Wakad, 3BHK price near Wakad 2026, 3BHK apartment near Wakad, ready to move 3BHK near Wakad, 2BHK 3BHK near Wakad Pune, Forest Trails 3BHK Wakad, Paranjape 3BHK near Wakad, RERA 3BHK near Wakad, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/3bhk-near-baner": `3BHK near Baner, 3BHK flat near Baner Pune, buy 3BHK near Baner, 3BHK price near Baner 2026, 3BHK apartment near Baner, ready to move 3BHK near Baner, 2BHK 3BHK near Baner Pune, Forest Trails 3BHK Baner, Paranjape 3BHK near Baner, RERA 3BHK near Baner, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/3bhk-near-pashan": `3BHK near Pashan, 3BHK flat near Pashan Pune, buy 3BHK near Pashan, 3BHK price near Pashan 2026, 3BHK apartment near Pashan, ready to move 3BHK near Pashan, 2BHK 3BHK near Pashan Pune, Forest Trails 3BHK Pashan, Paranjape 3BHK near Pashan, RERA 3BHK near Pashan, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/4bhk-near-bavdhan": `4BHK near Bavdhan, 4BHK flat near Bavdhan Pune, buy 4BHK near Bavdhan, 4BHK price near Bavdhan 2026, 4BHK apartment near Bavdhan, ready to move 4BHK near Bavdhan, 2BHK 3BHK near Bavdhan Pune, Forest Trails 4BHK Bavdhan, Paranjape 4BHK near Bavdhan, RERA 4BHK near Bavdhan, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/4bhk-near-paud-road": `4BHK near Paud Road, 4BHK flat near Paud Road Pune, buy 4BHK near Paud Road, 4BHK price near Paud Road 2026, 4BHK apartment near Paud Road, ready to move 4BHK near Paud Road, 2BHK 3BHK near Paud Road Pune, Forest Trails 4BHK Paud Road, Paranjape 4BHK near Paud Road, RERA 4BHK near Paud Road, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/4bhk-near-aundh": `4BHK near Aundh, 4BHK flat near Aundh Pune, buy 4BHK near Aundh, 4BHK price near Aundh 2026, 4BHK apartment near Aundh, ready to move 4BHK near Aundh, 2BHK 3BHK near Aundh Pune, Forest Trails 4BHK Aundh, Paranjape 4BHK near Aundh, RERA 4BHK near Aundh, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/4bhk-near-warje": `4BHK near Warje, 4BHK flat near Warje Pune, buy 4BHK near Warje, 4BHK price near Warje 2026, 4BHK apartment near Warje, ready to move 4BHK near Warje, 2BHK 3BHK near Warje Pune, Forest Trails 4BHK Warje, Paranjape 4BHK near Warje, RERA 4BHK near Warje, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/4bhk-near-karve-nagar": `4BHK near Karve Nagar, 4BHK flat near Karve Nagar Pune, buy 4BHK near Karve Nagar, 4BHK price near Karve Nagar 2026, 4BHK apartment near Karve Nagar, ready to move 4BHK near Karve Nagar, 2BHK 3BHK near Karve Nagar Pune, Forest Trails 4BHK Karve Nagar, Paranjape 4BHK near Karve Nagar, RERA 4BHK near Karve Nagar, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/4bhk-near-shivaji-nagar": `4BHK near Shivaji Nagar, 4BHK flat near Shivaji Nagar Pune, buy 4BHK near Shivaji Nagar, 4BHK price near Shivaji Nagar 2026, 4BHK apartment near Shivaji Nagar, ready to move 4BHK near Shivaji Nagar, 2BHK 3BHK near Shivaji Nagar Pune, Forest Trails 4BHK Shivaji Nagar, Paranjape 4BHK near Shivaji Nagar, RERA 4BHK near Shivaji Nagar, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/4bhk-near-hinjewadi": `4BHK near Hinjewadi, 4BHK flat near Hinjewadi Pune, buy 4BHK near Hinjewadi, 4BHK price near Hinjewadi 2026, 4BHK apartment near Hinjewadi, ready to move 4BHK near Hinjewadi, 2BHK 3BHK near Hinjewadi Pune, Forest Trails 4BHK Hinjewadi, Paranjape 4BHK near Hinjewadi, RERA 4BHK near Hinjewadi, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/4bhk-near-wakad": `4BHK near Wakad, 4BHK flat near Wakad Pune, buy 4BHK near Wakad, 4BHK price near Wakad 2026, 4BHK apartment near Wakad, ready to move 4BHK near Wakad, 2BHK 3BHK near Wakad Pune, Forest Trails 4BHK Wakad, Paranjape 4BHK near Wakad, RERA 4BHK near Wakad, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/4bhk-near-baner": `4BHK near Baner, 4BHK flat near Baner Pune, buy 4BHK near Baner, 4BHK price near Baner 2026, 4BHK apartment near Baner, ready to move 4BHK near Baner, 2BHK 3BHK near Baner Pune, Forest Trails 4BHK Baner, Paranjape 4BHK near Baner, RERA 4BHK near Baner, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/4bhk-near-pashan": `4BHK near Pashan, 4BHK flat near Pashan Pune, buy 4BHK near Pashan, 4BHK price near Pashan 2026, 4BHK apartment near Pashan, ready to move 4BHK near Pashan, 2BHK 3BHK near Pashan Pune, Forest Trails 4BHK Pashan, Paranjape 4BHK near Pashan, RERA 4BHK near Pashan, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/5bhk-near-bavdhan": `5BHK near Bavdhan, 5BHK flat near Bavdhan Pune, buy 5BHK near Bavdhan, 5BHK price near Bavdhan 2026, 5BHK apartment near Bavdhan, ready to move 5BHK near Bavdhan, 2BHK 3BHK near Bavdhan Pune, Forest Trails 5BHK Bavdhan, Paranjape 5BHK near Bavdhan, RERA 5BHK near Bavdhan, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/5bhk-near-paud-road": `5BHK near Paud Road, 5BHK flat near Paud Road Pune, buy 5BHK near Paud Road, 5BHK price near Paud Road 2026, 5BHK apartment near Paud Road, ready to move 5BHK near Paud Road, 2BHK 3BHK near Paud Road Pune, Forest Trails 5BHK Paud Road, Paranjape 5BHK near Paud Road, RERA 5BHK near Paud Road, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/5bhk-near-aundh": `5BHK near Aundh, 5BHK flat near Aundh Pune, buy 5BHK near Aundh, 5BHK price near Aundh 2026, 5BHK apartment near Aundh, ready to move 5BHK near Aundh, 2BHK 3BHK near Aundh Pune, Forest Trails 5BHK Aundh, Paranjape 5BHK near Aundh, RERA 5BHK near Aundh, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/5bhk-near-warje": `5BHK near Warje, 5BHK flat near Warje Pune, buy 5BHK near Warje, 5BHK price near Warje 2026, 5BHK apartment near Warje, ready to move 5BHK near Warje, 2BHK 3BHK near Warje Pune, Forest Trails 5BHK Warje, Paranjape 5BHK near Warje, RERA 5BHK near Warje, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/5bhk-near-karve-nagar": `5BHK near Karve Nagar, 5BHK flat near Karve Nagar Pune, buy 5BHK near Karve Nagar, 5BHK price near Karve Nagar 2026, 5BHK apartment near Karve Nagar, ready to move 5BHK near Karve Nagar, 2BHK 3BHK near Karve Nagar Pune, Forest Trails 5BHK Karve Nagar, Paranjape 5BHK near Karve Nagar, RERA 5BHK near Karve Nagar, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/5bhk-near-shivaji-nagar": `5BHK near Shivaji Nagar, 5BHK flat near Shivaji Nagar Pune, buy 5BHK near Shivaji Nagar, 5BHK price near Shivaji Nagar 2026, 5BHK apartment near Shivaji Nagar, ready to move 5BHK near Shivaji Nagar, 2BHK 3BHK near Shivaji Nagar Pune, Forest Trails 5BHK Shivaji Nagar, Paranjape 5BHK near Shivaji Nagar, RERA 5BHK near Shivaji Nagar, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/5bhk-near-hinjewadi": `5BHK near Hinjewadi, 5BHK flat near Hinjewadi Pune, buy 5BHK near Hinjewadi, 5BHK price near Hinjewadi 2026, 5BHK apartment near Hinjewadi, ready to move 5BHK near Hinjewadi, 2BHK 3BHK near Hinjewadi Pune, Forest Trails 5BHK Hinjewadi, Paranjape 5BHK near Hinjewadi, RERA 5BHK near Hinjewadi, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/5bhk-near-wakad": `5BHK near Wakad, 5BHK flat near Wakad Pune, buy 5BHK near Wakad, 5BHK price near Wakad 2026, 5BHK apartment near Wakad, ready to move 5BHK near Wakad, 2BHK 3BHK near Wakad Pune, Forest Trails 5BHK Wakad, Paranjape 5BHK near Wakad, RERA 5BHK near Wakad, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/5bhk-near-baner": `5BHK near Baner, 5BHK flat near Baner Pune, buy 5BHK near Baner, 5BHK price near Baner 2026, 5BHK apartment near Baner, ready to move 5BHK near Baner, 2BHK 3BHK near Baner Pune, Forest Trails 5BHK Baner, Paranjape 5BHK near Baner, RERA 5BHK near Baner, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/5bhk-near-pashan": `5BHK near Pashan, 5BHK flat near Pashan Pune, buy 5BHK near Pashan, 5BHK price near Pashan 2026, 5BHK apartment near Pashan, ready to move 5BHK near Pashan, 2BHK 3BHK near Pashan Pune, Forest Trails 5BHK Pashan, Paranjape 5BHK near Pashan, RERA 5BHK near Pashan, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
   "/flats-under-50-lakhs-pune-west": `flats under 50 lakhs Pune West, apartments under 50 lakhs Pune, 1BHK under 50 lakhs Bavdhan, 2BHK under 50 lakhs Bhugaon, affordable homes Pune West 2026, RERA flat under 50 lakhs Pune, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/flats-under-1-crore-pune-west": `flats under 1 crore Pune West, apartments under 1 crore Pune, 2BHK under 1 crore Bhugaon, ready to move under 1 crore Pune West, RERA flat under 1 crore Pune, affordable flat Pune West 2026, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/property-under-90-lakhs-pune-west": `property under 90 lakhs Pune West, flat under 90 lakhs Pune, 2BHK under 90 lakhs Bhugaon, apartment under 90 lakhs Pune West, affordable flat Bavdhan proximity, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/luxury-villa-above-2-crore-pune-west": `luxury villa above 2 crore Pune, villa above 2 crore Pune West, 4BHK villa Pune West 2026, 5BHK luxury villa Pune, premium villa Bhugaon, forest villa Pune above 2 crore, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/na-plot-under-2-crore-pune-west": `NA plot under 2 crore Pune, bungalow plot under 2 crore Pune West, NA plot Bhugaon under 2 crore, buy NA plot under 2 crore Pune, RERA plot under 2 crore Pune West 2026, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/investment-property-above-1-crore-pune": `investment property above 1 crore Pune, buy property above 1 crore Pune West, best ROI property Pune above 1 crore, premium property investment Pune 2026, NA plot investment above 1 crore Pune, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/property-near-hinjewadi-it-park": `property near Hinjewadi IT Park, flat near Hinjewadi Pune, buy property near Hinjewadi, 2BHK near Hinjewadi, NA plot near Hinjewadi, investment property near Hinjewadi 2026, affordable flat near Hinjewadi IT park, RERA property Hinjewadi proximity, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/property-near-ssrvm-school-bhugaon": `property near SSRVM school Bhugaon, flat near SSRVM school Pune, buy property near SSRVM, school near Forest Trails Bhugaon, SSRVM International School property nearby, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/property-near-ruby-hall-clinic-pune": `property near Ruby Hall Clinic, flat near Ruby Hall Pune, apartment near Ruby Hall Clinic, senior living near hospital Pune, property near hospital Pune West 2026, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/gated-community-pune-west-2026": `gated community Pune West 2026, best gated community Pune, gated township Pune West, gated society Bhugaon, largest gated community Pune, RERA gated township Pune West 2026, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/forest-view-property-pune": `forest view property Pune, property with forest view Pune, forest facing flat Pune, villa with forest view Pune, nature view property Pune West, forest township Pune 2026, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/weekend-home-pune-2026": `weekend home near Pune, weekend villa near Pune 2026, second home near Pune, farmhouse near Pune, nature home near Pune, holiday home Bhugaon Pune, forest bungalow near Pune, weekend retreat Pune West, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/property-investment-pune-west-2026": `property investment Pune West 2026, best investment Pune West, invest in property Pune West, high ROI property Pune 2026, property appreciation Pune West, NA plot investment Pune 2026, CAGR property Pune West, infrastructure boom Pune West property, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/bhugaon-na-plot-kharidna": `bhugaon mein NA plot, bhugaon mein plot kharidna, pune west mein NA plot, NA plot bhugaon price hindi, Paranjape misty greens hindi, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/pune-mein-2bhk-price": `pune mein 2bhk price, pune west 2bhk hindi, 2BHK flat pune 2026 hindi, bhugaon mein 2bhk kharidna, Paranjape 2bhk hindi, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/pune-mein-ghar-2026": `pune mein ghar kharidna 2026, pune mein property kaise khariden, pune west mein ghar 2026, paranjape forest trails hindi guide, pune mein plot ya flat, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/bhugaon-na-plot-kimat-2026": `bhugaon na plot kimat 2026, bhugaon plot price marathi, na plot bhugaon marathi, misty greens plot kimat, paranjape bhugaon marathi 2026, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/na-plot-vs-flat-pune-marathi": `na plot vs flat pune marathi, plot ki flat kharidna marathi, na plot vs 2bhk pune 2026 marathi, plot investment marathi pune, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/bhugaon-sampurna-mahiti": `bhugaon sampurna mahiti, bhugaon pune marathi guide, bhugaon paud road mahiti, bhugaon property marathi, bhugaon area guide marathi, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/pune-mein-property-tax-2026": `pune property tax 2026 marathi, PMRDA property tax marathi, bhugaon property tax how to pay, pune madhe property tax 2026, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/carpet-area-vs-built-up-area-pune": `carpet area vs built up area Pune, carpet area vs super built up area, what is carpet area RERA India, built up vs super built up Pune 2026, carpet area calculation Pune flat, RERA carpet area disclosure Pune, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/7-12-extract-pune-property": `7/12 extract Pune property, satbara utara Pune, how to get 7/12 extract Maharashtra, check 7/12 online Maharashtra, NA plot 7/12 extract Pune, bhulekh Pune 7/12, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/index-2-property-registration-pune": `index 2 property Pune, index 2 Maharashtra registration, how to get index 2 Pune, index 2 download Maharashtra, index 2 for NA plot Pune, property encumbrance certificate Pune, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/mutation-property-pune": `property mutation Pune, mutation certificate Pune, khata transfer Pune, ferfar Pune property, mutation after property registration Pune 2026, how to do mutation Maharashtra, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/joint-registration-property-pune": `joint registration property Pune, joint ownership property Maharashtra, female co-owner stamp duty concession Pune, joint property registration benefits India, husband wife property registration Pune 2026, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/gift-deed-property-pune": `gift deed property Pune, gift deed stamp duty Maharashtra 2026, transfer property via gift deed Pune, gift deed vs sale deed Pune, gift deed family property Maharashtra, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/pmrda-vs-pmc-property-pune": `PMRDA vs PMC Pune property, PMRDA area Pune property rules, PMC vs PMRDA tax difference, Bhugaon PMRDA or PMC, PMRDA property tax Pune, buy property PMRDA area Pune 2026, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/hinjewadi-it-hub-property-investment-2026": `Hinjewadi IT hub property investment 2026, best property near Hinjewadi IT park, investment near Hinjewadi, flat near Hinjewadi for IT professionals, property ROI near Hinjewadi 2026, Hinjewadi property appreciation 2026, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
-  "/luxury-property-pune-2026": `luxury property Pune 2026, luxury villa Pune above 2 crore, premium property Pune West, luxury bungalow Pune, high end property Pune, ultra luxury property Pune West 2026, Paranjape Forest Trails Bhugaon, Paranjape Schemes Pune, Forest Trails township`,
   // ─── Paranjape Brand Vanity Slugs ────────────────────────────────────────────
   "/paranjape-schemes": `Paranjape Schemes, Paranjape Schemes Construction Ltd, Paranjape builder Pune, Paranjape real estate, Paranjape projects Pune 2026, ${BRAND_KW}`,
   "/paranjape-schemes-review": `Paranjape Schemes review, Paranjape Schemes customer review 2026, Paranjape builder review, is Paranjape Schemes good, Paranjape Schemes rating, ${BRAND_KW}`,
@@ -437,7 +378,7 @@ const CRAWLER_TIERS = {
 
 // Early Hints preconnect & critical style matrix
 const EARLY_HINTS_LINKS = [
-  "<https://fonts.googleapis.com>; rel=preconnect; crossorigin",
+  "<https://fonts.googleapis.com>; rel=preconnect",
   "<https://fonts.gstatic.com>; rel=preconnect; crossorigin",
   "<https://www.googletagmanager.com>; rel=dns-prefetch",
   "<https://www.googleadservices.com>; rel=dns-prefetch",
@@ -1163,11 +1104,19 @@ function applyCacheHeaders(headers, url) {
     return;
   }
 
-  // Static media, favicons, manifests & branding assets
+  // Manifest must revalidate reasonably quickly (not immutable)
+  if (pathname === "/manifest.json") {
+    headers.set("Cache-Control", "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400");
+    headers.set("CDN-Cache-Control", "max-age=86400");
+    headers.set("Timing-Allow-Origin", "*");
+    return;
+  }
+
+  // Static media, favicons & branding assets (unhashed -> long SWR, not forever immutable)
   if (pathname.startsWith("/images/") || pathname.startsWith("/assets/") || pathname.startsWith("/media/") ||
-      pathname === "/manifest.json" || pathname.startsWith("/favicon") || pathname.includes("apple-touch-icon") ||
+      pathname.startsWith("/favicon") || pathname.includes("apple-touch-icon") ||
       pathname.endsWith(".ico") || pathname.endsWith(".png") || pathname.endsWith(".webp")) {
-    headers.set("Cache-Control", "public, max-age=31536000, s-maxage=31536000, immutable");
+    headers.set("Cache-Control", "public, max-age=2592000, s-maxage=31536000, stale-while-revalidate=86400");
     headers.set("CDN-Cache-Control", "max-age=31536000");
     headers.set("Timing-Allow-Origin", "*");
     return;
@@ -1190,9 +1139,9 @@ function applyCacheHeaders(headers, url) {
     return;
   }
 
-  // CSS & JS bundles
+  // CSS & JS bundles (unhashed -> 1d browser, 30d edge + SWR)
   if (pathname.endsWith(".css") || pathname.endsWith(".js")) {
-    headers.set("Cache-Control", "public, max-age=2592000, s-maxage=2592000, stale-while-revalidate=86400");
+    headers.set("Cache-Control", "public, max-age=86400, s-maxage=2592000, stale-while-revalidate=86400");
     headers.set("CDN-Cache-Control", "max-age=2592000");
     return;
   }
@@ -1227,8 +1176,7 @@ const HARDENED_CSP = [
   "form-action 'self' https://formsubmit.co",
   "object-src 'none'",
   "base-uri 'self'",
-  "upgrade-insecure-requests",
-  "report-to default"
+  "upgrade-insecure-requests"
 ].join("; ") + ";";
 
 const BLOCKED_PATH_PREFIXES = [
@@ -1282,7 +1230,7 @@ function applySecurityHeaders(headers, isHtml = true) {
   headers.set("X-DNS-Prefetch-Control", "on");
   headers.set("X-Permitted-Cross-Domain-Policies", "none");
   headers.set("Origin-Agent-Cluster", "?1");
-  headers.set("Permissions-Policy", "geolocation=(), microphone=(), camera=(), payment=(), usb=(), bluetooth=(), magnetometer=(), gyroscope=(), hid=(), serial=(), browsing-topics=(), interest-cohort=()");
+  headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(self), interest-cohort=(), browsing-topics=(), payment=(), usb=(), bluetooth=(), hid=(), serial=(), magnetometer=(), gyroscope=(), screen-wake-lock=()");
   headers.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
   headers.set("Cross-Origin-Resource-Policy", "cross-origin");
   headers.set("Content-Security-Policy", HARDENED_CSP);
@@ -1360,10 +1308,10 @@ export async function onRequest(context) {
     // └─────────────────────────────────────────────────────────┘
     const isApi = url.pathname.startsWith("/api/");
     const isGet = request.method === "GET";
-    const CACHE_VERSION = "2026.12.27.v23";
+    const CACHE_VERSION = "2026.12.27.v24";
     const cacheUrl = new URL(url.toString());
     cacheUrl.searchParams.set("_cv", CACHE_VERSION);
-    const cacheKey = new Request(cacheUrl.toString(), request);
+    const cacheKey = new Request(cacheUrl.toString(), { method: "GET" });
     let edgeCache = null;
     try {
       if (typeof caches !== "undefined" && caches.default) {
@@ -1468,33 +1416,27 @@ export async function onRequest(context) {
     if (!isApi) {
       applyCacheHeaders(headers, url);
 
-      // Early Hints & preconnect & Sitemap & LLMs discovery
+      // Lean Early Hints & discovery links (keeps HTTP header size small and preserves LCP preload)
       const linkHeaders = [
+        ...(url.pathname === "/" ? [`</images/drone-aerial.webp>; rel=preload; as=image; fetchpriority=high`] : []),
         ...EARLY_HINTS_LINKS,
         `<${CANONICAL_ORIGIN}/sitemap.xml>; rel="sitemap"`,
         `<${CANONICAL_ORIGIN}/rss.xml>; rel="alternate"; type="application/rss+xml"`,
-        `<${CANONICAL_ORIGIN}/feed.json>; rel="alternate"; type="application/feed+json"`,
-        `<${CANONICAL_ORIGIN}/llms.txt>; rel="alternate"; type="text/markdown"`,
-        `<${CANONICAL_ORIGIN}/llms-full.txt>; rel="alternate"; type="text/markdown"`,
-        `<${CANONICAL_ORIGIN}/ai-facts.json>; rel="alternate"; type="application/json"`,
-        `<${CANONICAL_ORIGIN}/openapi.json>; rel="service-desc"`,
-        `<${CANONICAL_ORIGIN}/.well-known/agent.json>; rel="alternate"; type="application/json"`,
-        `<${CANONICAL_ORIGIN}/.well-known/ai-agent.json>; rel="alternate"; type="application/json"`,
-        `<${CANONICAL_ORIGIN}/.well-known/ai-plugin.json>; rel="alternate"; type="application/json"`,
-        `<${CANONICAL_ORIGIN}/api/ai-answers>; rel="service"; type="application/json"`
+        `<${CANONICAL_ORIGIN}/llms.txt>; rel="alternate"; type="text/markdown"`
       ];
       headers.set("Link", linkHeaders.join(", "));
     }
 
-    // Google Chrome Client Hints
-    headers.set("Accept-CH", "Sec-CH-UA-Model, Sec-CH-UA-Platform-Version, Sec-CH-Width, Sec-CH-Viewport-Width");
-    headers.set("Critical-CH", "Sec-CH-Width, Sec-CH-Viewport-Width");
+    // Remove Critical-CH (it forces Chromium to abort and re-request HTML on first visit!)
+    headers.delete("Critical-CH");
+    headers.delete("X-XSS-Protection");
 
     // Content-Language based on geo & NRI currency preference
     const country = request.cf?.country || "IN";
     const currency = CURRENCY_REGIONS[country] || CURRENCY_REGIONS["DEFAULT"];
     headers.set("Content-Language", country === "IN" ? "en-IN" : "en");
-    headers.set("Vary", "Accept-Encoding, Sec-CH-Width, Sec-CH-Viewport-Width, CF-IPCountry");
+    // Keep Vary minimal so Cloudflare Edge Cache and browsers actually hit cache
+    headers.set("Vary", "Accept-Encoding");
 
     // Geo & Currency & INP Headers
     headers.set("X-Geo-Country", country);
@@ -1538,13 +1480,13 @@ export async function onRequest(context) {
     }
 
     // ┌─────────────────────────────────────────────────────────┐
-    // │ 7. Network Error Logging (NEL) for RUM                  │
+    // │ 7. Network Error Logging (NEL) — 5% sampled             │
     // └─────────────────────────────────────────────────────────┘
     headers.set("NEL", JSON.stringify({
       report_to: "default",
       max_age: 86400,
       include_subdomains: true,
-      failure_fraction: 1.0,
+      failure_fraction: 0.05,
     }));
     headers.set("Report-To", JSON.stringify({
       group: "default",

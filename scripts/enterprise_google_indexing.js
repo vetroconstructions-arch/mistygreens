@@ -211,9 +211,15 @@ function harvestInventory() {
         if (url === `${SITE_DOMAIN}/`) {
           score = 250;
           tier = 'T1-Critical-Home';
+        } else if (url === `${SITE_DOMAIN}/paranjape-blue-ridge-hinjewadi/` || url === `${SITE_DOMAIN}/paranjape-blue-ridge-hinjewadi/floor-plans-and-pricing/`) {
+          score = 220;
+          tier = 'T1-Commercial-Hub';
         } else if (url.includes('price') || url.includes('brochure') || url.includes('master-plan') || url.includes('resale') || url.includes('construction-status')) {
           score = 200;
           tier = 'T1-Commercial-Hub';
+        } else if (url.includes('paranjape-blue-ridge-hinjewadi/')) {
+          score = 175;
+          tier = 'T2-Residential-Enclave';
         } else if (url.includes('everglades') || url.includes('misty-greens') || url.includes('rivolo') || url.includes('the-cove') || url.includes('the-canopy') || url.includes('senior-living') || url.includes('swaniketan') || url.includes('highgardens') || url.includes('verandah')) {
           score = 150;
           tier = 'T2-Residential-Enclave';
