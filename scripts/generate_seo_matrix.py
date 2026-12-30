@@ -168,7 +168,7 @@ def generate_seo_matrix(base_dir):
         index_lines.append(f"    <lastmod>{date_str}</lastmod>")
         index_lines.append("  </sitemap>")
         
-    for extra_sm in ["sitemap-products.xml", "sitemap-news.xml", "sitemap-images.xml"]:
+    for extra_sm in ["sitemap-products.xml", "sitemap-news.xml", "sitemap-images.xml", "video-sitemap.xml"]:
         if os.path.exists(os.path.join(base_dir, extra_sm)):
             index_lines.append("  <sitemap>")
             index_lines.append(f"    <loc>{DOMAIN}/{extra_sm}</loc>")
@@ -265,6 +265,7 @@ Sitemap: {DOMAIN}/sitemap.xml
 Sitemap: {DOMAIN}/sitemap-products.xml
 Sitemap: {DOMAIN}/sitemap-news.xml
 Sitemap: {DOMAIN}/sitemap-images.xml
+Sitemap: {DOMAIN}/video-sitemap.xml
 Sitemap: {DOMAIN}/rss.xml
 Sitemap: {DOMAIN}/web-stories/feed.xml
 """
