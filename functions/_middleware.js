@@ -923,6 +923,15 @@ class SemanticStructureGuardian {
   }
   element(head) {
     const cleanPath = this.pathname.replace(/\/index\.html$/, "").replace(/\/$/, "");
+    // Skip paths that already emit their own canonical BreadcrumbList JSON-LD
+    if (
+      cleanPath === "/paranjape-blue-ridge-hinjewadi" ||
+      cleanPath.startsWith("/paranjape-blue-ridge-hinjewadi/") ||
+      cleanPath === "/master-plan-layout-explorer" ||
+      cleanPath === "/floor-plans"
+    ) {
+      return;
+    }
     if (cleanPath && cleanPath !== "") {
       const segments = cleanPath.split("/").filter(Boolean);
       const breadcrumbList = {
