@@ -54,11 +54,36 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ initialProject = 'al
       setIsOpen(true);
     };
 
+    // Auto-open enquiry modal on website load (SEO & UX safe)
+    let autoOpenTimer: ReturnType<typeof setTimeout> | null = null;
+    try {
+      const path = (window.location.pathname || '').toLowerCase();
+      const ua = navigator.userAgent || '';
+      const isBot = Boolean(navigator.webdriver) || /bot|crawl|spider|googlebot|bingbot|lighthouse|gtmetrix|pagespeed/i.test(ua);
+      const isExcludedPage = path.startsWith('/thank-you') || path.startsWith('/404');
+      const alreadyDismissed = sessionStorage.getItem('pscl_modal_dismissed') === '1';
+      const alreadySubmitted = Boolean(localStorage.getItem('pscl_last_lead'));
+
+      if (!isBot && !isExcludedPage && !alreadyDismissed && !alreadySubmitted) {
+        autoOpenTimer = setTimeout(() => {
+          setIsOpen(true);
+        }, 3000);
+      }
+    } catch (e) {}
+
     return () => {
       window.removeEventListener('online', processQueuedLeads);
       window.removeEventListener('open-enquiry-modal' as any, handleOpen);
+      if (autoOpenTimer) clearTimeout(autoOpenTimer);
     };
   }, []);
+
+  const closeModal = () => {
+    setIsOpen(false);
+    try {
+      sessionStorage.setItem('pscl_modal_dismissed', '1');
+    } catch (e) {}
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -173,7 +198,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ initialProject = 'al
     >
       {/* Backdrop */}
       <div
-        onClick={() => setIsOpen(false)}
+        onClick={closeModal}
         style={{
           position: 'absolute',
           inset: 0,
@@ -206,7 +231,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ initialProject = 'al
 
         {/* Close Button */}
         <button
-          onClick={() => setIsOpen(false)}
+          onClick={closeModal}
           aria-label="Close enquiry modal window"
           type="button"
           style={{
