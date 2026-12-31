@@ -1,11 +1,10 @@
-// Sovereign Cloudflare Edge Function: Serverless Lead Validation & Routing Engine v2.1
-// Target Destination: propsmartrealty@gmail.com
+// Sovereign Cloudflare Edge Function: Serverless Lead Validation & Routing Engine v3.0
+// Storage: Cloudflare D1 (binding: DB -> paranjape-leads-db)
+// Email: Cloudflare Email Sending via Service Binding (binding: MAILER -> paranjape-lead-mailer)
 
 import {
   apiSecurityHeaders,
-  checkDuplicateLead,
   checkIpBurstLimit,
-  fetchWithTimeout,
   isLeadDuplicate,
   isPayloadTooLarge,
   isTrustedOrigin,
@@ -28,7 +27,7 @@ function buildCorsHeaders(request) {
 }
 
 export async function onRequestPost(context) {
-  const request = context.request;
+  const { request, env } = context;
   const responseHeaders = buildCorsHeaders(request);
 
   try {
@@ -115,31 +114,87 @@ export async function onRequestPost(context) {
 
     if (await isLeadDuplicate(phone, project)) {
       return new Response(
-        JSON.stringify({ success: true, timestamp, message: "Lead processed & dispatched successfully." }),
+        JSON.stringify({ success: true, duplicate: true, timestamp, message: "Lead already received." }),
         { status: 200, headers: responseHeaders }
       );
     }
 
-    // Direct Dispatch to propsmartrealty@gmail.com
-    const dispatchFormData = new FormData();
-    dispatchFormData.append("name", name);
-    dispatchFormData.append("phone", phone);
-    dispatchFormData.append("email", email);
-    dispatchFormData.append("project_interest", project);
-    dispatchFormData.append("source_url", source);
-    dispatchFormData.append("timestamp", timestamp);
-    dispatchFormData.append("_subject", `🌟 New Website Lead: ${project} - ${name} (${phone})`);
-    dispatchFormData.append("_captcha", "false");
+    const leadId = "LEAD_" + crypto.randomUUID();
+    const ipCountry = request.headers.get("CF-IPCountry") || "Unknown";
+    const userAgent = (request.headers.get("User-Agent") || "").slice(0, 240);
+    let stored = false;
+    let emailed = false;
+    let messageId = null;
+    let emailError = null;
 
-    const upstreamRes = await fetchWithTimeout(
-      "https://formsubmit.co/propsmartrealty@gmail.com",
-      { method: "POST", body: dispatchFormData },
-      8000
-    );
+    if (env?.DB) {
+      try {
+        await env.DB.prepare(
+          `INSERT INTO leads (
+            id, name, phone, email, project, whatsapp_optin, source_url,
+            endpoint, ip_country, user_agent, email_status, created_at
+          ) VALUES (?, ?, ?, ?, ?, 1, ?, '/api/enquiry', ?, ?, 'pending', ?)`
+        )
+          .bind(leadId, name, phone, email || "N/A", project, source, ipCountry, userAgent, timestamp)
+          .run();
+        stored = true;
+      } catch (dbErr) {
+        console.error("D1 insert error:", dbErr?.message || dbErr);
+      }
+    }
 
-    if (!upstreamRes.ok) {
+    if (env?.MAILER && env?.MAILER_SECRET) {
+      try {
+        const mailRes = await env.MAILER.fetch("https://mailer.internal/send", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Mailer-Secret": env.MAILER_SECRET,
+          },
+          body: JSON.stringify({
+            leadId,
+            name,
+            phone,
+            email: email || "N/A",
+            project,
+            whatsappOptin: true,
+            source,
+            timestamp,
+            ipCountry,
+          }),
+        });
+        const mailData = await mailRes.json().catch(() => ({}));
+        if (mailRes.ok && mailData.ok) {
+          emailed = true;
+          messageId = mailData.messageId || null;
+        } else {
+          emailError = mailData.error || `HTTP ${mailRes.status}`;
+        }
+      } catch (mailErr) {
+        emailError = String(mailErr?.message || mailErr);
+      }
+    } else {
+      emailError = "MAILER binding or MAILER_SECRET missing";
+    }
+
+    if (stored && env?.DB) {
+      try {
+        await env.DB.prepare(
+          `UPDATE leads SET email_status = ?, email_message_id = ?, email_error = ? WHERE id = ?`
+        )
+          .bind(emailed ? "sent" : "failed", messageId, emailError, leadId)
+          .run();
+      } catch (updErr) {
+        console.error("D1 status update error:", updErr?.message || updErr);
+      }
+    }
+
+    if (!stored && !emailed) {
       return new Response(
-        JSON.stringify({ success: false, error: "Unable to process enquiry right now. Please try again or message us on WhatsApp." }),
+        JSON.stringify({
+          success: false,
+          error: "Unable to process enquiry right now. Please try again or message us on WhatsApp.",
+        }),
         { status: 502, headers: responseHeaders }
       );
     }
@@ -149,6 +204,9 @@ export async function onRequestPost(context) {
     return new Response(
       JSON.stringify({
         success: true,
+        leadId,
+        stored,
+        emailed,
         timestamp,
         message: "Lead processed & dispatched successfully.",
       }),

@@ -13,6 +13,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ initialProject = 'al
   const [whatsappOptin, setWhatsappOptin] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   // Background offline queue listener & processor
   useEffect(() => {
@@ -62,9 +63,10 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ initialProject = 'al
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!phone || phone.length < 10) {
-      alert('Please enter a valid 10-digit mobile number');
+      setSubmitError('Please enter a valid 10-digit mobile number.');
       return;
     }
+    setSubmitError(null);
     setIsSubmitting(true);
 
     const leadPayload = {
@@ -112,51 +114,43 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ initialProject = 'al
     } catch (e) {}
 
     try {
-      // 2. Primary Direct Client-Side FormSubmit AJAX Dispatch
-      const clientDispatch = fetch('/api/lead-capture', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(leadPayload)
-      }).then((res) => {
-        if (res.ok) {
-          // Clear from vault if succeeded
-          try {
-            localStorage.removeItem('pscl_offline_lead_vault');
-          } catch (e) {}
-        }
-      }).catch(err => console.warn('Direct FormSubmit error:', err));
-
-      // 3. Secondary Cloudflare Serverless Edge API Dispatch
-      const edgeDispatch = fetch('/api/lead-capture', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(leadPayload)
-      }).catch(err => console.warn('Edge API error:', err));
-
-      // 4. Tertiary Browser Beacon Redundancy (Guarantees delivery even on immediate tab close)
-      if (typeof navigator !== 'undefined' && navigator.sendBeacon) {
-        try {
-          const blob = new Blob([JSON.stringify(leadPayload)], { type: 'application/json' });
-          navigator.sendBeacon('/api/lead-capture', blob);
-        } catch (e) {}
+      // 2. Single Authoritative Edge API Dispatch (D1 storage + Cloudflare Email Sending)
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8000);
+      let res: Response;
+      try {
+        res = await fetch('/api/lead-capture', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(leadPayload),
+          signal: controller.signal
+        });
+      } finally {
+        clearTimeout(timeoutId);
       }
 
-      // Race dispatches with a 1.2s timeout so visitor gets instantaneous confirmation
-      await Promise.race([
-        Promise.allSettled([clientDispatch, edgeDispatch]),
-        new Promise(resolve => setTimeout(resolve, 1200))
-      ]);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Unable to submit enquiry right now.');
+      }
+
+      // Clear from offline vault only after confirmed server acceptance
+      try {
+        localStorage.removeItem('pscl_offline_lead_vault');
+      } catch (e) {}
 
       setIsSuccess(true);
       setTimeout(() => {
         window.location.href = '/thank-you.html';
-      }, 700);
-    } catch (err) {
-      console.error('Lead submission:', err);
-      window.location.href = '/thank-you.html';
+      }, 600);
+    } catch (err: any) {
+      console.error('Lead submission failed:', err);
+      setSubmitError(
+        err?.message || 'Network issue while sending your enquiry. Your details are saved locally — please retry or message us on WhatsApp.'
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -443,6 +437,31 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ initialProject = 'al
                   Send brochure, pricing sheet & floor plans on WhatsApp
                 </label>
               </div>
+
+              {submitError && (
+                <div
+                  role="alert"
+                  style={{
+                    background: 'rgba(220, 38, 38, 0.14)',
+                    border: '1px solid rgba(248, 113, 113, 0.45)',
+                    color: '#fecaca',
+                    borderRadius: '8px',
+                    padding: '0.5rem 0.65rem',
+                    fontSize: '0.72rem',
+                    lineHeight: 1.35
+                  }}
+                >
+                  {submitError}{' '}
+                  <a
+                    href={`https://wa.me/917744009295?text=${encodeURIComponent(`Hi, I am interested in ${selectedProject}. Name: ${fullName}, Phone: +91${phone}`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: '#4ade80', fontWeight: 700, textDecoration: 'underline' }}
+                  >
+                    WhatsApp Us →
+                  </a>
+                </div>
+              )}
 
               {/* Submit Button */}
               <button

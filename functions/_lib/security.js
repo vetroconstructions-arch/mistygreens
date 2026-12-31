@@ -8,6 +8,7 @@ const ALLOWED_EXACT_ORIGINS = new Set([
 ]);
 
 const ALLOWED_ORIGIN_PATTERNS = [
+  /^https:\/\/[a-z0-9-]+\.mistygreens\.pages\.dev$/i,
   /^https:\/\/[a-z0-9-]+\.paranjapeplots\.pages\.dev$/i,
   /^http:\/\/localhost(:\d+)?$/i,
   /^http:\/\/127\.0\.0\.1(:\d+)?$/i,

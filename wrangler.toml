@@ -33,8 +33,8 @@ enabled = true
 # binding = "MEDIA_BUCKET"
 # bucket_name = "paranjape-forest-trails-media"
 
-# Optional D1 Database for Edge Lead Ingestion backup
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "paranjape_leads_db"
-# database_id = "your-d1-database-id"
+# Cloudflare D1 Database for persistent lead storage
+[[d1_databases]]
+binding = "DB"
+database_name = "paranjape-leads-db"
+database_id = "be2421bf-473e-411c-9726-add237094e77"

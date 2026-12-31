@@ -501,7 +501,7 @@ class HeadMetaInjector {
 <link rel="dns-prefetch" href="https://fonts.gstatic.com">
 <link rel="dns-prefetch" href="https://www.googletagmanager.com">
 <link rel="dns-prefetch" href="https://www.googleadservices.com">
-<link rel="dns-prefetch" href="https://formsubmit.co">`;
+`;
 
     // Multilingual Hreflang for international & local indexing
     let hreflangBlock = `
@@ -1176,13 +1176,13 @@ const HARDENED_CSP = [
   "font-src 'self' https://fonts.gstatic.com data:",
   "img-src 'self' data: https: blob:",
   "media-src 'self' https: data:",
-  "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://stats.g.doubleclick.net https://cloudflareinsights.com https://static.cloudflareinsights.com https://formsubmit.co https://*.formsubmit.co https://api.indexnow.org https://pubsubhubbub.appspot.com",
+  "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://stats.g.doubleclick.net https://cloudflareinsights.com https://static.cloudflareinsights.com https://api.indexnow.org https://pubsubhubbub.appspot.com",
   "frame-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com https://www.youtube-nocookie.com https://td.doubleclick.net https://challenges.cloudflare.com",
   "worker-src 'self' blob:",
   "child-src 'self' blob:",
   "manifest-src 'self'",
   "frame-ancestors 'self'",
-  "form-action 'self' https://formsubmit.co",
+  "form-action 'self'",
   "object-src 'none'",
   "base-uri 'self'",
   "upgrade-insecure-requests"

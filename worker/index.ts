@@ -312,7 +312,7 @@ class HeadMetaInjector {
 <link rel="dns-prefetch" href="https://fonts.gstatic.com">
 <link rel="dns-prefetch" href="https://www.googletagmanager.com">
 <link rel="dns-prefetch" href="https://www.googleadservices.com">
-<link rel="dns-prefetch" href="https://formsubmit.co">`;
+`;
 
     let hreflangBlock = `
 <link rel="alternate" hreflang="en-IN" href="${canonicalUrl}">
@@ -1124,32 +1124,65 @@ async function handleLeadCapture(request: Request, env: Env, ctx: ExecutionConte
       });
     }
 
-    // Asynchronous non-blocking CRM dispatch via ctx.waitUntil
+    // Asynchronous non-blocking D1 + Email dispatch via ctx.waitUntil
     ctx.waitUntil(
       (async () => {
         try {
-          const dispatch = new FormData();
-          dispatch.append("name", name);
-          dispatch.append("phone", phone);
-          dispatch.append("email", email);
-          dispatch.append("project_interest", project);
-          dispatch.append("whatsapp_optin", whatsappOptin ? "YES" : "NO");
-          dispatch.append("source_url", source);
-          dispatch.append("timestamp", timestamp);
-          dispatch.append("_subject", `🌟 New Edge Lead: ${project} - ${name} (${phone})`);
-          dispatch.append("_captcha", "false");
+          const leadId = "LEAD_" + crypto.randomUUID();
+          const ipCountry = request.headers.get("CF-IPCountry") || "Unknown";
+          const userAgent = (request.headers.get("User-Agent") || "").slice(0, 240);
+          let stored = false;
+          let emailed = false;
+          let messageId: string | null = null;
+          let emailError: string | null = null;
 
-          await fetch("https://formsubmit.co/propsmartrealty@gmail.com", {
-            method: "POST",
-            body: dispatch,
-          });
-
-          // D1 Database backup if bound
           if (env.DB) {
             await env.DB.prepare(
-              "INSERT INTO leads (name, phone, email, project, whatsapp_optin, source, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)"
+              `INSERT INTO leads (
+                id, name, phone, email, project, whatsapp_optin, source_url,
+                endpoint, ip_country, user_agent, email_status, created_at
+              ) VALUES (?, ?, ?, ?, ?, ?, ?, '/worker', ?, ?, 'pending', ?)`
             )
-              .bind(name, phone, email, project, whatsappOptin ? 1 : 0, source, timestamp)
+              .bind(leadId, name, phone, email, project, whatsappOptin ? 1 : 0, source, ipCountry, userAgent, timestamp)
+              .run();
+            stored = true;
+          }
+
+          if ((env as any).MAILER && (env as any).MAILER_SECRET) {
+            const mailRes = await (env as any).MAILER.fetch("https://mailer.internal/send", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "X-Mailer-Secret": (env as any).MAILER_SECRET,
+              },
+              body: JSON.stringify({
+                leadId,
+                name,
+                phone,
+                email,
+                project,
+                whatsappOptin,
+                source,
+                timestamp,
+                ipCountry,
+              }),
+            });
+            const mailData = await mailRes.json().catch(() => ({} as any));
+            if (mailRes.ok && mailData?.ok) {
+              emailed = true;
+              messageId = mailData.messageId || null;
+            } else {
+              emailError = mailData?.error || `HTTP ${mailRes.status}`;
+            }
+          } else {
+            emailError = "MAILER binding or MAILER_SECRET missing";
+          }
+
+          if (stored && env.DB) {
+            await env.DB.prepare(
+              "UPDATE leads SET email_status = ?, email_message_id = ?, email_error = ? WHERE id = ?"
+            )
+              .bind(emailed ? "sent" : "failed", messageId, emailError, leadId)
               .run();
           }
         } catch (err) {
